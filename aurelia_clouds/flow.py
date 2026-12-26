@@ -32,6 +32,10 @@ def install(model,w,center,span):
         life=phase
     drift=w['drift']*speed
     origin=np.array(model['origin'])+np.array([dx*t-dy*side,dy*t+dx*side,0])*drift
+    if 'source_offset' in w:
+        # A translated source moves the VDB transform rather than stretching
+        # the mesh grid. Local regions must see the same shifted origin.
+        origin+=w['source_offset']
     origin[2]+=w['rise']*t
     model['origin']=origin.tolist()
     tx=dx*speed*8*t-dy*roll*9*side

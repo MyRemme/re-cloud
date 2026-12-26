@@ -1,5 +1,6 @@
 """Physical units are Blender meters. Grid origin stays fixed across bake resolutions."""
 from collections import OrderedDict
+from functools import lru_cache
 from pathlib import Path
 import json, os, math, time, uuid, hashlib
 import numpy as np
@@ -58,6 +59,14 @@ def _unpack_mesh(mesh):
     points,faces=mesh
     return points,faces,[]
 
+
+@lru_cache(maxsize=16)
+def _profile_balls(profile, seed, boil):
+    """Weather and lighting vary per frame, but the seeded profile often does not."""
+    result = detailed(PROFILES[profile]['cells'], seed, boil)
+    result.setflags(write=False)
+    return result
+
 def plan(p,controls,draft,mesh=None,weather=None):
     w=weather or getattr(p,'weather',None)
     data=layers(p)
@@ -67,7 +76,7 @@ def plan(p,controls,draft,mesh=None,weather=None):
     seed=m['seed']+p.seed*.17307
     boil=m['boil']*p.turbulence
     if controls is None:
-        balls=detailed(m['cells'],seed,boil)
+        balls=_profile_balls(p.profile,seed,boil).copy()
         stretch=np.array([1,p.depth,p.height])
         balls[:,:3]=(balls[:,:3]-m['mid'])*stretch+m['mid']
         balls[:,3:6]/=stretch

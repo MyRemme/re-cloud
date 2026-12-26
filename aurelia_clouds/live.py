@@ -4,6 +4,15 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+def sun_angles(ob, sun):
+    """Read the direction without writing to keyframed Blender properties."""
+    if not sun or sun.type!='LIGHT' or not sun.data or sun.data.type!='SUN':
+        return None
+    direction=ob.matrix_world.to_3x3().inverted_safe()@(sun.matrix_world.to_quaternion()@Vector((0,0,1)))
+    if direction.length<=1e-6:return None
+    direction.normalize()
+    return math.atan2(direction.y,direction.x),math.asin(max(-1.,min(1.,direction.z)))
+
 class Preview:
     fields=('profile','width','depth','height','seed','density','turbulence','erosion',
             'azimuth','elevation','light','bias','preview')
@@ -115,13 +124,9 @@ class Preview:
             return 2.
     def _sync_sun(self,ob,sun):
         p=ob.ac_cloud
-        if not getattr(p,'follow_sun',False) or not sun or sun.type!='LIGHT' or not sun.data or sun.data.type!='SUN':
-            return False
-        direction=ob.matrix_world.to_3x3().inverted_safe()@(sun.matrix_world.to_quaternion()@Vector((0,0,1)))
-        if direction.length<=1e-6:return False
-        direction.normalize()
-        az=math.atan2(direction.y,direction.x)
-        el=math.asin(max(-1.,min(1.,direction.z)))
+        angles=sun_angles(ob,sun) if p.follow_sun else None
+        if angles is None:return False
+        az,el=angles
         daz=abs(math.atan2(math.sin(az-p.azimuth),math.cos(az-p.azimuth)))
         if daz>1e-3 or abs(el-p.elevation)>1e-3:
             p.azimuth=az;p.elevation=el
@@ -183,11 +188,15 @@ class Preview:
         done=self.receive()
         if not self.job and not self.pending and self.proc and now-self.last_used>45:self.stop()
         ob,is_active=self._target_cloud(ctx,sc,cloud)
-        if not ob:
+        if not ob or ob.library or ob.data.library:
             self.pending=self.tracking=self.src_pending=None
             return .14
         p=ob.ac_cloud
-        if ob.data.is_sequence:return .2
+        if ob.data.is_sequence:
+            # Native playback owns the grids. Material edits still apply.
+            if is_active and p.painted!=paint_signature(p):
+                repaint(ob)
+            return .2
         animated=p.weather_on and p.animate
         if playing and not animated:return .25
         uid=(sc.session_uid,ob.session_uid)
@@ -251,7 +260,7 @@ class Preview:
                 if now>=self.relight_until:self.notify('',uid)
             current=snapshot(ob,weather_state=values.get('weather'))
             clean=p.snapshot==current
-            if p.stage=='BAKED' and (clean or any(p.snapshot==snapshot(ob,q) for q in ('SOURCE','256','384','512','768','1024'))):
+            if p.stage=='BAKED' and (clean or any(p.snapshot==snapshot(ob,q,values.get('weather')) for q in ('SOURCE','256','384','512','768','1024'))):
                 self.pending=self.failure=self.tracking=None
                 self.relight_until=0.0
                 if self.message:self.notify('',uid)

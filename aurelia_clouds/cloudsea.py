@@ -782,6 +782,9 @@ def _safe_set_ac_prop(ac, name, value):
                 return
             return
         if ptype == "FLOAT":
+            if prop_def.is_array:
+                setattr(ac, name, tuple(value))
+                return
             v = float(value)
             v = max(float(prop_def.hard_min), min(float(prop_def.hard_max), v))
             setattr(ac, name, v)
@@ -808,6 +811,7 @@ def _populate_cloud_props(ob, proto_ns, vdb_path, vdb_key, dims, vdb_size):
     if not hasattr(ob, "ac_cloud"):
         return
     ac = ob.ac_cloud
+    from . import atmosphere
     fields = (
         "profile", "width", "height", "depth", "seed",
         "density", "turbulence", "erosion",
@@ -816,7 +820,7 @@ def _populate_cloud_props(ob, proto_ns, vdb_path, vdb_key, dims, vdb_size):
         "light_mode", "silver_lining", "multi_scatter",
         "translucency", "sky_fill", "bottom_shadow",
         "anisotropy", "hybrid_mix",
-    ) + tuple(engine.NOISE_FIELDS)
+    ) + tuple(engine.NOISE_FIELDS) + atmosphere.FIELDS
 
     for name in fields:
         if hasattr(proto_ns, name):
@@ -1130,6 +1134,7 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
             seen_proto_keys.add(pk)
             needed_keys.append(pk)
 
+    from . import atmosphere
     proto_specs = {}
     for tier, slot in needed_keys:
         prof_idx = (_TIER_PROFILE_OFFSET[tier] + slot) % len(profiles)
@@ -1145,6 +1150,8 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
             local_azimuth=local_azimuth,
             resolved_palette=resolved_palette,
         )
+        if getattr(settings,"look_on",False):
+            atmosphere.copy_fields(settings,ns)
         recipe = engine.plan(ns, None, False)
         proto_specs[(tier, slot)] = (ns, recipe)
 
@@ -1208,6 +1215,7 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
         for (tier, slot), info in proto_map.items():
             vol_name = f"云海VDB · {preset['name']} · {_TIER_LABELS[tier]}{slot + 1}"
             vol = bpy.data.volumes.new(vol_name)
+            created_volumes.append(vol)
             vol.filepath = _volume_filepath(info["path"])
             vol.render.precision = "HALF"
             vol.render.space = "OBJECT"
@@ -1216,11 +1224,9 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
             vol.grids.load()
             if {g.name for g in vol.grids} != {"density", "sunlight"}:
                 msg = vol.grids.error_message
-                bpy.data.volumes.remove(vol)
                 raise RuntimeError(f"云海 VDB 读取失败: {msg}")
             vol.materials.append(shared_mat)
             info["volume"] = vol
-            created_volumes.append(vol)
 
         col = bpy.data.collections.new(f"云海 · {preset['name']}")
         col["ac_cloud_sea"] = weather_id
@@ -1236,12 +1242,12 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
         scene.collection.children.link(col)
 
         root_empty = bpy.data.objects.new(f"云海控制 · {preset['name']}", None)
+        created_objects.append(root_empty)
         root_empty.empty_display_type = "PLAIN_AXES"
         root_empty.empty_display_size = max(5.0, area * 0.06)
         root_empty.location = (0.0, 0.0, 0.0)
         root_empty["ac_cloud_sea_root"] = weather_id
         col.objects.link(root_empty)
-        created_objects.append(root_empty)
         distribution.drive(root_empty,settings,scene)
 
         for idx, item in enumerate(placements, start=1):
@@ -1250,6 +1256,7 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
             vol = info["volume"]
             tier_cn = _TIER_LABELS[item["tier"]]
             ob = bpy.data.objects.new(f"云海 · {tier_cn}_{idx:02d}", vol)
+            created_objects.append(ob)
             col.objects.link(ob)
 
             ob.parent = root_empty
@@ -1279,8 +1286,6 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
                 dims=info["dims"],
                 vdb_size=info["size"],
             )
-            created_objects.append(ob)
-
         if ctx is not None and getattr(ctx, "view_layer", None) is not None:
             ctx.view_layer.update()
 

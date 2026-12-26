@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re-cloud · 天光云影 ｜ Blender 实测对照</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f1f3f8;--gray:#a6b0c3;--edge:#344054;--bg:#10151e;--accent:#ffce9b}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(1450px,94vw,calc((100svh - 232px) * 16 / 9));min-width:min(94vw,800px);margin:0 auto;padding:22px 0 26px}
+header,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:14px}
+h1{display:flex;gap:11px;align-items:baseline;margin:0;font-size:20px;font-weight:550;letter-spacing:.03em}
+h1 strong{font:700 25px/1.3 system-ui;letter-spacing:-.045em}
+h1 small{font:12px ui-monospace,monospace;letter-spacing:.03em;color:var(--gray)}
+nav,.group{display:flex;align-items:center;gap:4px}
+button,a{font:inherit;text-decoration:none;cursor:pointer;color:var(--gray)}
+button{border:1px solid transparent;background:transparent;padding:6px 13px;border-radius:7px;white-space:nowrap;font-size:14px}
+button:hover,a:hover{color:#fff}
+button[aria-pressed=true]{background:#273141;color:#fff;border-color:#425167}
+button:focus-visible,a:focus-visible,figure:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+figure{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;margin:0;background:#202938;border-radius:10px;--split:43%}
+figure img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;user-select:none;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+input{width:100%;height:100%;margin:0;position:absolute;inset:0;opacity:0;cursor:ew-resize;z-index:4;touch-action:pan-y}
+input[type=range]{appearance:none;background:transparent}
+input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+input::-moz-range-thumb{width:1px;height:100%}
+#divider{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 7px #0a0e1a60;left:var(--split);transform:translateX(-50%);pointer-events:none}
+#divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#151e2ac7;color:#fff;border:2px solid #fff;box-shadow:0 2px 16px #0004}
+.tag{position:absolute;top:17px;padding:5px 11px;border-radius:6px;font-size:13px;line-height:1.6;color:white;background:#111826bd;pointer-events:none}
+.left{left:17px}.right{right:17px}
+.controls{margin:13px 0 0}
+#facts{font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--gray)}
+#facts strong{font-size:17px;color:var(--ink)}
+#fast{border-color:#52627b}
+#fast[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+footer{margin-top:15px;padding-top:13px;border-top:1px solid var(--edge);color:var(--gray);font-size:13px}
+footer a{color:var(--accent);margin-left:12px}
+footer a:first-child{margin-left:0}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ main{padding:15px 0}header{gap:8px}h1{font-size:17px}h1 strong{font-size:23px}
+ nav{width:100%;justify-content:space-between}button{padding:7px 8px;font-size:13px}
+ .controls{gap:10px}#facts{width:100%;gap:9px}#facts strong{font-size:15px}
+ .group{flex-wrap:wrap}.tag{font-size:11px;top:8px;padding:3px 7px}.left{left:8px}.right{right:8px}
+ #divider span{width:30px;height:30px}footer{margin-top:12px;gap:6px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><strong>re-cloud</strong>天光云影<small>1.6.0</small></h1>
+  <nav aria-label="选择实测场景">
+    <button data-study="Ember" aria-pressed="true">熔金晚霞</button>
+    <button data-study="Azure" aria-pressed="false">晴空映雪</button>
+    <button data-study="Lilac" aria-pressed="false">紫暮余晖</button>
+    <button data-study="Jade" aria-pressed="false">雨后青岚</button>
+  </nav>
+</header>
+<figure>
+  <img id="right" src="Ember_after.png" alt="熔金晚霞 · 天光云影完整效果" draggable="false">
+  <img id="left" src="Ember_before.png" alt="熔金晚霞 · 原景" draggable="false">
+  <div class="tag left">1.5 原景</div>
+  <div class="tag right">1.6 完整</div>
+  <div id="divider" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8.5 7 4 12l4.5 5M15.5 7 20 12l-4.5 5"/></svg></span></div>
+  <input type="range" min="0" max="100" value="43" aria-label="调整原景所占宽度" aria-describedby="usage">
+</figure>
+<section class="controls" aria-label="调整对比">
+  <div id="facts" aria-live="polite"><strong>熔金晚霞</strong><span></span></div>
+  <div class="group">
+    <button id="fast" aria-pressed="false">轻量档</button>
+    <button data-position="100">原景</button>
+    <button data-position="50">左右对照</button>
+    <button data-position="0">新版</button>
+  </div>
+</section>
+<footer>
+  <span id="usage">拖动分界线或按方向键，比较同机位、同光照、同一批 VDB。</span>
+  <div><a id="before" href="Ember_before.png" target="_blank" rel="noopener">原景 PNG ↗</a>
+  <a id="after" href="Ember_after.png" target="_blank" rel="noopener">新版 PNG ↗</a></div>
+</footer>
+</main>
+<script>
+const $ = sel => document.querySelector(sel)
+const studies = document.querySelectorAll('[data-study]')
+const shots = {Ember:[16,6], Azure:[12,5], Lilac:[18,6], Jade:[12,6]}
+let key = 'Ember'
+let fast = false
+const split = $('input')
+function position(value) {
+  split.value = value
+  $('figure').style.setProperty('--split',split.value+'%')
+  $('#divider').hidden = value==0 || value==100
+  $('.left').hidden = value<23
+  $('.right').hidden = value>77
+  document.querySelectorAll('[data-position]').forEach(b=>{
+    b.setAttribute('aria-pressed',b.dataset.position==0 ? value==0 :
+      b.dataset.position==100 ? value==100 : value>0 && value<100)
+  })
+  split.setAttribute('aria-valuetext','原景 '+split.value+'%')
+}
+function show() {
+  const selected = $('[data-study="'+key+'"]')
+  const title = selected.textContent
+  const current = fast?'轻量':'完整'
+  studies.forEach(b=>b.setAttribute('aria-pressed',b===selected))
+  $('#fast').hidden = key!='Ember'
+  $('#fast').setAttribute('aria-pressed',fast)
+  $('.right').textContent = '1.6 '+current
+  $('#facts strong').textContent = title
+  const [count,grids] = shots[key]
+  $('#facts span').textContent = count+' 朵云 · '+grids+' 份 VDB · Cycles CUDA · 1080p · 24 采样'
+  $('#left').alt = title+' · 原景'
+  $('#right').alt = title+' · '+current+'效果'
+  $('#left').src = $('#before').href = key+'_before.png'
+  $('#right').src = $('#after').href = key+(fast?'_fast.png':'_after.png')
+  $('#after').textContent = current+' PNG ↗'
+  position(split.value)
+}
+studies.forEach(button=>button.onclick=()=>{
+  key = button.dataset.study
+  fast = false
+  show()
+})
+$('#fast').onclick=()=>{
+  fast = !fast
+  if(split.value==100) position(50)
+  show()
+}
+split.oninput=()=>position(split.value)
+document.querySelectorAll('[data-position]').forEach(b=>b.onclick=()=>position(b.dataset.position))
+show()
+</script>
+</body>
+</html>

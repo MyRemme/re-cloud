@@ -549,6 +549,79 @@ def packet(p, root=None):
     return digest
 
 
+def sampled_packet(ctx, ob):
+    """Evaluate deformed geometry in the volume's local space without changing its saved outline."""
+    p = ob.ac_cloud
+    if not p.outline or not p.source:
+        raise ValueError('逐帧模型需要有效的源模型')
+    dg = ctx.evaluated_depsgraph_get()
+    cloud = ob.evaluated_get(dg).matrix_world
+    if abs(cloud.to_3x3().determinant()) < 1e-12:
+        raise ValueError('云对象缩放为零')
+    inverse = cloud.inverted()
+    span = p.mesh_span
+
+    def evaluate(src, center=None, check_closed=False):
+        if not src or src.type not in SUPPORTED:
+            raise ValueError('逐帧布尔对象缺失，请重新指定或禁用此项')
+        ev = src.evaluated_get(dg)
+        mesh = ev.to_mesh()
+        try:
+            if mesh is None or not mesh.vertices:
+                raise ValueError(src.name + ' 的评估网格为空，请实现实例并检查可见性')
+            rel = inverse @ ev.matrix_world
+            mesh.transform(rel)
+            if rel.to_3x3().determinant() < 0:
+                mesh.flip_normals()
+            mesh.update()
+            verts, faces = buffers(mesh)
+            if not np.all(np.isfinite(verts)):
+                raise ValueError(src.name + ' 的顶点坐标无效')
+            if center is None:
+                lo, hi = verts.min(0), verts.max(0)
+                if float(max(hi-lo)) < 1e-6:
+                    raise ValueError('源模型尺寸无效')
+                center = (lo+hi)*.5
+            verts -= center
+            verts *= 512.0/span
+            closed = True
+            if check_closed:
+                mesh.transform(Matrix.Scale(512.0/span, 4) @ Matrix.Translation(-Vector(center)))
+                closed = _is_closed(mesh)
+            return verts, faces, center, closed
+        finally:
+            ev.to_mesh_clear()
+
+    verts, faces, center, _ = evaluate(p.source)
+    ops = []
+    for it in p.booleans:
+        if not it.enabled:
+            continue
+        ov, ot, _, closed = evaluate(it.obj, center, it.surface == 'AUTO')
+        ops.append(dict(verts=ov, tri=ot, op=it.op, surface=it.surface, closed=closed,
+                        shell=it.shell, smooth=it.smooth, weight=it.weight))
+    return dict(base=(verts, faces), ops=ops), center.tolist()
+
+
+def send_sample(packet, root, mesh_id):
+    """Only the one in-flight mesh is on disk. An unchanged shape stays in the worker."""
+    marker = root/'outline.tag'
+    if marker.is_file() and marker.read_text(encoding='utf8') == mesh_id:
+        return mesh_id
+    verts, tri = packet['base']
+    ops = packet['ops']
+    arrays = dict(verts=verts, tri=tri, op_count=np.array([len(ops)], dtype=np.int32))
+    meta = []
+    for i, op in enumerate(ops):
+        arrays[f'op_{i}_verts'] = op['verts']
+        arrays[f'op_{i}_tri'] = op['tri']
+        meta.append({k:v for k,v in op.items() if k not in ('verts', 'tri')})
+    np.savez(root/'outline.npz', **arrays)
+    (root/'outline_ops.json').write_text(json.dumps(meta), encoding='utf8')
+    marker.write_text(mesh_id, encoding='utf8')
+    return mesh_id
+
+
 def is_hidden(source, view_layer=None):
     if not source:
         return False

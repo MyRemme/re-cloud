@@ -1,0 +1,414 @@
+{
+  "archive": "re-cloud-1.6.0.zip",
+  "sha256": "0b5fd3637a9e595ad2e45249cd18de5a244979872786d992ea6c01b58faad89b",
+  "studies": {
+    "Ember": {
+      "objects": 16,
+      "volumes": 6,
+      "total_bytes": 62340720,
+      "materials": 6,
+      "vdb_unchanged": true,
+      "vdb_set_sha256": "c974e82c4289ae2bdc3075fb7118842006396cfd0e922188957f223c15d0b618",
+      "images": {
+        "before": {
+          "image": "Ember_before.png",
+          "sha256": "c032e0e3fa20d25eb61e13ca367d2de426c2e87fe1d706a8ccc342026d66f232",
+          "seconds": 53.6004,
+          "white_percent": 0.0,
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "image": "Ember_after.png",
+          "sha256": "9f5d44a2773b1472a410c84da496e1b6c2610f08ff273d1474a7fcaf93da5f3f",
+          "seconds": 49.0082,
+          "white_percent": 0.0,
+          "pixels_changed": 1235510,
+          "max_8bit": 120,
+          "mean_8bit": 23.5454988
+        },
+        "fast": {
+          "image": "Ember_fast.png",
+          "sha256": "39524b753e854755248a9c8fe57a8329e7b6a7f93c59f026f417c8c84ac0cfed",
+          "seconds": 33.0826,
+          "white_percent": 0.0,
+          "pixels_changed": 1235055,
+          "max_8bit": 89,
+          "mean_8bit": 20.7548598
+        }
+      },
+      "native_reopen": true
+    },
+    "Azure": {
+      "objects": 12,
+      "volumes": 5,
+      "total_bytes": 74876305,
+      "materials": 5,
+      "vdb_unchanged": true,
+      "vdb_set_sha256": "8001b19f3767f0e7ce6d6f4b397190e60aa945d3493d0ad5f559caf646c649b0",
+      "images": {
+        "before": {
+          "image": "Azure_before.png",
+          "sha256": "70bdffed1b0a0fd0d3679f364167fff6a5a9ec0c8ea2cdee8c7fde04d3b020b7",
+          "seconds": 21.6261,
+          "white_percent": 0.0,
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "image": "Azure_after.png",
+          "sha256": "9d65cdfc4b8045421816aa721ea2ec10597dc261998ac4fb7907280d3cc96cfb",
+          "seconds": 24.1798,
+          "white_percent": 0.0,
+          "pixels_changed": 1196606,
+          "max_8bit": 143,
+          "mean_8bit": 14.4244456
+        }
+      },
+      "native_reopen": true
+    },
+    "Lilac": {
+      "objects": 18,
+      "volumes": 6,
+      "total_bytes": 71404778,
+      "materials": 6,
+      "vdb_unchanged": true,
+      "vdb_set_sha256": "a7ba84b4e38131a23ab6d63fed2f1b124ba97f4b0f78342ad535df744a8bab66",
+      "images": {
+        "before": {
+          "image": "Lilac_before.png",
+          "sha256": "79e0a624e20f30b51907eb321c1ca458f7fa7a126eed66423d38faea7c0727e4",
+          "seconds": 37.8066,
+          "white_percent": 0.0,
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "image": "Lilac_after.png",
+          "sha256": "f7a0fda86059d29314bd2dfb707b32800514fd2bdd2fc7da5ec529404af698bb",
+          "seconds": 44.2399,
+          "white_percent": 0.0,
+          "pixels_changed": 1365615,
+          "max_8bit": 91,
+          "mean_8bit": 24.846848
+        }
+      },
+      "native_reopen": true
+    },
+    "Jade": {
+      "objects": 12,
+      "volumes": 6,
+      "total_bytes": 140147429,
+      "materials": 6,
+      "vdb_unchanged": true,
+      "vdb_set_sha256": "214539dd2341985cca30aa67e75b75fc212f2397551af72683b33e698615bcc2",
+      "images": {
+        "before": {
+          "image": "Jade_before.png",
+          "sha256": "94e8cc8c18ebaa6b1a5000d5349e825a42a3e17013230291ea5cdee65608819d",
+          "seconds": 29.1424,
+          "white_percent": 0.0,
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "image": "Jade_after.png",
+          "sha256": "b7bbe28abe492984d93627de6838f774a9f2d15a2ece97bd8e610df7aae0f79b",
+          "seconds": 61.0153,
+          "white_percent": 0.0,
+          "pixels_changed": 1421558,
+          "max_8bit": 144,
+          "mean_8bit": 14.5763104
+        }
+      },
+      "native_reopen": true
+    }
+  },
+  "settings": {
+    "engine": "CYCLES",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "samples": 24,
+    "seed": 316,
+    "step": 0.800000011920929,
+    "transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": -0.3199999928474426,
+    "lens": 40.0
+  },
+  "blender": "5.2.2 LTS",
+  "devices": [
+    "NVIDIA GeForce RTX 4060 Laptop GPU"
+  ],
+  "benchmark": {
+    "settings": {
+      "engine": "CYCLES",
+      "resolution": [
+        960,
+        540
+      ],
+      "samples": 8,
+      "seed": 316,
+      "step": 1.2000000476837158,
+      "transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "exposure": -0.3199999928474426,
+      "lens": 40.0
+    },
+    "labels": {
+      "A": "original",
+      "B": "full",
+      "C": "ramp_only"
+    },
+    "durations_s": {
+      "A": [
+        5.49956,
+        5.22349,
+        5.39769,
+        5.23001,
+        5.29552,
+        5.42962,
+        5.50307,
+        5.41549
+      ],
+      "B": [
+        5.85268,
+        6.00719,
+        5.75321,
+        5.74717,
+        5.92914,
+        5.9772,
+        6.51882,
+        6.14756
+      ],
+      "C": [
+        5.22584,
+        5.16931,
+        5.27105,
+        5.25052,
+        5.38153,
+        5.38765,
+        5.55462,
+        5.86778
+      ]
+    },
+    "medians_s": {
+      "A": 5.40659,
+      "B": 5.95317,
+      "C": 5.32629
+    },
+    "change_percent": {
+      "B": 10.109,
+      "C": -1.485
+    },
+    "median_operator_ms": 6.714,
+    "ranges_s": {
+      "A": [
+        5.2235,
+        5.5031
+      ],
+      "B": [
+        5.7472,
+        6.5188
+      ],
+      "C": [
+        5.1693,
+        5.8678
+      ]
+    }
+  },
+  "benchmark_jade": {
+    "settings": {
+      "engine": "CYCLES",
+      "resolution": [
+        960,
+        540
+      ],
+      "samples": 8,
+      "seed": 316,
+      "step": 1.2000000476837158,
+      "transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "exposure": -0.3199999928474426,
+      "lens": 40.0
+    },
+    "labels": {
+      "A": "original",
+      "B": "full",
+      "C": "ramp_only"
+    },
+    "durations_s": {
+      "A": [
+        5.33184,
+        5.14075,
+        5.33674,
+        5.14779,
+        5.33163,
+        5.21318
+      ],
+      "B": [
+        5.9308,
+        5.90036,
+        6.14462,
+        6.02057,
+        5.79578,
+        5.82387
+      ],
+      "C": [
+        5.49075,
+        5.26966,
+        5.29076,
+        5.2579,
+        5.19509,
+        5.23247
+      ]
+    },
+    "medians_s": {
+      "A": 5.2724,
+      "B": 5.91558,
+      "C": 5.26378
+    },
+    "change_percent": {
+      "B": 12.199,
+      "C": -0.163
+    },
+    "median_operator_ms": 5.951,
+    "ranges_s": {
+      "A": [
+        5.1408,
+        5.3367
+      ],
+      "B": [
+        5.7958,
+        6.1446
+      ],
+      "C": [
+        5.1951,
+        5.4907
+      ]
+    }
+  },
+  "jade_1080_repeat": {
+    "settings": {
+      "engine": "CYCLES",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "samples": 24,
+      "seed": 316,
+      "step": 0.800000011920929,
+      "transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "exposure": -0.3199999928474426,
+      "lens": 40.0
+    },
+    "images": {
+      "before": {
+        "image": "Jade_before.png",
+        "sha256": "05a52b1ea777dfc3336e7aa32f6c135dffe05f8d4e7e033659e99c426b682c35",
+        "seconds": 23.536,
+        "delta_from_delivery": {
+          "pixels_changed": 361,
+          "max_8bit": 1,
+          "mean_8bit": 5.8e-05
+        }
+      },
+      "after": {
+        "image": "Jade_after.png",
+        "sha256": "e6a81c84fbf4330ff30f46a8df26bd37e0707e5028f8af43edf0dc325023bf82",
+        "seconds": 27.5853,
+        "delta_from_delivery": {
+          "pixels_changed": 363,
+          "max_8bit": 1,
+          "mean_8bit": 5.84e-05
+        }
+      },
+      "fast": {
+        "image": "Jade_fast.png",
+        "sha256": "d867a8bbc77e2ed7ea392a1972e32e8a6f2876852090d34483ead4039e4ca117",
+        "seconds": 24.5815
+      }
+    }
+  },
+  "restore": {
+    "CYCLES": {
+      "settings": {
+        "engine": "CYCLES",
+        "resolution": [
+          768,
+          432
+        ],
+        "samples": 6,
+        "seed": 316,
+        "step": 1.2000000476837158,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0
+      },
+      "repeat": {
+        "pixels_changed": 53,
+        "max_8bit": 1,
+        "mean_8bit": 5.32e-05
+      },
+      "after": {
+        "pixels_changed": 205640,
+        "max_8bit": 122,
+        "mean_8bit": 23.528252
+      },
+      "fast": {
+        "pixels_changed": 204900,
+        "max_8bit": 97,
+        "mean_8bit": 20.7230491
+      },
+      "restored": {
+        "pixels_changed": 60,
+        "max_8bit": 1,
+        "mean_8bit": 6.03e-05
+      }
+    },
+    "BLENDER_EEVEE": {
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 64,
+        "seed": 316,
+        "step": 0.800000011920929,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0
+      },
+      "repeat": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "after": {
+        "pixels_changed": 535777,
+        "max_8bit": 123,
+        "mean_8bit": 22.5139276
+      },
+      "fast": {
+        "pixels_changed": 536767,
+        "max_8bit": 74,
+        "mean_8bit": 20.5590278
+      },
+      "restored": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      }
+    }
+  }
+}

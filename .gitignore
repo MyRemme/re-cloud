@@ -19,6 +19,9 @@ releases/
 /Studio13/
 /Studio14/*
 !/Studio14/Aurelia_Wind.mp4
+/Studio15/*
+!/Studio15/Timeline.mp4
+/Studio16/
 /交接文档.md
 /1.4 验收记录.md
 /tests/live11/
@@ -33,3 +36,5 @@ releases/
 /tests/**/*.png
 /tests/**/*.json
 !/tests/v14/bench_1??_?.json
+!/tests/v15/benchmark_results.json
+!/tests/v16/measurements.json

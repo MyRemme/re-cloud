@@ -1,58 +1,59 @@
-# re-cloud · 风生云起
+# re-cloud · 天光云影
 
-**Blender 5.2 体积云插件 · v1.4.0**　|　Windows x64 · NVIDIA CUDA
+**Blender 5.2 体积云插件 · 1.6.0 本地版**　|　Windows x64 · NVIDIA CUDA
 
-从 42 种云形或自己的模型开始造型，用高度曲线调整云底和云顶，用风场让云团飘移、翻滚和消散。烘焙完成后，Blender 可以直接播放 OpenVDB 序列。
+用控制球、模型或 42 种云形生成体积云，烘焙为 Blender 原生 OpenVDB 静帧或序列。1.6 可以直接给已烘焙的云调色。选择轻量档保留色带和高光，或在完整档里用云底明暗和远景雾色区分层次。
 
-[下载安装包](https://github.com/MyRemme/re-cloud/releases/download/v1.4.0/re-cloud-1.4.0.zip)　·　[观看 6 秒演示](Studio14/Aurelia_Wind.mp4)　·　[动画与风场指南](风生云起%201.4%20使用指南.md)　·　[造型与光照手册](使用说明.md)
+[安装包](re-cloud-1.6.0.zip)　·　[本地拖动对比](docs/v16/index.html)　·　[使用指南](天光云影%201.6%20使用指南.md)　·　[实测与验收](tests/v16/验收.md)
 
-![暮色流云](docs/Ribbon.png)
+![熔金晚霞，Blender Cycles CUDA 1920 × 1080 实测](docs/v16/Ember_after.png)
 
-## 安装
+## 四组实测
 
-本次更新统一了项目名、插件名和侧栏名称。版本保持 1.4.0，旧工程与预设可以继续使用。
+每组使用同一台相机、同一片天空和同一批 VDB，渲染前后只切换云材质。点击原图可查看 1920 × 1080 的细节。离线对比页需要和 PNG 放在同一目录。
 
-1. 下载 [re-cloud-1.4.0.zip](re-cloud-1.4.0.zip)，保留 ZIP 格式。
-2. 打开 Blender 的「编辑 → 偏好设置 → 插件」，从右上角菜单选择「从磁盘安装」。
-3. 启用 **re-cloud · 风生云起**。在物体模式的 3D 视图中按 `N`，打开 **re-cloud** 侧栏。
-4. 点击「新建体积云」，在艺术配方中选「盛夏积云」，然后在「动态云与 VDB 序列」中点击「动态预览」。
+| 场景 | 1.5 原景 | 1.6 完整效果 |
+| --- | --- | --- |
+| 熔金晚霞 · 16 朵云 | ![晚霞原景](docs/v16/Ember_before.png) | ![晚霞完整档](docs/v16/Ember_after.png) |
+| 晴空映雪 · 12 朵云 | ![晴空原景](docs/v16/Azure_before.png) | ![晴空完整档](docs/v16/Azure_after.png) |
+| 紫暮余晖 · 18 朵云 | ![紫暮原景](docs/v16/Lilac_before.png) | ![紫暮完整档](docs/v16/Lilac_after.png) |
+| 雨后青岚 · 12 朵云 | ![雨后原景](docs/v16/Jade_before.png) | ![雨后完整档](docs/v16/Jade_after.png) |
 
-插件内含预编译 PTX，使用第一块 CUDA 设备。为兼容旧工程与已有配方，Python 模块沿用 `aurelia_clouds`，本地配方和缓存目录仍为 `AureliaClouds`。从旧版升级后请重启 Blender。
+## 安装与操作
 
-## 从源码体验示例
+1. 下载或选取 [re-cloud-1.6.0.zip](re-cloud-1.6.0.zip)，保留 ZIP 格式。在 Blender「编辑 → 偏好设置 → 插件」的菜单选择「从磁盘安装」。
+2. 启用 **re-cloud · 天光云影**。升级旧版后重启 Blender。进入物体模式，按 `N`，打开 **re-cloud** 侧栏。
+3. 选中已烘焙的云，或点击「新建体积云」。在「天光云影」中点一个预设。点击「关闭并恢复原色」即可比较。纯物理模式下请先在「烘焙光照」中切换到预烘焙或混合。
+4. 打开「轻量 · 仅色带」方便预览。需要同时改多朵云时，勾选「预设与开关作用于选中云」。微调数值后用「同步光色至选中云」。
 
-下载并解压完整仓库，或用 Git 克隆到本机。双击以下启动脚本，首次运行会在本地生成示例和相应的 VDB。也可以用环境变量 `BLENDER_EXE` 指定 Blender 5.2 的可执行文件。
+插件内含预编译 PTX，造云使用第一块 CUDA 设备。内部模块沿用 `aurelia_clouds`，历史缓存和本地配方目录仍为 `AureliaClouds`。已有工程默认保留原色。插件不附带场景和缓存。
 
-| 启动脚本 | 示例 |
+## 本地示例
+
+双击 [Open_Light_Studio.cmd](Open_Light_Studio.cmd) 即可打开落日示例。首次使用需要本地源码、1.5 测试用安装包和上方 1.6 安装包，生成后会复用工程。可以设置环境变量 `BLENDER_EXE` 指定 Blender。启动器只在该进程中加载本地版本，不保存全局偏好。
+
+| 入口 | 内容 |
 | --- | --- |
-| [Open_Wind_Studio.cmd](Open_Wind_Studio.cmd) | 48 帧盛夏积云循环动画 |
+| `Open_Light_Studio.cmd Azure` | 晴空映雪。另可指定 `Ember`、`Lilac`、`Jade` |
+| [Open_Timeline_Studio.cmd](Open_Timeline_Studio.cmd) | [96 帧太阳与局部风场动画](Studio15/Timeline.mp4) |
+| [Open_Wind_Studio.cmd](Open_Wind_Studio.cmd) | [48 帧盛夏积云循环动画](Studio14/Aurelia_Wind.mp4) |
 | [Open_Cloud_Studio.cmd](Open_Cloud_Studio.cmd) | 静态造型与材质预览 |
 
-| 盛夏积云 | 天空之塔 |
-| --- | --- |
-| ![盛夏积云](docs/Summer.png) | ![天空之塔](docs/Tower.png) |
+## 造型和动画
 
-## 创作工具
+- [造型与光照手册](使用说明.md) 包含控制球、模型转云、五种布尔组合、六层噪声、太阳跟随、三种光照模式和缓存管理。
+- [逐帧采样指南](逐影流云%201.5%20使用指南.md) 记录关键帧、形态键、修改器、逐帧模型和坏帧修复。
+- [风场与云海指南](风生云起%201.4%20使用指南.md) 介绍高度曲线、六种动画配方、局部风场、分层和共享实例。
 
-- **造型**　控制球、模型转云、五种布尔组合、六层噪声和局部影响器。
-- **动画**　分层风场、五条可编辑高度曲线、六种动画配方、循环、取消和断点续烘。
-- **光照**　预烘焙、混合、物理散射三种模式，支持太阳灯跟随与密度缓存复用。
-- **云海**　沿曲线、闭合区域或地表分布，按图层控制。每层共享最多八组体积网格。
+## 构建与验证
 
-播放草稿自动使用 64 或 80 档，暂停后逐步细化。建议先用 96 档试烘一小段，确定运动效果后再升至 192 或 256 档。详见 [RTX 4060 Laptop 性能对照](tests/v14/performance.md)。
-
-## 构建与测试
-
-普通打包只需要 Python。修改 `cumulus.cu` 时，请在 `CUDA_NVRTC_DIR` 或 `CUDA_PATH\bin` 提供 NVRTC 及其 builtins DLL，再运行 `python tools/compile_ptx.py`。第三方编译器和体积缓存不随仓库分发。
-
-在仓库根目录使用 PowerShell 运行以下命令。示例生成脚本会写入 `Studio14`，建议在干净的工作副本中执行。
+在仓库根目录运行以下 PowerShell 命令。构建需要 Python，运行 Blender 测试需安装 5.2，`--playback` 需要三代本地示例。完整复测步骤见 [验收记录](tests/v16/验收.md)。
 
 ```powershell
 python tests/package.py
-$B = $env:BLENDER_EXE
-& $B -b --factory-startup --disable-autoexec --python-exit-code 1 --python tests/v14/verify_zip.py
-& $B -b --factory-startup --disable-autoexec --python-exit-code 1 --python tests/v14/verify_features.py
-& $B -b --factory-startup --disable-autoexec --python-exit-code 1 --python tests/v14/verify_animation.py
-& $B -b --factory-startup --disable-autoexec --python-exit-code 1 --python tests/v14/showcases.py
-& $B -b --factory-startup --disable-autoexec --python-exit-code 1 --python tests/v14/playback.py
+python tests/v16/release.py $env:BLENDER_EXE --legacy --playback
 ```
+
+修改 `cumulus.cu` 时，在 `CUDA_NVRTC_DIR` 或 `CUDA_PATH\bin` 提供 NVRTC 及 builtins DLL，再运行 `python tools/compile_ptx.py`。第三方编译器与本地缓存均不随仓库分发。
+
+[公开仓库](https://github.com/MyRemme/re-cloud) 和 [公开版下载](https://github.com/MyRemme/re-cloud/releases/tag/v1.4.0) 对应 **re-cloud · 风生云起 1.4.0**。本地 1.6.0 独立打包。

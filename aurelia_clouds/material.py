@@ -1,5 +1,5 @@
 import bpy
-from . import geometry
+from . import geometry, atmosphere
 from .engine import PROFILES
 
 LIGHT_MODES = ('BAKED', 'HYBRID', 'PHYSICAL')
@@ -111,6 +111,18 @@ def paint(mat, p):
     mix = nodes.get('AC ModeMix')
     if mix is not None:
         mix.inputs[0].default_value = phys_weight
+    atmosphere.paint(mat, p)
+
+
+def refresh(mat, p):
+    # Do not repaint the original ramp or physical branch during purely
+    # atmospheric edits. An artist may have customized these by hand.
+    from . import base_paint_signature
+    if ((atmosphere.signature(p) or mat.get(atmosphere.MARKER))
+            and p.painted.partition('|')[0] == base_paint_signature(p)):
+        atmosphere.paint(mat, p)
+    else:
+        paint(mat, p)
 
 
 def make(p):

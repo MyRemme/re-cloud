@@ -1,13 +1,13 @@
 bl_info = {
-    "name": "re-cloud · 风生云起",
+    "name": "re-cloud · 天光云影",
     "author": "Aurelia",
-    "version": (1, 4, 0),
+    "version": (1, 6, 0),
     "blender": (5, 2, 0),
     "location": "3D View > Sidebar > re-cloud",
-    "description": "CUDA 动态云、局部风场、分层云海与 OpenVDB 序列烘焙（Windows / NVIDIA）",
+    "description": "CUDA 动态云、天光着色、分层云海和 OpenVDB 序列（Windows / NVIDIA）",
     "category": "Object",
 }
-from . import flow,weather,sequence,distribution
+from . import flow,weather,take,sampling,sequence,distribution,atmosphere
 if 'bpy' in locals():
     import importlib
     if 'live' in locals():
@@ -23,7 +23,7 @@ if 'bpy' in locals():
             _prev_utils.remove(_previews)
         except Exception:
             pass
-    for _mod in (flow,distribution,device, shape, geometry, E, presets, cache_mgr, material, cloudsea, live,weather,sequence):
+    for _mod in (flow,distribution,device, shape, geometry, E, presets, cache_mgr, atmosphere, material, cloudsea, live,weather,take,sampling,sequence):
         importlib.reload(_mod)
 else:
     import bpy
@@ -217,6 +217,7 @@ for k,name in zip(E.LAYERS,LAYER_LABELS):
     table[k+'_seed']=Int(name='种子',min=0,max=9999,default=0)
 
 weather.properties(table,PROFILES)
+atmosphere.properties(table)
 _SKIP_COPY={
     'curve_tree','regions','wind_object','clipboard','query','category','favorites',
     'folder','force','edited','is_cloud','stage','key','label','snapshot','painted','preview_level',
@@ -247,13 +248,17 @@ def folder(sc):
 def select(context,o):
     for q in context.selected_objects:q.select_set(False)
     o.select_set(True);context.view_layer.objects.active=o
-def paint_signature(p):
+def base_paint_signature(p):
     mode=getattr(p,'light_mode','BAKED')
     aniso=round(float(getattr(p,'anisotropy',0.45)),4)
     mix=round(float(getattr(p,'hybrid_mix',0.55)),4)
     if mode=='BAKED' and abs(aniso-0.45)<1e-4 and abs(mix-0.55)<1e-4:
         return repr((p.palette,p.gain))
     return repr((p.palette,p.gain,mode,aniso,mix))
+def paint_signature(p):
+    base=base_paint_signature(p)
+    look=atmosphere.signature(p)
+    return base+'|'+repr(look) if look else base
 def bool_signature(p):
     return tuple(
         (it.op,it.surface,round(it.shell,4),round(it.smooth,4),round(it.weight,4),
@@ -280,10 +285,12 @@ def snapshot(ob,baked_quality=None,weather_state=None):
 def repaint(ob):
     p=ob.ac_cloud
     mat=ob.active_material
+    if ob.library or ob.data.library:raise ValueError('请先本地化云对象')
     if not mat or not mat.node_tree or not mat.node_tree.nodes.get('AC Color'):
         raise ValueError('找不到原有云体色带')
-    if ob.data.users>1:ob.data=ob.data.copy()
-    if mat.users>1:mat=mat.copy();ob.active_material=mat
+    if ob.data.users>1 and ob.material_slots[ob.active_material_index].link=='DATA':
+        ob.data=ob.data.copy()
+    if mat.users>1 or mat.library:mat=mat.copy();ob.active_material=mat
     if getattr(p,'light_mode','BAKED')!='BAKED' and not mat.node_tree.nodes.get('AC ModeMix'):
         name=mat.name
         fresh=material.make(p)
@@ -291,11 +298,14 @@ def repaint(ob):
         if not mat.users and not mat.library:bpy.data.materials.remove(mat)
         fresh.name=name
     else:
-        material.paint(mat,p)
+        material.refresh(mat,p)
     ob.visible_shadow=(getattr(p,'light_mode','BAKED')!='BAKED')
     p.painted=paint_signature(p)
 def generate(context,ob,draft):
     sc=context.scene;p=ob.ac_cloud if ob else sc.ac_cloud
+    if ob and p.follow_sun:
+        context.view_layer.update()
+        live.preview._sync_sun(ob,sc.ac_sun)
     recipe=E.plan(p,controls(ob),draft,geometry.packet(p),weather.capture(p,ob,sc))
     path,hit=E.bake(recipe,folder(sc),draft,sc.ac_cloud.force)
     assign_volume(context,ob,draft,path,recipe[0]['dims'],recipe[2])
@@ -305,7 +315,11 @@ def assign_volume(context,ob,draft,path,dims,key,automatic=False,provisional=Fal
     size=path.stat().st_size
     tag=geometry.title(p)
     volume=bpy.data.volumes.new(('轮廓 · ' if p.outline else 'VDB · ')+tag)
-    volume.filepath=bpy.path.relpath(str(path)) if bpy.data.filepath else str(path)
+    try:
+        volume.filepath=bpy.path.relpath(str(path)) if bpy.data.filepath else str(path)
+    except ValueError:
+        # Windows caches can live on a different drive from the .blend.
+        volume.filepath=str(path)
     volume.render.precision='HALF';volume.render.space='OBJECT'
     volume.display.density=.5;volume.display.wireframe_type='BOXES'
     volume.grids.load()
@@ -334,7 +348,7 @@ def assign_volume(context,ob,draft,path,dims,key,automatic=False,provisional=Fal
         mat=ob.active_material
         replaced_mat=None;replaced_name=None
         if mat and mat.node_tree and mat.node_tree.nodes.get('AC Color'):
-            if mat.users>1:mat=mat.copy()
+            if mat.users>1 or old.users>1 or mat.library:mat=mat.copy()
             if getattr(p,'light_mode','BAKED')!='BAKED' and not mat.node_tree.nodes.get('AC ModeMix'):
                 replaced_mat=mat;replaced_name=mat.name
                 mat=material.make(p)
@@ -357,22 +371,21 @@ def assign_volume(context,ob,draft,path,dims,key,automatic=False,provisional=Fal
     if not automatic:select(context,ob)
     ob.update_tag()
 def _baked_vdb_valid(ob,p):
-    if p.stage!='BAKED' or not p.key:return False
-    if E.plan(p,controls(ob),False,geometry.packet(p),weather.capture(p,ob,bpy.context.scene))[2]==p.key:
-        return True
+    if p.stage!='BAKED' or not p.key or ob.data.is_sequence:return False
+    src=Path(bpy.path.abspath(ob.data.filepath))
+    if not src.is_file():return False
+    try:
+        import openvdb as v
+        meta=v.readAllGridMetadata(str(src))
+        if len(meta)!=2 or {g.name for g in meta}!={'density','sunlight'} or not all(str(g['recipe'])==p.key for g in meta):
+            return False
+    except Exception:
+        return False
+    if E.plan(p,controls(ob),False,geometry.packet(p),weather.capture(p,ob,bpy.context.scene))[2]==p.key:return True
     # Allow exporting clean pre-baked LOD clouds (e.g. Cloud Sea 192/128/96 tiers)
     # whose snapshot matches and whose on-disk VDB metadata recipe equals p.key.
     if p.snapshot!=snapshot(ob):return False
-    src=Path(bpy.path.abspath(ob.data.filepath))
-    if not src.is_file():return False
-    if ob.get('ac_lod_quality') or ob.get('ac_cloud_sea'):
-        try:
-            import openvdb as v
-            meta=v.readAllGridMetadata(str(src))
-            return {g.name for g in meta}=={'density','sunlight'} and all(str(g['recipe'])==p.key for g in meta)
-        except Exception:
-            return False
-    return False
+    return bool(ob.get('ac_lod_quality') or ob.get('ac_cloud_sea'))
 def export_asset(ob):
     p=ob.ac_cloud
     if not _baked_vdb_valid(ob,p):
@@ -545,14 +558,19 @@ def convert_model(context,ob=None):
 
 def _format_cache_summary(stats):
     if not stats['exists']:return '缓存目录尚未创建'
-    return (f"共 {stats['total_count']} 文件 ({cache_mgr.format_bytes(stats['total_bytes'])})"
-            f" · 烘焙 {stats['bake_count']} · 预览 {stats['preview_count']}"
-            f" (可清理 {stats['unreferenced_preview_count']} / {cache_mgr.format_bytes(stats['unreferenced_preview_bytes'])})")
+    lines=[f"共 {stats['total_count']} 文件 · {cache_mgr.format_bytes(stats['total_bytes'])}",
+           f"静帧 {stats['bake_count']} · 预览 {stats['preview_count']}"]
+    if stats['sequence_count']:
+        lines.append(f"序列 {stats['sequence_count']} 组 / {stats['sequence_frames']} 帧 · {cache_mgr.format_bytes(stats['sequence_bytes'])}")
+    lines.append(f"可清理预览 {stats['unreferenced_preview_count']} · {cache_mgr.format_bytes(stats['unreferenced_preview_bytes'])}")
+    if stats['incomplete_scan']:lines.append('部分目录不可读，统计可能不完整')
+    return '\n'.join(lines)
 
 def run(context,action):
     sc=context.scene;ob=cloud(context)
     p=ob.ac_cloud if ob else sc.ac_cloud
     if sequence.job.active and action!='SEQ_CANCEL':raise ValueError('请先结束序列任务')
+    if action.startswith('LOOK_'):return atmosphere.action(context,ob,p,action)
     if action.startswith(('FX_','ART_','SEQ_')):
         if action!='SEQ_CANCEL' and ob and (ob.library or ob.data.library):raise ValueError('请先本地化云对象')
         if action.startswith('SEQ_'):return sequence.action(context,ob,action)
@@ -645,7 +663,7 @@ def run(context,action):
             if p.curve_tree:sc.ac_cloud.curve_tree=p.curve_tree.copy()
             copy_fields=(('profile','width','height','depth','seed','density','turbulence','erosion',
                           'azimuth','elevation','light','bias','light_mode','anisotropy','hybrid_mix',
-                          'follow_sun','palette','gain','preview','quality')+E.NOISE_FIELDS+E.LIGHT_FIELDS+weather.WIND)
+                          'follow_sun','palette','gain','preview','quality')+E.NOISE_FIELDS+E.LIGHT_FIELDS+weather.WIND+atmosphere.FIELDS)
             for field in copy_fields:
                 val=getattr(p,field)
                 if field=='quality' and not val:val='SOURCE'
@@ -720,10 +738,10 @@ def run(context,action):
     if action=='COLOR':
         repaint(ob);return '配色已更新'
     if action=='SUN':
-        sun=sc.ac_sun
-        if not sun or sun.type!='LIGHT' or sun.data.type!='SUN':raise ValueError('请指定一盏太阳灯')
-        direction=ob.matrix_world.to_3x3().inverted_safe()@(sun.matrix_world.to_quaternion()@Vector((0,0,1)))
-        direction.normalize();p.azimuth=math.atan2(direction.y,direction.x);p.elevation=math.asin(max(-1,min(1,direction.z)))
+        context.view_layer.update()
+        angles=live.sun_angles(ob,sc.ac_sun)
+        if angles is None:raise ValueError('请指定一盏太阳灯')
+        p.azimuth,p.elevation=angles
         return '已读取局部太阳方向'
     if action=='EDIT':
         if p.edited:raise ValueError('已进入控制球模式')
@@ -748,6 +766,9 @@ class AC_OT_action(bpy.types.Operator):
     action:String(options={'SKIP_SAVE'})
     def invoke(self,context,event):
         if self.action=='SEA_CLEAR':return context.window_manager.invoke_confirm(self,event,title='清空全部云海图层？')
+        if self.action=='CACHE_CLEAN':
+            return context.window_manager.invoke_confirm(self,event,title='清理未引用的预览？',
+                message='仅检查当前工程。其他工程共用此目录时请先备份。序列与正式烘焙会保留。')
         if self.action=='RESET':
             return context.window_manager.invoke_confirm(self,event,title='恢复预设轮廓？',message='会移除这朵云的控制球和手动造型。')
         return self.execute(context)
@@ -769,6 +790,23 @@ def btn(row,action,text,icon='NONE',active=False):
     row.operator('aurelia.cloud',text=text,icon=icon,depress=active).action=action
 def sun_filter(self,o):return o.type=='LIGHT' and o.data.type=='SUN'
 
+def cloud_status(sc,ob):
+    p=ob.ac_cloud
+    if ob.data.is_sequence:return 'VDB 序列 · '+p.label,'VOLUME_DATA'
+    if sc.ac_live and live.preview.message and live.preview.owner in (None,(sc.session_uid,ob.session_uid)):
+        return live.preview.message,'INFO'
+    # A deleted curve node must not prevent drawing the controls that repair it.
+    try:
+        state=weather.capture(p,ob,sc)
+        if p.snapshot!=snapshot(ob,weather_state=state):
+            if p.stage=='BAKED' and any(p.snapshot==snapshot(ob,q,state) for q in ('SOURCE','256','384','512','768','1024')):
+                return '精度已变，点击烘焙 VDB','INFO'
+            return ('等待预览' if sc.ac_live else '造型或光照已变，请刷新预览'),'INFO'
+    except (ValueError,ReferenceError,RuntimeError) as exc:
+        return str(exc),'ERROR'
+    if p.painted!=paint_signature(p):return '请点击更新配色','INFO'
+    return ('预览  ' if p.stage=='PREVIEW' else '已烘焙  ')+p.label,'NONE'
+
 class AC_PT_main(bpy.types.Panel):
     bl_label=bl_info['name']
     bl_idname='AC_PT_main'
@@ -783,7 +821,7 @@ class AC_PT_main(bpy.types.Panel):
         lay.label(text=device.monitor.sample(),icon='MEMORY')
         if sequence.job.active:
             lay.progress(factor=sequence.job.fraction,type='BAR',text=sequence.job.status)
-            btn(lay,'SEQ_CANCEL','取消烘焙 · 保留已完成帧','CANCEL')
+            btn(lay,'SEQ_CANCEL','取消校验' if sequence.job.loading else '取消烘焙 · 保留已完成帧','CANCEL')
             return
         ee=sc.render.engine=='BLENDER_EEVEE'
         row=lay.row(align=True)
@@ -808,17 +846,12 @@ class AC_PT_main(bpy.types.Panel):
         if find_template(context.active_object):btn(lay,'FROM','从选中的原版云创建副本','DUPLICATE')
         if ob:
             lay.label(text=ob.name,icon='VOLUME_DATA')
-            if ob.data.is_sequence:lay.label(text='VDB 序列 · '+p.label)
-            elif sc.ac_live and live.preview.message and live.preview.owner in (None,(sc.session_uid,ob.session_uid)):
-                lay.label(text=live.preview.message,icon='INFO')
-            elif p.stage=='BAKED' and p.snapshot!=snapshot(ob) and any(p.snapshot==snapshot(ob,q) for q in ('SOURCE','256','384','512','768','1024')):
-                lay.label(text='精度已变，点击烘焙 VDB',icon='INFO')
-            elif p.snapshot!=snapshot(ob):lay.label(text='等待预览' if sc.ac_live else '造型或光照已变，请刷新预览',icon='INFO')
-            elif p.painted!=paint_signature(p):lay.label(text='请点击更新配色',icon='INFO')
-            else:lay.label(text=('预览  ' if p.stage=='PREVIEW' else '已烘焙  ')+p.label)
+            message,icon=cloud_status(sc,ob)
+            lay.label(text=message,icon=icon)
         else:lay.label(text='先设置参数，再于游标处新建')
 
         weather.draw_art(lay,sc.ac_cloud,p,btn)
+        atmosphere.draw(lay,sc,p,ob,btn)
         weather.draw_weather(lay,p,ob,btn)
         box=lay.box();box.label(text='轮廓与细节',icon='MOD_DISPLACE')
         col=box.column(align=True);col.enabled=not p.edited
@@ -943,7 +976,8 @@ class AC_PT_main(bpy.types.Panel):
         row=sub.row(align=True)
         row.prop(sc,'ac_open_cache',text='缓存管理',icon='TRIA_DOWN' if sc.ac_open_cache else 'TRIA_RIGHT',emboss=False)
         if sc.ac_open_cache:
-            sub.label(text=sc.ac_cache_summary or '点击扫描查看缓存占用')
+            for line in (sc.ac_cache_summary or '点击扫描查看缓存占用').splitlines():
+                sub.label(text=line)
             row=sub.row(align=True)
             btn(row,'CACHE_SCAN','扫描缓存','VIEWZOOM')
             btn(row,'CACHE_CLEAN','清理预览缓存','TRASH')
@@ -988,6 +1022,8 @@ def register():
     bpy.types.Scene.ac_open_bool=Bool(name='布尔组合',default=False)
     bpy.types.Scene.ac_open_cache=Bool(name='缓存管理',default=False)
     bpy.types.Scene.ac_open_sea=Bool(name='云海生成器',default=False)
+    bpy.types.Scene.ac_look_selection=Bool(name='预设与开关作用于选中云',default=False,
+        description='点击天光预设或开关时一并处理所选云，跳过锁定光照的目标。滑块仅调整当前云')
     bpy.types.Scene.ac_cache_summary=String(name='缓存摘要',default='')
     live.register()
     sequence.register()
@@ -996,6 +1032,7 @@ def unregister():
     sequence.unregister()
     device.monitor.close()
     live.unregister()
+    del bpy.types.Scene.ac_look_selection
     del bpy.types.Scene.ac_open_bool,bpy.types.Scene.ac_open_cache,bpy.types.Scene.ac_open_sea,bpy.types.Scene.ac_cache_summary
     del bpy.types.Scene.ac_adaptive,bpy.types.Scene.ac_refine,bpy.types.Scene.ac_hide_source
     del bpy.types.Scene.ac_live,bpy.types.Scene.ac_original_tile,bpy.types.Scene.ac_tile

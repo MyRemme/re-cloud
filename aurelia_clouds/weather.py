@@ -65,6 +65,10 @@ def properties(table,profiles):
         rise=F(name='升腾速度',min=-5,max=5,default=.21),loop=B(name='无缝循环',default=True),
         begin=I(name='起始',default=1,min=1,max=99999),end=I(name='结束',default=250,min=2,max=99999),
         seq_res=Enum(name='序列精度',items=items(('64','96','128','160','192','256','320','384','512','768')),default='256'),
+        seq_sample=Enum(name='输入采样',options=set(),default='FIXED',items=[
+            ('FIXED','固定输入 · 快速','沿用 1.4 工作流。固定提交时的场景输入，只计算程序化演化'),
+            ('SCENE','逐帧参数','读取关键帧参数、风向、影响器、控制球和跟随的太阳灯方向，保留模型快照'),
+            ('DEFORM','逐帧模型','同时读取每帧评估后的源模型和已启用的布尔对象，适合形态键与修改器动画')]),
         resume=B(name='校验并跳过已有帧',default=True),
         art=Enum(name='艺术配方',items=items(ART)),category=Enum(name='分类',items=items(('全部','收藏','积云','云海','云带'))),
         query=S(name='搜索'),favorites=S(),clipboard=S(options={'SKIP_SAVE'}),
@@ -185,14 +189,14 @@ def apply_art(p):
 
 
 def group_fields():
-    from . import engine
+    from . import engine, atmosphere
     return dict(shape=('profile','width','depth','height','seed','density'),
                 noise=('turbulence','erosion','noise_preset')+engine.NOISE_FIELDS,
-                light=('azimuth','elevation','light','bias','palette','gain','light_mode','anisotropy','hybrid_mix','light_preset')+engine.LIGHT_FIELDS,
+                light=('azimuth','elevation','light','bias','palette','gain','light_mode','anisotropy','hybrid_mix','light_preset')+engine.LIGHT_FIELDS+atmosphere.FIELDS,
                 wind=WIND)
 
 def copy_settings(p):
-    return dict(graph=graph_points(p)) | {k:list(getattr(p,k)) if k=='response' or k.startswith('curve') else getattr(p,k)
+    return dict(graph=graph_points(p)) | {k:list(getattr(p,k)) if k in ('response','haze_color') or k.startswith('curve') else getattr(p,k)
             for fields in group_fields().values() for k in fields}
 
 def paste(p,values):
@@ -381,6 +385,12 @@ def draw_weather(lay,p,ob,btn):
         row.prop(p,'end')
         btn(box,'FX_RANGE','将场景时间轴设为此区间')
         box.prop(p,'seq_res')
+        box.prop(p,'seq_sample')
+        if p.seq_sample!='FIXED':
+            box.label(text='暂停播放后采样 · 自动恢复当前帧',icon='TIME')
+            if p.seq_sample=='DEFORM' and not (p.outline and p.source):
+                box.label(text='请先选择带源模型的模型云',icon='ERROR')
+            if p.loop:box.label(text='外部动画需自行首尾衔接',icon='INFO')
         box.prop(p,'resume')
         if ob:
             row=box.row(align=True)
@@ -388,7 +398,7 @@ def draw_weather(lay,p,ob,btn):
             btn(row,'SEQ_ESTIMATE','估算')
             row=box.row(align=True)
             btn(row,'SEQ_START','烘焙序列','RENDER_ANIMATION')
-            btn(row,'SEQ_LOAD','载入','IMPORT')
+            btn(row,'SEQ_LOAD','校验载入','IMPORT')
             if ob.data.is_sequence:btn(box,'PREVIEW','返回单帧编辑')
         if sequence.job.status:box.label(text=sequence.job.status)
 
