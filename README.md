@@ -6,7 +6,7 @@
 
 [安装包](re-cloud-1.6.1.zip)　·　[本地拖动对比](docs/v16/index.html)　·　[使用指南](天光云影%201.6%20使用指南.md)　·　[实测与验收](tests/v16/验收.md)
 
-当前 GitHub Release 已发布 1.6.0。`main` 正在迭代 1.6.1，修复重复材质标记节点的保护逻辑，完成验证后再发布。
+当前 GitHub Release 已发布 1.6.1。它修复了重复材质标记节点的保护逻辑，1.6.0 的示例工程和性能特征保持不变。
 
 ![熔金晚霞，Blender Cycles CUDA 1920 × 1080 实测](docs/v16/Ember_after.png)
 
@@ -58,4 +58,4 @@ python tests/v16/release.py $env:BLENDER_EXE --legacy --playback
 
 修改 `cumulus.cu` 时，在 `CUDA_NVRTC_DIR` 或 `CUDA_PATH\bin` 提供 NVRTC 及 builtins DLL，再运行 `python tools/compile_ptx.py`。第三方编译器与本地缓存均不随仓库分发。
 
-[公开版下载](https://github.com/MyRemme/re-cloud/releases/tag/v1.6.0) 对应 **re-cloud · 天光云影 1.6.0**。1.6.1 仍在本地验证阶段。
+[公开版下载](https://github.com/MyRemme/re-cloud/releases/tag/v1.6.1) 对应 **re-cloud · 天光云影 1.6.1**。完整示例工程沿用 1.6.0 Release 的已验证资产。
