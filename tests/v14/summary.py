@@ -22,7 +22,7 @@ for name in ('regr_v12_report','verify_v13_report'):
     assert read(name)['failed']==0
 for name in ('animation_report','zip_report','gui_report'):
     assert read(name)['status']=='PASS'
-archive=root/'re_cloud_1.4.0.zip'
+archive=root/'re-cloud-1.4.0.zip'
 with zipfile.ZipFile(archive) as z:
     assert len(z.namelist())==60 and z.testzip() is None
     assert all(z.read(n)==(root/n).read_bytes() for n in z.namelist())

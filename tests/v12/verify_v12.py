@@ -1142,7 +1142,7 @@ def test_b6_standalone_export_clean_blender():
     ob = bpy.context.object
     p = ob.ac_cloud
     assert ob.data.name.startswith("轮廓 · HeroCloudText"), f"Unexpected model volume name: {ob.data.name}"
-    prefix = "re_cloud" if a.bl_info["version"] >= (1, 4, 0) else "云上春庭"
+    prefix = "re-cloud" if a.bl_info["version"] >= (1, 4, 0) else "云上春庭"
     assert ob.active_material.name.startswith(f"{prefix} · HeroCloudText"), f"Profile leaked into material name: {ob.active_material.name}"
     # Verify AUTO palette painted 'gold' (top color > 3.0 linear) rather than 'leeward' (~1.46)
     ramp_top = ob.active_material.node_tree.nodes["AC Color"].color_ramp.elements[-1].color

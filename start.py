@@ -27,7 +27,7 @@ def sidebar():
             area.spaces.active.show_region_ui=True
             region=next((r for r in area.regions if r.type=='UI'),None)
             if region and hasattr(region,'active_panel_category'):
-                try:region.active_panel_category='re_cloud'
+                try:region.active_panel_category='re-cloud'
                 except (ValueError,TypeError,RuntimeError):pass
     return None
 if not bpy.app.background:bpy.app.timers.register(sidebar,first_interval=.65)

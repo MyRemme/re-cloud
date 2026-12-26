@@ -5,7 +5,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 addon=root/'aurelia_clouds'
 version=ast.literal_eval(ast.parse((addon/'__init__.py').read_text(encoding='utf8')).body[0].value)['version']
-archive=root/('re_cloud_'+'.'.join(map(str,version))+'.zip')
+archive=root/('re-cloud-'+'.'.join(map(str,version))+'.zip')
 files=sorted(p for p in addon.rglob('*') if p.is_file() and p.suffix in ('.py','.ptx','.cu','.json','.png'))
 assert sum(p.suffix=='.png' for p in files)==42
 assert all(addon.joinpath(name).is_file() for name in ('cumulus.ptx','weather.py','flow.py','sequence.py','distribution.py'))

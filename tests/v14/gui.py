@@ -35,7 +35,7 @@ def trial():
         ctx.view_layer.update()
     area.spaces.active.show_region_ui=True
     yield .4
-    reg.active_panel_category='re_cloud'
+    reg.active_panel_category='re-cloud'
     sc.ac_open_sea=True
     run('NEW')
     run('ART_盛夏积云')

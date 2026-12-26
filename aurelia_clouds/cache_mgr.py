@@ -1,4 +1,4 @@
-"""OpenVDB disk cache inspection and safe preview cleanup for re_cloud."""
+"""OpenVDB disk cache inspection and safe preview cleanup for re-cloud."""
 import os
 from pathlib import Path
 

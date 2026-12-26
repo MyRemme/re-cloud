@@ -1,9 +1,9 @@
 bl_info = {
-    "name": "re_cloud · 风生云起",
+    "name": "re-cloud · 风生云起",
     "author": "Aurelia",
     "version": (1, 4, 0),
     "blender": (5, 2, 0),
-    "location": "3D View > Sidebar > re_cloud",
+    "location": "3D View > Sidebar > re-cloud",
     "description": "CUDA 动态云、局部风场、分层云海与 OpenVDB 序列烘焙（Windows / NVIDIA）",
     "category": "Object",
 }
@@ -382,7 +382,7 @@ def export_asset(ob):
     if not src.is_file():raise ValueError('找不到烘焙文件，请重新烘焙')
     dst=src.parent/'Assets'
     dst.mkdir(exist_ok=True)
-    name='re_cloud_'+('Model' if p.outline else p.profile)+'_'+p.key[:8]
+    name='re-cloud-'+('Model' if p.outline else p.profile)+'_'+p.key[:8]
     target=dst/(name+'.blend')
     i=1
     while target.exists() or target.with_suffix('.vdb').exists():
@@ -774,7 +774,7 @@ class AC_PT_main(bpy.types.Panel):
     bl_idname='AC_PT_main'
     bl_space_type='VIEW_3D'
     bl_region_type='UI'
-    bl_category='re_cloud'
+    bl_category='re-cloud'
     @classmethod
     def poll(cls,context):return context.mode=='OBJECT'
     def draw(self,context):

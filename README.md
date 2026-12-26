@@ -1,18 +1,20 @@
-# re_cloud · 风生云起
+# re-cloud · 风生云起
 
 **Blender 5.2 体积云插件 · v1.4.0**　|　Windows x64 · NVIDIA CUDA
 
 从 42 种云形或自己的模型开始造型，用高度曲线调整云底和云顶，用风场让云团飘移、翻滚和消散。烘焙完成后，Blender 可以直接播放 OpenVDB 序列。
 
-[下载安装包](https://github.com/MyRemme/re_cloud/raw/refs/heads/main/re_cloud_1.4.0.zip)　·　[观看 6 秒演示](Studio14/Aurelia_Wind.mp4)　·　[动画与风场指南](风生云起%201.4%20使用指南.md)　·　[造型与光照手册](使用说明.md)
+[下载安装包](https://github.com/MyRemme/re-cloud/releases/download/v1.4.0/re-cloud-1.4.0.zip)　·　[观看 6 秒演示](Studio14/Aurelia_Wind.mp4)　·　[动画与风场指南](风生云起%201.4%20使用指南.md)　·　[造型与光照手册](使用说明.md)
 
 ![暮色流云](docs/Ribbon.png)
 
 ## 安装
 
-1. 下载 [re_cloud_1.4.0.zip](re_cloud_1.4.0.zip)，保留 ZIP 格式。
+本次更新统一了项目名、插件名和侧栏名称。版本保持 1.4.0，旧工程与预设可以继续使用。
+
+1. 下载 [re-cloud-1.4.0.zip](re-cloud-1.4.0.zip)，保留 ZIP 格式。
 2. 打开 Blender 的「编辑 → 偏好设置 → 插件」，从右上角菜单选择「从磁盘安装」。
-3. 启用 **re_cloud · 风生云起**。在物体模式的 3D 视图中按 `N`，打开 **re_cloud** 侧栏。
+3. 启用 **re-cloud · 风生云起**。在物体模式的 3D 视图中按 `N`，打开 **re-cloud** 侧栏。
 4. 点击「新建体积云」，在艺术配方中选「盛夏积云」，然后在「动态云与 VDB 序列」中点击「动态预览」。
 
 插件内含预编译 PTX，使用第一块 CUDA 设备。为兼容旧工程与已有配方，Python 模块沿用 `aurelia_clouds`，本地配方和缓存目录仍为 `AureliaClouds`。从旧版升级后请重启 Blender。

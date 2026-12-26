@@ -2,7 +2,7 @@
 import bpy,sys,zipfile,json,time,tempfile
 from pathlib import Path
 here=Path(__file__).resolve().parent
-archive=here.parents[1]/'re_cloud_1.4.0.zip'
+archive=here.parents[1]/'re-cloud-1.4.0.zip'
 with tempfile.TemporaryDirectory() as d:
     with zipfile.ZipFile(archive) as z:z.extractall(d)
     sys.path.insert(0,d)
@@ -10,14 +10,14 @@ with tempfile.TemporaryDirectory() as d:
     a.register()
     assert Path(a.__file__).is_relative_to(d)
     assert a.bl_info['version']==(1,4,0)
-    assert a.bl_info['name']=='re_cloud · 风生云起'
+    assert a.bl_info['name']=='re-cloud · 风生云起'
     assert a.AC_PT_main.bl_label==a.bl_info['name']
-    assert a.AC_PT_main.bl_category=='re_cloud'
+    assert a.AC_PT_main.bl_category=='re-cloud'
     sc=bpy.context.scene
     sc.ac_cloud.folder=str(Path(d)/'VDB')
     a.run(bpy.context,'NEW')
     ob=bpy.context.object
-    assert ob.active_material.name.startswith('re_cloud · ')
+    assert ob.active_material.name.startswith('re-cloud · ')
     a.run(bpy.context,'ART_盛夏积云')
     a.run(bpy.context,'FX_GRAPH')
     ob.ac_cloud.end=5

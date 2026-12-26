@@ -114,7 +114,7 @@ def paint(mat, p):
 
 
 def make(p):
-    mat = bpy.data.materials.new('re_cloud · ' + geometry.title(p))
+    mat = bpy.data.materials.new('re-cloud · ' + geometry.title(p))
     if mat.node_tree is None:
         mat.use_nodes = True
     mat.cycles.emission_sampling = 'NONE'

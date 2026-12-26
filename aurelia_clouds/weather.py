@@ -105,7 +105,7 @@ def clear_graph(p):
 
 def make_graph(p,points=None):
     clear_graph(p)
-    tree=bpy.data.node_groups.new('.re_cloud Height','ShaderNodeTree')
+    tree=bpy.data.node_groups.new('.re-cloud Height','ShaderNodeTree')
     tree['ac_height_curves']=True
     p.curve_tree=tree
     for i,name in enumerate(CURVES):

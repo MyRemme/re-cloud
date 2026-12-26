@@ -18,7 +18,7 @@ def launch():
         enabled='aurelia_clouds' in ctx.preferences.addons and hasattr(bpy.types.Object,'ac_cloud'))
     assert data['enabled'] and data['version']==[1,4,0]
     assert Path(a.__file__).resolve()==(root/'aurelia_clouds/__init__.py').resolve()
-    with zipfile.ZipFile(Path(bpy.data.filepath).parents[1]/'re_cloud_1.4.0.zip') as z:
+    with zipfile.ZipFile(Path(bpy.data.filepath).parents[1]/'re-cloud-1.4.0.zip') as z:
         assert all((root/n).read_bytes()==z.read(n) for n in z.namelist())
         data['verified_files']=len(z.namelist())
     ob=ctx.view_layer.objects.active
@@ -37,7 +37,7 @@ def launch():
     area.tag_redraw()
     save()
     yield .8
-    try:sidebar.active_panel_category='re_cloud'
+    try:sidebar.active_panel_category='re-cloud'
     except Exception as e:data['sidebar_note']=str(e)
     yield .8
     if not win.screen.is_animation_playing:

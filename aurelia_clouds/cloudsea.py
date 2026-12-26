@@ -1,4 +1,4 @@
-"""One-click Cloud Sea Generator for re_cloud.
+"""One-click Cloud Sea Generator for re-cloud.
 
 Designed for 《云上春庭》 and 8 GB VRAM GPUs (e.g. RTX 4060 Laptop):
 uses 3-tier distance LOD (near/mid/far) with shared OpenVDB volume instancing

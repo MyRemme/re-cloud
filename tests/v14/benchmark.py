@@ -6,8 +6,8 @@ here=Path(__file__).resolve().parent
 import zipfile
 release='1.3.0' if '--baseline' in sys.argv else '1.4.0'
 install=tempfile.TemporaryDirectory()
-prefix='Aurelia_Clouds' if release=='1.3.0' else 're_cloud'
-with zipfile.ZipFile(here.parents[1]/f'{prefix}_{release}.zip') as src:src.extractall(install.name)
+prefix='Aurelia_Clouds_' if release=='1.3.0' else 're-cloud-'
+with zipfile.ZipFile(here.parents[1]/f'{prefix}{release}.zip') as src:src.extractall(install.name)
 sys.path.insert(0,install.name)
 import aurelia_clouds as a
 a.register()

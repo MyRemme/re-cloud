@@ -1,4 +1,4 @@
-"""Built-in and user-saved noise recipes plus lighting presets for re_cloud."""
+"""Built-in and user-saved noise recipes plus lighting presets for re-cloud."""
 import json
 import math
 import os

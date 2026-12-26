@@ -24,7 +24,7 @@ class Preview:
     def start(self):
         if self.proc is not None and self.proc.poll() is None:return
         self.stop()
-        self.temp=tempfile.TemporaryDirectory(prefix='re_cloud-')
+        self.temp=tempfile.TemporaryDirectory(prefix='re-cloud-')
         self.root=Path(self.temp.name)
         self.proc=subprocess.Popen(
             [sys.executable,'-I',str(Path(__file__).with_name('preview_worker.py')),str(self.root)],

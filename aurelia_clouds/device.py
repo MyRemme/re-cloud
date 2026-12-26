@@ -19,7 +19,7 @@ class Driver:
         self.cmd('cuDeviceGetAttribute',byref(major),ci(75),dev)
         self.cmd('cuDeviceGetAttribute',byref(minor),ci(76),dev)
         self.arch=str(major.value)+str(minor.value)
-        print('re_cloud CUDA active device',name.value,'sm_'+self.arch,flush=True)
+        print('re-cloud CUDA active device',name.value,'sm_'+self.arch,flush=True)
         self.context=ptr()
         self.cmd('cuDevicePrimaryCtxRetain',byref(self.context),dev)
         self.cmd('cuCtxPushCurrent_v2',self.context)
