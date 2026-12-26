@@ -1,7 +1,7 @@
 bl_info = {
     "name": "re-cloud · 天光云影",
     "author": "Aurelia",
-    "version": (1, 6, 0),
+    "version": (1, 6, 1),
     "blender": (5, 2, 0),
     "location": "3D View > Sidebar > re-cloud",
     "description": "CUDA 动态云、天光着色、分层云海和 OpenVDB 序列（Windows / NVIDIA）",

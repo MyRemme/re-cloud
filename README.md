@@ -1,12 +1,12 @@
 # re-cloud · 天光云影
 
-**Blender 5.2 体积云插件 · 1.6.0 开发版**　|　Windows x64 · NVIDIA CUDA
+**Blender 5.2 体积云插件 · 1.6.1 开发版**　|　Windows x64 · NVIDIA CUDA
 
 用控制球、模型或 42 种云形生成体积云，烘焙为 Blender 原生 OpenVDB 静帧或序列。1.6 可以直接给已烘焙的云调色。选择轻量档保留色带和高光，或在完整档里用云底明暗和远景雾色区分层次。
 
-[安装包](re-cloud-1.6.0.zip)　·　[本地拖动对比](docs/v16/index.html)　·　[使用指南](天光云影%201.6%20使用指南.md)　·　[实测与验收](tests/v16/验收.md)
+[安装包](re-cloud-1.6.1.zip)　·　[本地拖动对比](docs/v16/index.html)　·　[使用指南](天光云影%201.6%20使用指南.md)　·　[实测与验收](tests/v16/验收.md)
 
-当前 GitHub `main` 已同步 1.6.0 源码和安装包。GitHub Release 仍保留公开安装版 1.4.0，1.6.0 尚未创建 Release。
+当前 GitHub Release 已发布 1.6.0。`main` 正在迭代 1.6.1，修复重复材质标记节点的保护逻辑，完成验证后再发布。
 
 ![熔金晚霞，Blender Cycles CUDA 1920 × 1080 实测](docs/v16/Ember_after.png)
 
@@ -23,7 +23,7 @@
 
 ## 安装与操作
 
-1. 下载或选取 [re-cloud-1.6.0.zip](re-cloud-1.6.0.zip)，保留 ZIP 格式。在 Blender「编辑 → 偏好设置 → 插件」的菜单选择「从磁盘安装」。
+1. 下载或选取 [re-cloud-1.6.1.zip](re-cloud-1.6.1.zip)，保留 ZIP 格式。在 Blender「编辑 → 偏好设置 → 插件」的菜单选择「从磁盘安装」。
 2. 启用 **re-cloud · 天光云影**。升级旧版后重启 Blender。进入物体模式，按 `N`，打开 **re-cloud** 侧栏。
 3. 选中已烘焙的云，或点击「新建体积云」。在「天光云影」中点一个预设。点击「关闭并恢复原色」即可比较。纯物理模式下请先在「烘焙光照」中切换到预烘焙或混合。
 4. 打开「轻量 · 仅色带」方便预览。需要同时改多朵云时，勾选「预设与开关作用于选中云」。微调数值后用「同步光色至选中云」。
@@ -58,4 +58,4 @@ python tests/v16/release.py $env:BLENDER_EXE --legacy --playback
 
 修改 `cumulus.cu` 时，在 `CUDA_NVRTC_DIR` 或 `CUDA_PATH\bin` 提供 NVRTC 及 builtins DLL，再运行 `python tools/compile_ptx.py`。第三方编译器与本地缓存均不随仓库分发。
 
-[公开版下载](https://github.com/MyRemme/re-cloud/releases/tag/v1.4.0) 对应 **re-cloud · 风生云起 1.4.0**。仓库 `main` 已同步 **re-cloud · 天光云影 1.6.0**，Release 页面暂未发布 1.6.0。
+[公开版下载](https://github.com/MyRemme/re-cloud/releases/tag/v1.6.0) 对应 **re-cloud · 天光云影 1.6.0**。1.6.1 仍在本地验证阶段。

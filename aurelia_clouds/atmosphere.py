@@ -71,7 +71,10 @@ def _managed(tree):
 
 
 def _check_links(nodes, socket):
-    if (nodes.keys()!=set(KEYS) or len(nodes['Grade'].color_ramp.elements)!=7
+    managed_count = sum(1 for node in nodes['Grade'].id_data.nodes
+                        if node.get(MARKER) in KEYS)
+    if (managed_count != len(KEYS) or nodes.keys()!=set(KEYS)
+            or len(nodes['Grade'].color_ramp.elements)!=7
             or not socket.is_linked or socket.links[0].from_node not in nodes.values()
             or not nodes['Blend'].inputs[2].is_linked):
         raise ValueError('天光云影节点已被修改，请先关闭效果再重新应用')

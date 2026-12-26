@@ -174,6 +174,14 @@ def basics(td):
     assert a.paint_signature(p)==legacy
     ok('name_collision_and_damaged_node_recovery')
     act('LOOK_EMBER')
+    duplicate = nodes.new('ShaderNodeValToRGB')
+    duplicate.name = 'AC16 duplicate Grade'
+    duplicate[a.atmosphere.MARKER] = 'Grade'
+    invalid('LOOK_AZURE')
+    nodes.remove(duplicate)
+    act('LOOK_AZURE')
+    ok('duplicate_marker_is_rejected_until_reapplied')
+    act('LOOK_EMBER')
     p.light_mode = 'PHYSICAL'
     act('COLOR')
     invalid('LOOK_JADE')
