@@ -109,7 +109,10 @@ for idx,(name,style,colors,framing) in enumerate(plans):
     for space in [ar.spaces.active for screen in bpy.data.screens for ar in screen.areas if ar.type=='VIEW_3D']:
         space.region_3d.view_perspective='CAMERA'
         space.overlay.show_overlays=False
-        space.show_region_ui=True
+        # start.py opens the sidebar once Blender has a window. Creating the
+        # panel in background mode leaves UI allocations alive at shutdown.
+        if not bpy.app.background:
+            space.show_region_ui=True
     ob.data.filepath='//'+(job.dest/a.sequence.frame_name(1)).relative_to(dest).as_posix()
     bpy.ops.wm.save_as_mainfile(filepath=str(dest/(name+'.blend')),relative_remap=False)
     report[name]=dict(sequence=job.dest.name,frames=48,shared=len([o for o in sc.objects if o.type=='VOLUME']),bytes=job.written)

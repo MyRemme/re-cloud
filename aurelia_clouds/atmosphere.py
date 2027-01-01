@@ -22,7 +22,7 @@ STYLES = {
              (.45,.63,.76,.95,1.38,2.02,3.23)),
 }
 FIELDS = ('look_on','look_style','look_mix','look_fast','look_shadow','look_contrast','look_peak',
-          'haze_amount','haze_start','haze_span','haze_color')
+          'haze_amount','haze_start','haze_span','haze_color','look_detail')
 PREFIX = 'AC16 '
 MARKER = 'ac_tone_v16'
 KEYS = ('Grade','Coordinates','Height','Shade','Tone','Eye','Mist','HazeDelta','Air','Delta','Blend')
@@ -34,6 +34,8 @@ def properties(table):
         look_style=EnumProperty(name='光色', items=[(k,s[0],'') for k,s in STYLES.items()]),
         look_mix=FloatProperty(name='效果混合', subtype='FACTOR', min=0, max=1, default=1),
         look_fast=BoolProperty(name='轻量 · 仅色带', description='跳过高度和距离计算，保留高光与对比设置'),
+        look_detail=FloatProperty(name='透光与层次', subtype='FACTOR', min=0, max=1, default=0,
+            description='突出受光云缘和中间调细节，减轻中景雾色。设为 0 恢复原有光色，无需重烘'),
         look_shadow=FloatProperty(name='云底渐暗', subtype='FACTOR', min=0, max=1, default=.48),
         look_contrast=FloatProperty(name='明暗对比', min=.35, max=2., default=1.05),
         look_peak=FloatProperty(name='高光亮度', min=.1, max=3., default=1.),
@@ -50,6 +52,10 @@ def signature(p):
     settings = (p.look_style,p.look_mix,p.look_contrast,p.look_peak)
     if p.look_fast:
         return settings
+    # Leave every legacy signature, including ramp-only, byte-identical.
+    detail = getattr(p, 'look_detail', 0.)
+    if detail:
+        settings += ('detail', detail)
     if not p.haze_amount:
         return settings+(p.look_shadow,)
     return settings+(p.look_shadow,p.haze_amount,p.haze_start,p.haze_span,tuple(p.haze_color))
@@ -67,17 +73,44 @@ def preset(p, key):
 
 
 def _managed(tree):
-    return {n[MARKER]:n for n in tree.nodes if n.get(MARKER) in KEYS}
+    nodes = {}
+    for node in tree.nodes:
+        key = node.get(MARKER)
+        if key not in KEYS:
+            continue
+        if key in nodes:
+            raise ValueError(f'天光云影标记 {key} 重复（{nodes[key].name}、{node.name}），请先检查并移除重复标记')
+        nodes[key] = node
+    return nodes
 
 
 def _check_links(nodes, socket):
-    managed_count = sum(1 for node in nodes['Grade'].id_data.nodes
-                        if node.get(MARKER) in KEYS)
-    if (managed_count != len(KEYS) or nodes.keys()!=set(KEYS)
+    if (nodes.keys()!=set(KEYS)
             or len(nodes['Grade'].color_ramp.elements)!=7
             or not socket.is_linked or socket.links[0].from_node not in nodes.values()
             or not nodes['Blend'].inputs[2].is_linked):
         raise ValueError('天光云影节点已被修改，请先关闭效果再重新应用')
+
+
+def validate_material(mat, p, *, enabled=None, allow_recovery=True):
+    """Check before copying datablocks, changing parameters or writing shader inputs."""
+    if enabled is None:
+        enabled = bool(signature(p))
+    tree = mat.node_tree
+    nodes = _managed(tree)
+    # Only the active cloud may repair an incomplete graph by switching off.
+    # A batch operation should leave damaged targets for the artist to inspect.
+    if not enabled and (allow_recovery or not (nodes or mat.get(MARKER))):
+        return nodes
+    em = tree.nodes.get('AC BakedEm')
+    sun = tree.nodes.get('AC Sunlight')
+    if not em or not em.inputs[0].is_linked or not sun or not sun.outputs.get('Fac'):
+        raise ValueError('云材质缺少预烘焙节点或连接')
+    if nodes or mat.get(MARKER):
+        _check_links(nodes,em.inputs[0])
+    elif any(tree.nodes.get(PREFIX+key) for key in KEYS):
+        raise ValueError('天光云影节点名称被占用，请检查云材质')
+    return nodes
 
 
 def _unlink(tree, nodes, socket):
@@ -95,14 +128,8 @@ def _unlink(tree, nodes, socket):
 
 
 def _build(tree, socket):
-    if not socket.is_linked:
-        raise ValueError('找不到原有散射颜色输入')
     original = socket.links[0].from_socket
-    signal = tree.nodes.get('AC Sunlight')
-    if not signal or not signal.outputs.get('Fac'):
-        raise ValueError('找不到烘焙明暗节点')
-    if any(tree.nodes.get(PREFIX+key) for key in KEYS):
-        raise ValueError('天光云影节点名称被占用，请检查云材质')
+    signal = tree.nodes['AC Sunlight']
     nodes = {}
     def add(key, kind, label, x, y):
         node = tree.nodes.new('ShaderNode'+kind)
@@ -170,11 +197,9 @@ def paint(mat, p):
     enabled = bool(signature(p))
     if not enabled and not mat.get(MARKER):
         return
+    nodes = validate_material(mat,p,enabled=enabled)
     em = tree.nodes.get('AC BakedEm')
-    if not em and enabled:
-        raise ValueError('云材质缺少预烘焙散射节点')
     socket = em.inputs[0] if em else None
-    nodes = _managed(tree)
     if not enabled:
         _unlink(tree,nodes,socket)
         if MARKER in mat:del mat[MARKER]
@@ -182,12 +207,14 @@ def paint(mat, p):
     if not nodes:
         nodes = _build(tree,socket)
         mat[MARKER] = True
-    else:
-        _check_links(nodes,socket)
     _,_,_,_,_,_,colors,gains = STYLES[p.look_style]
+    detail = 0. if p.look_fast else getattr(p, 'look_detail', 0.)
     stops = nodes['Grade'].color_ramp.elements
     for i,(el,code,gain) in enumerate(zip(stops,colors.split(),gains)):
         factor=(.5+.5*p.look_peak) if i==4 else p.look_peak if i>4 else 1.
+        # Lift the lit shoulder without raising the peak or the black point.
+        if detail:
+            factor *= 1. + detail * (0., 0., 0., .06, .28, .14, 0.)[i]
         el.color=linear(code,gain*factor*p.gain)
     # Move stops in a safe order without crossing a neighbor.
     def position(x):
@@ -199,13 +226,21 @@ def paint(mat, p):
         ratio = (x-edge)/(pivot-edge)
         return edge+(pivot-edge)*ratio**(1./p.look_contrast)
     positions = [position(x) for x in (0.,.19,.35,.51,.68,.83,1.)]
+    if detail:
+        # Compress only the inner part of the sunlight ramp. The endpoints
+        # stay fixed and the derivative stays positive at every strength.
+        lo, span = positions[1], positions[5] - positions[1]
+        for index in (2, 3, 4):
+            t = (positions[index] - lo) / span
+            positions[index] -= .34 * detail * span * t * (1.-t) * (2.*t-1.)
     for i in range(6,-1,-1):
         if positions[i]>stops[i].position:stops[i].position=positions[i]
     for i,pos in enumerate(positions):
         stops[i].position=pos
     nodes['Shade'].inputs[3].default_value=1.-p.look_shadow
     mist=nodes['Mist']
-    mist.inputs[1].default_value=p.haze_start
+    # Reduce middle-distance washout while keeping the far tint and endpoint.
+    mist.inputs[1].default_value=p.haze_start + .024*detail*p.haze_span
     mist.inputs[2].default_value=p.haze_start+p.haze_span
     mist.inputs[4].default_value=p.haze_amount
     nodes['HazeDelta'].inputs[0].default_value=tuple(p.haze_color)
@@ -231,29 +266,19 @@ def copy_fields(source, dest):
         setattr(dest,key,tuple(value) if key=='haze_color' else value)
 
 
-def _validate(ob, enabled):
+def _validate(ob, enabled, *, allow_recovery=True):
     mat = ob.active_material
     if not mat or not mat.node_tree or not mat.node_tree.nodes.get('AC Color'):
         raise ValueError('找不到原有云体色带')
-    if not enabled:
-        return
-    tree = mat.node_tree
-    em = tree.nodes.get('AC BakedEm')
-    sun = tree.nodes.get('AC Sunlight')
-    if not em or not em.inputs[0].is_linked or not sun or not sun.outputs.get('Fac'):
-        raise ValueError('云材质缺少预烘焙节点或连接')
-    if ob.ac_cloud.light_mode=='HYBRID' and not tree.nodes.get('AC ModeMix'):
+    nodes = validate_material(mat,ob.ac_cloud,enabled=enabled,allow_recovery=allow_recovery)
+    if enabled and ob.ac_cloud.light_mode=='HYBRID' and not mat.node_tree.nodes.get('AC ModeMix'):
         raise ValueError('请先更新旧云的混合光照材质')
-    nodes = _managed(tree)
-    if nodes:
-        _check_links(nodes,em.inputs[0])
-    elif any(tree.nodes.get(PREFIX+key) for key in KEYS):
-        raise ValueError('天光云影节点名称被占用，请检查云材质')
+    return nodes
 
 
 def _paint_groups(targets):
     """Keep shared VDB prototypes and materials when every user is selected."""
-    from . import material, paint_signature
+    from . import live, material, paint_signature
     volumes = defaultdict(list)
     materials = defaultdict(list)
     for ob in targets:
@@ -274,7 +299,7 @@ def _paint_groups(targets):
         if volume.users>len(objects):
             local = volume.copy()
             for ob in objects:
-                ob.data = local
+                live.preview.isolate(ob, local)
         materials[key].append(objects)
     for (mat,token,_),groups in materials.items():
         if mat.library or mat.users>len(groups):
@@ -313,7 +338,7 @@ def action(ctx, ob, p, code):
                 skipped += 1
                 continue
             try:
-                _validate(dst,enabled)
+                _validate(dst,enabled,allow_recovery=False)
             except ValueError:
                 skipped += 1
                 continue
@@ -358,6 +383,7 @@ def draw(layout, sc, p, ob, btn):
         box.prop(p,'look_contrast')
         box.prop(p,'look_peak')
         if not p.look_fast:
+            box.prop(p,'look_detail',slider=True)
             box.prop(p,'look_shadow')
             box.prop(p,'haze_amount')
             if p.haze_amount:

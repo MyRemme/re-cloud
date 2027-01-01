@@ -1,0 +1,154 @@
+{
+  "R01": [
+    {
+      "scan": "共 4 文件 · 39.2 KB\n静帧 1 · 预览 0\n可清理预览 0 · 0 B\n保留 3 个未确认归属的文件",
+      "result": "已清理 0 个预览，释放 0 B",
+      "missing": []
+    }
+  ],
+  "R02": [
+    {
+      "action": "SEA_CLEAR",
+      "result": "当前场景已清理 1 层云海，删除 0 个独占对象",
+      "before": [
+        "云海 · 近景_01",
+        "云海 · 中景_02",
+        "云海 · 近景_03",
+        "云海 · 近景_04"
+      ],
+      "after": [
+        "云海 · 近景_01",
+        "云海 · 中景_02",
+        "云海 · 近景_03",
+        "云海 · 近景_04"
+      ]
+    },
+    {
+      "action": "SEA_GENERATE",
+      "result": "已生成日落金色云海 · 4 朵 (近3/中1/远0，4 组VDB)",
+      "before": [
+        "云海 · 近景_01.001",
+        "云海 · 中景_02.001",
+        "云海 · 近景_03.001",
+        "云海 · 近景_04.001"
+      ],
+      "after": [
+        "云海 · 近景_01.001",
+        "云海 · 中景_02.001",
+        "云海 · 近景_03.001",
+        "云海 · 近景_04.001"
+      ]
+    }
+  ],
+  "R04": [
+    {
+      "duplicate": "Grade",
+      "validation": "ValueError: 天光云影标记 Grade 重复（AC16 Grade、Color Ramp），请先检查并移除重复标记",
+      "off": "ValueError: 天光云影标记 Grade 重复（AC16 Grade、Color Ramp），请先检查并移除重复标记",
+      "remaining": [
+        "AC16 Grade",
+        "AC16 Coordinates",
+        "AC16 Height",
+        "AC16 Shade",
+        "AC16 Tone",
+        "AC16 Eye",
+        "AC16 Mist",
+        "AC16 HazeDelta",
+        "AC16 Air",
+        "AC16 Delta",
+        "AC16 Blend",
+        "Color Ramp"
+      ],
+      "source": "AC16 Air",
+      "reapply": "ValueError: 天光云影标记 Grade 重复（AC16 Grade、Color Ramp），请先检查并移除重复标记"
+    },
+    {
+      "duplicate": "Air",
+      "validation": "ValueError: 天光云影标记 Air 重复（AC16 Air、Vector Math），请先检查并移除重复标记",
+      "off": "ValueError: 天光云影标记 Air 重复（AC16 Air、Vector Math），请先检查并移除重复标记",
+      "remaining": [
+        "AC16 Grade",
+        "AC16 Coordinates",
+        "AC16 Height",
+        "AC16 Shade",
+        "AC16 Tone",
+        "AC16 Eye",
+        "AC16 Mist",
+        "AC16 HazeDelta",
+        "AC16 Air",
+        "AC16 Delta",
+        "AC16 Blend",
+        "Vector Math"
+      ],
+      "source": "AC16 Air",
+      "reapply": "ValueError: 天光云影标记 Air 重复（AC16 Air、Vector Math），请先检查并移除重复标记"
+    },
+    {
+      "sync": "雨后青岚 · 2 朵云，跳过 1 朵",
+      "healthy_target_enabled": true
+    }
+  ],
+  "R05": [
+    {
+      "before": [
+        "0e83dfd9f0d65da88aff",
+        "0e83dfd9f0d65da88aff"
+      ],
+      "after": [
+        "ed49eff5b519f0343bdf",
+        "ed49eff5b519f0343bdf"
+      ],
+      "current": [
+        true,
+        true
+      ],
+      "idle_polls": 1,
+      "message": ""
+    }
+  ],
+  "R06": [
+    {
+      "first": "75846b7db67800f47f3f",
+      "second": "75846b7db67800f47f3f_222c435a",
+      "last": "75846b7db67800f47f3f",
+      "original_manifest": true,
+      "load": "已载入 5 帧 · 复用 5 帧 · 0.8 MiB"
+    }
+  ],
+  "R07": [
+    {
+      "indexed": "d4f5bdbaf2fa94ab36cf",
+      "edited": "14a43e9673c6572896e8",
+      "detected": true,
+      "published": "d4f5bdbaf2fa94ab36cf",
+      "attached": false,
+      "status": "输入动画、设置或目录已变更，已保留序列，未替换当前云，请重新采样或烘焙"
+    }
+  ],
+  "R08": [
+    {
+      "failure": null,
+      "retained": 1,
+      "popped": 1,
+      "released": 1
+    },
+    {
+      "failure": "cuCtxPushCurrent_v2",
+      "retained": 1,
+      "popped": 0,
+      "released": 1
+    },
+    {
+      "failure": "cuMemGetInfo_v2",
+      "retained": 1,
+      "popped": 1,
+      "released": 1
+    },
+    {
+      "failure": "cuModuleUnload",
+      "retained": 1,
+      "popped": 1,
+      "released": 1
+    }
+  ]
+}

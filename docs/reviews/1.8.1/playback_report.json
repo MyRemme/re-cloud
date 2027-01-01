@@ -1,0 +1,66 @@
+{
+  "v14": {
+    "Summer": {
+      "frames": 48,
+      "objects": 7,
+      "unique_vdb_per_frame": 1,
+      "portable": true
+    },
+    "Tower": {
+      "frames": 48,
+      "objects": 4,
+      "unique_vdb_per_frame": 1,
+      "portable": true
+    },
+    "Ribbon": {
+      "frames": 48,
+      "objects": 7,
+      "unique_vdb_per_frame": 1,
+      "portable": true
+    }
+  },
+  "v15": {
+    "status": "PASS",
+    "frames": 96,
+    "users": 7,
+    "repeat": true,
+    "max_sun_angle": 4.015662446555019
+  },
+  "v16": {
+    "archive": "re-cloud-1.8.1.zip",
+    "version": "1.8.1",
+    "sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+    "files": 66,
+    "studies": {
+      "Ember": {
+        "objects": 16,
+        "grids": 6,
+        "materials": 6
+      },
+      "Azure": {
+        "objects": 12,
+        "grids": 5,
+        "materials": 5
+      },
+      "Lilac": {
+        "objects": 18,
+        "grids": 6,
+        "materials": 6
+      },
+      "Jade": {
+        "objects": 12,
+        "grids": 6,
+        "materials": 6
+      }
+    },
+    "runtime_version": [
+      1,
+      8,
+      1
+    ],
+    "status": "PASS",
+    "frames": 96,
+    "repeat": true,
+    "untouched_backgrounds": 6
+  }
+}

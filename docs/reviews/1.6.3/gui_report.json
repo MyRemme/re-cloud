@@ -1,0 +1,27 @@
+{
+  "archive": "re-cloud-1.6.3.zip",
+  "version": "1.6.3",
+  "sha256": "6c19c1d29db04adf3d0f68fdad5a1cc2938278b6673395e09eaf10cfedfacfe9",
+  "files": 63,
+  "runtime_version": [
+    1,
+    6,
+    3
+  ],
+  "draw_calls": 9,
+  "real_layout": true,
+  "frames": [
+    "LOOK_TOGGLE",
+    "LOOK_EMBER",
+    "LOOK_QUALITY",
+    "LOOK_QUALITY",
+    "LOOK_SYNC"
+  ],
+  "panel": "re-cloud",
+  "cache_cancel_preserved": true,
+  "colored_fraction": 1.0,
+  "status": "PASS",
+  "title": "re-cloud · 天光云影",
+  "icons": 42,
+  "screenshot_sha256": "57bee353fda21375248c5231f794ea8c786bffd36a84728b01022c5fcd302c34"
+}

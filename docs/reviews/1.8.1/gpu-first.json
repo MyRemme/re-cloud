@@ -1,0 +1,61 @@
+{
+  "status": "FAIL",
+  "version": "1.8.1",
+  "legacy": true,
+  "stages": {
+    "basic": {
+      "status": "PASS",
+      "report": "tests/v17/check_report.json",
+      "seconds": 23.84
+    },
+    "release": {
+      "status": "PASS",
+      "report": "tests/v16/release_report.json",
+      "seconds": 415.05
+    },
+    "versions": {
+      "status": "PASS",
+      "report": "tests/v17/versions_report.json",
+      "seconds": 10.33
+    },
+    "handoff": {
+      "status": "PASS",
+      "report": "tests/v17/handoff_report.json",
+      "seconds": 9.22
+    },
+    "migration": {
+      "status": "PASS",
+      "report": "tests/v17/migration_report.json",
+      "seconds": 44.36
+    },
+    "v14/playback": {
+      "status": "PASS",
+      "report": "tests/v14/playback_report.json",
+      "seconds": 5.78
+    },
+    "v15/playback": {
+      "status": "PASS",
+      "report": "tests/v15/playback_report.json",
+      "seconds": 4.63
+    },
+    "v16/playback": {
+      "status": "FAIL",
+      "report": "tests/v16/playback_report.json"
+    }
+  },
+  "environment": {
+    "blender": "5.3.1",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4060",
+        "driver_version": "617.14"
+      }
+    ],
+    "nvrtc": "12.9",
+    "ptx_compiler": "12.6.85"
+  },
+  "archive": "re-cloud-1.8.1.zip",
+  "sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+  "files": 66
+}

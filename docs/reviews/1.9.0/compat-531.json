@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "archive": "re-cloud-1.9.0.zip",
+  "version": "1.9.0",
+  "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+  "files": 68,
+  "previous": {
+    "archive": "re-cloud-1.8.1.zip",
+    "version": "1.8.1",
+    "sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1"
+  },
+  "ptx_sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+  "tests": {
+    "fresh": {
+      "archive": "re-cloud-1.9.0.zip",
+      "version": "1.9.0",
+      "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+      "files": 68,
+      "blender": "5.3.1",
+      "previous": null,
+      "module": "scripts/addons/aurelia_clouds/__init__.py",
+      "runtime_version": [
+        1,
+        9,
+        0
+      ],
+      "icons": 42,
+      "frames": 5,
+      "hits": 0,
+      "clean_profile": true,
+      "status": "PASS"
+    },
+    "upgrade": {
+      "archive": "re-cloud-1.9.0.zip",
+      "version": "1.9.0",
+      "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+      "files": 68,
+      "blender": "5.3.1",
+      "previous": "1.8.1",
+      "module": "scripts/addons/aurelia_clouds/__init__.py",
+      "runtime_version": [
+        1,
+        9,
+        0
+      ],
+      "icons": 42,
+      "legacy_frames": 5,
+      "upgraded_frames": 5,
+      "style": "AZURE",
+      "mix": 0.625,
+      "reopened": true,
+      "hits": 5,
+      "auto_enabled_on_restart": true,
+      "status": "PASS",
+      "restore_backup": {
+        "status": "PASS",
+        "blender": "5.3.1",
+        "rollback": "1.8.1",
+        "hits": 5,
+        "frames": 5,
+        "verified_bytes": 1848877,
+        "playback": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "clean_profile": true,
+        "previous_sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+        "restored_unchanged": true,
+        "upgrade_preserved_original": true,
+        "original_sha256": {
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00001.vdb": "d36f75dde4d94b5fd5f9c856eb18cdd2ae115e659cba0879d686b15188fef162",
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00002.vdb": "4cf029d3ba5581aa58611298446b7856de4647436fbb9de4f7b9fa531d49645e",
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00003.vdb": "58462bb38369e0ebe23658ef0b7e9ea9d3d6dd3b2780104487f2ef06c5d44e1c",
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00004.vdb": "34c70c584223f069d387cd4512fb90ffcdf26c8b4a96be4d98caf248893b5c51",
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00005.vdb": "a8e968723fc68213aebce2c256a6d5c8e38328f163b76415a0daba11409228b9",
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/sequence.json": "1f824541f1ca37d9d459c6f83801d925c4fbaebc3b89fe6790e1e755256aa6e5",
+          "old.blend": "bfd7768fd5e7c659aa7b03a158306382a950c8601171a82fe41bdbb9c86d259d"
+        }
+      }
+    },
+    "gui": {
+      "archive": "re-cloud-1.9.0.zip",
+      "version": "1.9.0",
+      "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+      "files": 68,
+      "blender": "5.3.1",
+      "status": "PASS",
+      "runtime_version": [
+        1,
+        9,
+        0
+      ],
+      "actions": [
+        "NEW",
+        "ART_盛夏积云",
+        "SEQ_START",
+        "SEQ_START",
+        "SEQ_VERSIONS",
+        "SEQ_VERSION_19ac326552d417a55e2a",
+        "SEQ_VERSIONS",
+        "HANDOFF_CHECK",
+        "HANDOFF_COPY"
+      ],
+      "jobs": [
+        {
+          "action": "SEQ_START",
+          "name": "19ac326552d417a55e2a",
+          "frames": 5,
+          "hits": 0,
+          "status": "已载入 5 帧 · 复用 0 帧 · 0.4 MiB",
+          "timer": true
+        },
+        {
+          "action": "SEQ_START",
+          "name": "19ac326552d417a55e2a_1ac42c1e",
+          "frames": 5,
+          "hits": 0,
+          "status": "已载入 5 帧 · 复用 0 帧 · 0.4 MiB",
+          "timer": true
+        },
+        {
+          "action": "SEQ_VERSION_19ac326552d417a55e2a",
+          "name": "19ac326552d417a55e2a",
+          "frames": 5,
+          "hits": 5,
+          "status": "已载入 5 帧 · 复用 5 帧 · 0.4 MiB",
+          "timer": true
+        }
+      ],
+      "current_versions": [
+        "19ac326552d417a55e2a_1ac42c1e",
+        "19ac326552d417a55e2a"
+      ],
+      "test_expanded": true,
+      "draw_calls": 4,
+      "original_draws": 74,
+      "original_sequence_draws": 7,
+      "panel": "re-cloud",
+      "resolution": 64,
+      "sample": "FIXED",
+      "art": "盛夏积云",
+      "cache": "验收缓存",
+      "shading": "SOLID",
+      "check": [
+        "1 朵云 · 6 个文件 · 361.3 KB",
+        "外部文件 6 · 缺失 0",
+        "<temporary>/19ac326552d417a55e2a"
+      ],
+      "original_sha256": "6c1efe2eb7a7a562b83eda466fe1629c821543e6bcf364390c693a11d74d3351",
+      "ui_actions": [
+        "SEQ_VERSIONS",
+        "SEQ_VERSION_19ac326552d417a55e2a",
+        "SEQ_VERSION_19ac326552d417a55e2a_1ac42c1e",
+        "HANDOFF_CHECK",
+        "HANDOFF_COPY"
+      ],
+      "screenshot_sha256": "412a50186e0fb147de8bcc3573a4b78f73d1c650b4f938f313b3f4bb2c9472ee",
+      "handoff": "sample",
+      "exported": "re-cloud-20270101-142950",
+      "source_sha256": {
+        "Cloud_00001.vdb": "ca34471ad731847a778dd9387801ba2c8b9f7fa87812b694ce8b4724680eb02f",
+        "Cloud_00002.vdb": "339ee5263997bd64aca2e5c5f4abb1b4b811ea7c01b3d4f0ea5123293cbe2a7f",
+        "Cloud_00003.vdb": "f0d21e84249eff02ace97c96273e57940383f695631e720f2149e6c26fac03e5",
+        "Cloud_00004.vdb": "62b5ab0df13cce6edc6a361d6e67d532c75f17750c37a2ef2da4547eb60afc2e",
+        "Cloud_00005.vdb": "ca65f4dbc38722ceea672a9c4fadae2e0139c5c5ece2bd33e838630e359e4bb3",
+        "sequence.json": "2e95ac5705e38f1f856826513a320db75677179f48ee42c48a86796dd4c39c74"
+      },
+      "source_unchanged": true,
+      "source_collections_unchanged": true,
+      "native": {
+        "blender": "5.3.1",
+        "frames": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "without_addon": true,
+        "fps": 30,
+        "fps_base": 1.001,
+        "frame_range": [
+          1,
+          5
+        ],
+        "scenes": 1,
+        "linked_libraries": 0,
+        "objects": 1,
+        "relative_path": "//CloudBakes\\Sequences\\0000_19ac326552d417a55e2a\\Cloud_00001.vdb"
+      }
+    }
+  },
+  "blender": "5.3.1"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "blender": "5.3.1",
+  "checks": {
+    "shared_sun": {
+      "updated": 2
+    },
+    "broken_follower_recovered": true,
+    "coalesced_rotations": {
+      "changes": 14,
+      "final_level": 256
+    },
+    "switch_while_busy": true,
+    "deleted_inflight_target": true,
+    "single_cloud_fast_relight": {
+      "minimum_level": 256
+    },
+    "non_follower_and_native_sequence_untouched": {
+      "frames": 3
+    }
+  }
+}

@@ -1,0 +1,1474 @@
+{
+  "status": "VERIFIED",
+  "runs": {
+    "T28r-single": {
+      "status": "VERIFIED",
+      "packages": {
+        "baseline": "d173b04f2053b1a7f0e7cccaa7a42f3a8e6bd2c0fdff8944d71d9a37ae973e27",
+        "candidate": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245"
+      },
+      "blender": "5.3.1",
+      "device": {
+        "cuda_ordinal": 0,
+        "interval_ms": 10,
+        "clock": "perf_counter_ns",
+        "pci": "0000:01:00.0",
+        "name": "NVIDIA GeForce RTX 4060",
+        "driver": "617.14",
+        "process_api": [
+          "nvmlDeviceGetComputeRunningProcesses_v3",
+          "nvmlDeviceGetGraphicsRunningProcesses_v3"
+        ],
+        "pdh_adapter": [
+          75051,
+          0
+        ]
+      },
+      "identity": "e9d708e14a22db1a9dd2558393a7a1abf91b2f17d2db181b1f1cd39bc36c6a17",
+      "repeats": 20,
+      "lanes": {
+        "single-384": {
+          "status": "VERIFIED",
+          "grid_fingerprint": "d039d71b643ef29fd44e79ada3c99d40d12db5382fdfd7054510b167199d906f",
+          "fixture_hashes_checked": true,
+          "audited_rows": 92,
+          "window": {
+            "run": "T28r-single",
+            "readings": {
+              "baseline/cold": {
+                "first_ms": 402.3604,
+                "first_final_ms": 993.9922,
+                "stable_ms": 993.9922,
+                "visible_centers": 1
+              },
+              "baseline/hit": {
+                "first_ms": 101.2929,
+                "first_final_ms": 692.5692,
+                "stable_ms": 692.5692,
+                "visible_centers": 1
+              },
+              "candidate/cold": {
+                "first_ms": 482.7076,
+                "first_final_ms": 1686.5657,
+                "stable_ms": 1686.5657,
+                "visible_centers": 1
+              },
+              "candidate/hit": {
+                "first_ms": 142.2457,
+                "first_final_ms": 1374.6652,
+                "stable_ms": 1374.6652,
+                "visible_centers": 1
+              }
+            }
+          },
+          "performance": {
+            "cold": {
+              "baseline": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 381.2099,
+                    "p95": 4168.9854,
+                    "maximum": 6066.0385
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 899.8602000000001,
+                    "p95": 4698.1576,
+                    "maximum": 6664.068
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 899.8602000000001,
+                    "p95": 4698.1576,
+                    "maximum": 6664.068
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 72.4606,
+                    "p95": 3108.985,
+                    "maximum": 5691.272
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "LIMITED",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 1,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 3110.03125,
+                      "p95": 5590.69140625,
+                      "maximum": 5602.84765625
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 180.79296875,
+                      "p95": 180.79296875,
+                      "maximum": 180.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 1
+              },
+              "candidate": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 428.1608,
+                    "p95": 2432.3634,
+                    "maximum": 2533.0433
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 1417.89065,
+                    "p95": 2818.6064,
+                    "maximum": 2947.6904
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 1417.89065,
+                    "p95": 2818.6064,
+                    "maximum": 2947.6904
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 40.17385,
+                    "p95": 2052.1909,
+                    "maximum": 2104.3406
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "LIMITED",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 1,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 3084.47265625,
+                      "p95": 5305.22265625,
+                      "maximum": 5701.16796875
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "LIMITED",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 1,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 204.79296875,
+                      "p95": 204.79296875,
+                      "maximum": 204.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 1
+              },
+              "delta_pct": {
+                "first_ms": {
+                  "median": 12.31629,
+                  "p95": -41.65575,
+                  "maximum": -58.24222
+                },
+                "first_final_ms": {
+                  "median": 57.56788,
+                  "p95": -40.00613,
+                  "maximum": -55.7674
+                },
+                "stable_ms": {
+                  "median": 57.56788,
+                  "p95": -40.00613,
+                  "maximum": -55.7674
+                },
+                "max_poll_ms": {
+                  "median": -44.55766,
+                  "p95": -33.99161,
+                  "maximum": -63.02513
+                }
+              }
+            },
+            "hit": {
+              "baseline": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 46.492549999999994,
+                    "p95": 57.4147,
+                    "maximum": 60.6793
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 548.57885,
+                    "p95": 700.6344,
+                    "maximum": 709.2971
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 548.57885,
+                    "p95": 700.6344,
+                    "maximum": 709.2971
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 36.34355,
+                    "p95": 49.9859,
+                    "maximum": 173.1705
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 3071.78515625,
+                      "p95": 5280.16015625,
+                      "maximum": 5599.56640625
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 180.79296875,
+                      "p95": 180.79296875,
+                      "maximum": 180.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 0
+              },
+              "candidate": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 67.9742,
+                    "p95": 87.7724,
+                    "maximum": 107.0567
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 1177.27975,
+                    "p95": 1246.4801,
+                    "maximum": 1283.289
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 1177.27975,
+                    "p95": 1246.4801,
+                    "maximum": 1283.289
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 34.0385,
+                    "p95": 67.685,
+                    "maximum": 107.9803
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 3083.97265625,
+                      "p95": 4802.59765625,
+                      "maximum": 5296.91015625
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 204.79296875,
+                      "p95": 204.79296875,
+                      "maximum": 204.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 0
+              },
+              "delta_pct": {
+                "first_ms": {
+                  "median": 46.2045,
+                  "p95": 52.87444,
+                  "maximum": 76.43035
+                },
+                "first_final_ms": {
+                  "median": 114.60538,
+                  "p95": 77.90735,
+                  "maximum": 80.92404
+                },
+                "stable_ms": {
+                  "median": 114.60538,
+                  "p95": 77.90735,
+                  "maximum": 80.92404
+                },
+                "max_poll_ms": {
+                  "median": -6.34239,
+                  "p95": 35.40819,
+                  "maximum": -37.6451
+                }
+              }
+            }
+          },
+          "retest_over_5pct": [
+            "cold/first_ms",
+            "cold/first_final_ms",
+            "cold/stable_ms",
+            "hit/first_ms",
+            "hit/first_final_ms",
+            "hit/stable_ms"
+          ],
+          "max_poll_over_5pct": []
+        }
+      }
+    },
+    "T28r-instances16": {
+      "status": "VERIFIED",
+      "packages": {
+        "baseline": "d173b04f2053b1a7f0e7cccaa7a42f3a8e6bd2c0fdff8944d71d9a37ae973e27",
+        "candidate": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245"
+      },
+      "blender": "5.3.1",
+      "device": {
+        "cuda_ordinal": 0,
+        "interval_ms": 10,
+        "clock": "perf_counter_ns",
+        "pci": "0000:01:00.0",
+        "name": "NVIDIA GeForce RTX 4060",
+        "driver": "617.14",
+        "process_api": [
+          "nvmlDeviceGetComputeRunningProcesses_v3",
+          "nvmlDeviceGetGraphicsRunningProcesses_v3"
+        ],
+        "pdh_adapter": [
+          75051,
+          0
+        ]
+      },
+      "identity": "e9d708e14a22db1a9dd2558393a7a1abf91b2f17d2db181b1f1cd39bc36c6a17",
+      "repeats": 20,
+      "lanes": {
+        "instances16-384": {
+          "status": "VERIFIED",
+          "grid_fingerprint": "1a7785a2b1c2c7c1f640e58ea3b435742d3e4940db4d6e04153000f7e8e291fc",
+          "fixture_hashes_checked": true,
+          "audited_rows": 92,
+          "window": {
+            "run": "T28r-instances16",
+            "readings": {
+              "baseline/cold": {
+                "first_ms": 1975.9456,
+                "first_final_ms": 3215.2199,
+                "stable_ms": 5069.8626,
+                "visible_centers": 16
+              },
+              "baseline/hit": {
+                "first_ms": 130.8925,
+                "first_final_ms": 1068.6103,
+                "stable_ms": 2635.5403,
+                "visible_centers": 16
+              },
+              "candidate/cold": {
+                "first_ms": 458.4816,
+                "first_final_ms": 2885.8445,
+                "stable_ms": 5918.5785,
+                "visible_centers": 16
+              },
+              "candidate/hit": {
+                "first_ms": 184.1803,
+                "first_final_ms": 2769.809,
+                "stable_ms": 6389.6967,
+                "visible_centers": 16
+              }
+            }
+          },
+          "performance": {
+            "cold": {
+              "baseline": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 378.25525,
+                    "p95": 1416.4598,
+                    "maximum": 1795.652
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 878.2996499999999,
+                    "p95": 1877.8501,
+                    "maximum": 2318.5597
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 1030.75455,
+                    "p95": 2025.5887,
+                    "maximum": 2473.179
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 46.203,
+                    "p95": 1067.9474,
+                    "maximum": 1447.1753
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 4541.904296875,
+                      "p95": 5823.87890625,
+                      "maximum": 5824.12890625
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 180.79296875,
+                      "p95": 180.79296875,
+                      "maximum": 180.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 0
+              },
+              "candidate": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 412.4226,
+                    "p95": 3699.0844,
+                    "maximum": 4326.1393
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 1801.1229,
+                    "p95": 5447.8868,
+                    "maximum": 6532.4458
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 2932.50285,
+                    "p95": 6670.2558,
+                    "maximum": 8073.6073
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 138.34275000000002,
+                    "p95": 3316.0947,
+                    "maximum": 3963.4997
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "LIMITED",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 1,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 4401.39453125,
+                      "p95": 5823.19140625,
+                      "maximum": 5825.62890625
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "LIMITED",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 1,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 180.79296875,
+                      "p95": 180.79296875,
+                      "maximum": 180.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 1
+              },
+              "delta_pct": {
+                "first_ms": {
+                  "median": 9.03288,
+                  "p95": 161.14997,
+                  "maximum": 140.92304
+                },
+                "first_final_ms": {
+                  "median": 105.06929,
+                  "p95": 190.11298,
+                  "maximum": 181.74585
+                },
+                "stable_ms": {
+                  "median": 184.5006,
+                  "p95": 229.29962,
+                  "maximum": 226.44654
+                },
+                "max_poll_ms": {
+                  "median": 199.42374,
+                  "p95": 210.51105,
+                  "maximum": 173.87834
+                }
+              }
+            },
+            "hit": {
+              "baseline": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 44.00465,
+                    "p95": 130.8073,
+                    "maximum": 149.8
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 544.39725,
+                    "p95": 593.1614,
+                    "maximum": 722.7609
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 692.64915,
+                    "p95": 740.2445,
+                    "maximum": 1129.7334
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 37.3977,
+                    "p95": 120.244,
+                    "maximum": 137.976
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 4396.28125,
+                      "p95": 5822.12890625,
+                      "maximum": 5824.12890625
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 180.79296875,
+                      "p95": 180.79296875,
+                      "maximum": 180.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 0
+              },
+              "candidate": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 60.60105,
+                    "p95": 79.4153,
+                    "maximum": 81.855
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 1434.8261,
+                    "p95": 1682.0559,
+                    "maximum": 2093.794
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 2673.6151,
+                    "p95": 3153.9023,
+                    "maximum": 3280.0092
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 67.58805,
+                    "p95": 111.9507,
+                    "maximum": 112.0465
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "LIMITED",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 1,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 4402.1796875,
+                      "p95": 5827.62890625,
+                      "maximum": 5828.50390625
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 180.79296875,
+                      "p95": 180.79296875,
+                      "maximum": 180.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 1
+              },
+              "delta_pct": {
+                "first_ms": {
+                  "median": 37.71511,
+                  "p95": -39.28833,
+                  "maximum": -45.35714
+                },
+                "first_final_ms": {
+                  "median": 163.56233,
+                  "p95": 183.57474,
+                  "maximum": 189.69387
+                },
+                "stable_ms": {
+                  "median": 285.99847,
+                  "p95": 326.06224,
+                  "maximum": 190.3348
+                },
+                "max_poll_ms": {
+                  "median": 80.72783,
+                  "p95": -6.89706,
+                  "maximum": -18.79276
+                }
+              }
+            }
+          },
+          "retest_over_5pct": [
+            "cold/first_ms",
+            "cold/first_final_ms",
+            "cold/stable_ms",
+            "hit/first_ms",
+            "hit/first_final_ms",
+            "hit/stable_ms"
+          ],
+          "max_poll_over_5pct": [
+            "cold/max_poll_ms",
+            "hit/max_poll_ms"
+          ]
+        }
+      }
+    },
+    "T28r-sea30": {
+      "status": "VERIFIED",
+      "packages": {
+        "baseline": "d173b04f2053b1a7f0e7cccaa7a42f3a8e6bd2c0fdff8944d71d9a37ae973e27",
+        "candidate": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245"
+      },
+      "blender": "5.3.1",
+      "device": {
+        "cuda_ordinal": 0,
+        "interval_ms": 10,
+        "clock": "perf_counter_ns",
+        "pci": "0000:01:00.0",
+        "name": "NVIDIA GeForce RTX 4060",
+        "driver": "617.14",
+        "process_api": [
+          "nvmlDeviceGetComputeRunningProcesses_v3",
+          "nvmlDeviceGetGraphicsRunningProcesses_v3"
+        ],
+        "pdh_adapter": [
+          75051,
+          0
+        ]
+      },
+      "identity": "e9d708e14a22db1a9dd2558393a7a1abf91b2f17d2db181b1f1cd39bc36c6a17",
+      "repeats": 20,
+      "lanes": {
+        "sea30-384": {
+          "status": "VERIFIED",
+          "grid_fingerprint": "b9b2391fd57a4bc8f12c7ecb59a5d2d9b73626cc02d06b2516adc22c6477551b",
+          "fixture_hashes_checked": true,
+          "audited_rows": 92,
+          "window": {
+            "run": "T28r-sea30",
+            "readings": {
+              "baseline/cold": {
+                "first_ms": 400.687,
+                "first_final_ms": 2186.0382,
+                "stable_ms": 7075.1803,
+                "visible_centers": 30
+              },
+              "baseline/hit": {
+                "first_ms": 193.1552,
+                "first_final_ms": 1588.1897,
+                "stable_ms": 3663.9399,
+                "visible_centers": 30
+              },
+              "candidate/cold": {
+                "first_ms": 390.3948,
+                "first_final_ms": 2197.641,
+                "stable_ms": 7538.2954,
+                "visible_centers": 30
+              },
+              "candidate/hit": {
+                "first_ms": 119.5923,
+                "first_final_ms": 2141.8348,
+                "stable_ms": 4570.0286,
+                "visible_centers": 30
+              }
+            }
+          },
+          "performance": {
+            "cold": {
+              "baseline": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 349.02585,
+                    "p95": 467.852,
+                    "maximum": 1570.2199
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 2012.03015,
+                    "p95": 2449.6799,
+                    "maximum": 3283.8767
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 6099.6031,
+                    "p95": 7743.5218,
+                    "maximum": 7985.5068
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 48.2117,
+                    "p95": 305.4882,
+                    "maximum": 1183.7464
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 2744.81640625,
+                      "p95": 5569.63671875,
+                      "maximum": 5642.76171875
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 156.79296875,
+                      "p95": 156.79296875,
+                      "maximum": 156.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 0
+              },
+              "candidate": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 369.43325,
+                    "p95": 501.8841,
+                    "maximum": 570.9295
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 2517.2423,
+                    "p95": 2758.2279,
+                    "maximum": 2778.8125
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 7138.350200000001,
+                    "p95": 8613.2573,
+                    "maximum": 8651.375
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 47.014849999999996,
+                    "p95": 115.589,
+                    "maximum": 240.2177
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 2906.33203125,
+                      "p95": 5760.32421875,
+                      "maximum": 5762.69921875
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 354.79296875,
+                      "p95": 354.79296875,
+                      "maximum": 354.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 0
+              },
+              "delta_pct": {
+                "first_ms": {
+                  "median": 5.84696,
+                  "p95": 7.27412,
+                  "maximum": -63.64016
+                },
+                "first_final_ms": {
+                  "median": 25.10957,
+                  "p95": 12.59544,
+                  "maximum": -15.38012
+                },
+                "stable_ms": {
+                  "median": 17.02975,
+                  "p95": 11.23178,
+                  "maximum": 8.33846
+                },
+                "max_poll_ms": {
+                  "median": -2.48249,
+                  "p95": -62.16253,
+                  "maximum": -79.707
+                }
+              }
+            },
+            "hit": {
+              "baseline": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 44.28515,
+                    "p95": 50.9077,
+                    "maximum": 226.3963
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 1544.52835,
+                    "p95": 1832.5328,
+                    "maximum": 1865.262
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 3129.7992000000004,
+                    "p95": 4166.7092,
+                    "maximum": 4251.9479
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 212.04919999999998,
+                    "p95": 486.144,
+                    "maximum": 710.2304
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 2804.36328125,
+                      "p95": 5563.32421875,
+                      "maximum": 5563.57421875
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "AVAILABLE",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 156.79296875,
+                      "p95": 156.79296875,
+                      "maximum": 156.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 0
+              },
+              "candidate": {
+                "times": {
+                  "first_ms": {
+                    "n": 20,
+                    "median": 54.5097,
+                    "p95": 201.1311,
+                    "maximum": 224.3694
+                  },
+                  "first_final_ms": {
+                    "n": 20,
+                    "median": 2444.6121,
+                    "p95": 2786.7926,
+                    "maximum": 2970.9257
+                  },
+                  "stable_ms": {
+                    "n": 20,
+                    "median": 4661.844,
+                    "p95": 5419.191,
+                    "maximum": 5593.0237
+                  },
+                  "max_poll_ms": {
+                    "n": 20,
+                    "median": 200.5999,
+                    "p95": 500.3875,
+                    "maximum": 541.731
+                  }
+                },
+                "memory": {
+                  "card": {
+                    "status": "LIMITED",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 1,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 2953.45703125,
+                      "p95": 5762.44921875,
+                      "maximum": 5823.88671875
+                    }
+                  },
+                  "worker_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "worker_dedicated": {
+                    "status": "LIMITED",
+                    "n": 20,
+                    "under_three": 0,
+                    "internal_gaps": 1,
+                    "peak_MiB": {
+                      "n": 20,
+                      "median": 354.79296875,
+                      "p95": 354.79296875,
+                      "maximum": 354.79296875
+                    }
+                  },
+                  "blender_nvml": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  },
+                  "blender_dedicated": {
+                    "status": "UNAVAILABLE",
+                    "n": 0,
+                    "under_three": 20,
+                    "internal_gaps": 0,
+                    "peak_MiB": {
+                      "n": 0,
+                      "median": null,
+                      "p95": null,
+                      "maximum": null
+                    }
+                  }
+                },
+                "limited_card_trials": 1
+              },
+              "delta_pct": {
+                "first_ms": {
+                  "median": 23.08799,
+                  "p95": 295.08974,
+                  "maximum": -0.89529
+                },
+                "first_final_ms": {
+                  "median": 58.27564,
+                  "p95": 52.07327,
+                  "maximum": 59.27659
+                },
+                "stable_ms": {
+                  "median": 48.95026,
+                  "p95": 30.05926,
+                  "maximum": 31.54027
+                },
+                "max_poll_ms": {
+                  "median": -5.39936,
+                  "p95": 2.92989,
+                  "maximum": -23.72461
+                }
+              }
+            }
+          },
+          "retest_over_5pct": [
+            "cold/first_ms",
+            "cold/first_final_ms",
+            "cold/stable_ms",
+            "hit/first_ms",
+            "hit/first_final_ms",
+            "hit/stable_ms"
+          ],
+          "max_poll_over_5pct": []
+        }
+      }
+    }
+  },
+  "errors": [],
+  "notes": [
+    "Audits recorded decoded hashes and telemetry only. No VDB payload is opened.",
+    "Timed pairs only, nearest rank P95. Warmups, probes and Solid window draws are separate.",
+    "Positive timing change means slower. Retest covers three milestones. Longest poll alerts are separate.",
+    "GPU sample maxima are lower bounds. PID gaps can include worker startup. No source substitution.",
+    "Process memory availability and quality are per source. Pool is diagnostic logical allocation capacity."
+  ]
+}

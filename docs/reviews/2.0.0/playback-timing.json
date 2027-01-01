@@ -1,0 +1,219 @@
+{
+  "old": {
+    "archive": "re-cloud-1.9.0.zip",
+    "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+    "stages": {
+      "basic": 15.14,
+      "release": 305.61,
+      "versions": 12.72,
+      "handoff": 8.27,
+      "migration": 35.06,
+      "v14/playback": 128.91,
+      "v15/playback": 85.14,
+      "v16/playback": 66.23
+    },
+    "total_seconds": 657.08,
+    "playback_seconds": 280.28,
+    "reads": {
+      "v14": [
+        {
+          "file": "Summer.blend",
+          "at_seconds": 0.625
+        },
+        {
+          "file": "Tower.blend",
+          "at_seconds": 47.953
+        },
+        {
+          "file": "Ribbon.blend",
+          "at_seconds": 70.406
+        }
+      ],
+      "v15": [
+        {
+          "file": "Timeline.blend",
+          "at_seconds": 1.063
+        }
+      ],
+      "v16": [
+        {
+          "file": "Ember_base.blend",
+          "at_seconds": 2.86
+        },
+        {
+          "file": "Ember.blend",
+          "at_seconds": 11.328
+        },
+        {
+          "file": "Azure_base.blend",
+          "at_seconds": 11.469
+        },
+        {
+          "file": "Azure.blend",
+          "at_seconds": 28.688
+        },
+        {
+          "file": "Lilac_base.blend",
+          "at_seconds": 28.797
+        },
+        {
+          "file": "Lilac.blend",
+          "at_seconds": 41.5
+        },
+        {
+          "file": "Jade_base.blend",
+          "at_seconds": 41.594
+        },
+        {
+          "file": "Jade.blend",
+          "at_seconds": 62.75
+        },
+        {
+          "file": "Ember.blend",
+          "at_seconds": 63.188
+        },
+        {
+          "file": "Azure.blend",
+          "at_seconds": 63.235
+        },
+        {
+          "file": "Lilac.blend",
+          "at_seconds": 63.25
+        },
+        {
+          "file": "Jade.blend",
+          "at_seconds": 63.297
+        },
+        {
+          "file": "Timeline.blend",
+          "at_seconds": 63.328
+        }
+      ]
+    },
+    "base_to_project_intervals": {
+      "Ember.blend": 8.468,
+      "Azure.blend": 17.219,
+      "Lilac.blend": 12.703,
+      "Jade.blend": 21.156
+    },
+    "base_to_project_sum": 59.546
+  },
+  "candidate": {
+    "archive": "re-cloud-2.0.0.zip",
+    "sha256": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245",
+    "stages": {
+      "basic": 7.33,
+      "release": 595.99,
+      "versions": 18.93,
+      "handoff": 8.94,
+      "migration": 27.71,
+      "v14/playback": 4.28,
+      "v15/playback": 4.05,
+      "v16/playback": 37.48
+    },
+    "total_seconds": 704.71,
+    "playback_seconds": 45.81,
+    "reads": {
+      "v14": [
+        {
+          "file": "Summer.blend",
+          "at_seconds": 0.437
+        },
+        {
+          "file": "Tower.blend",
+          "at_seconds": 1.766
+        },
+        {
+          "file": "Ribbon.blend",
+          "at_seconds": 2.547
+        }
+      ],
+      "v15": [
+        {
+          "file": "Timeline.blend",
+          "at_seconds": 0.484
+        }
+      ],
+      "v16": [
+        {
+          "file": "Ember_base.blend",
+          "at_seconds": 0.797
+        },
+        {
+          "file": "Ember.blend",
+          "at_seconds": 6.813
+        },
+        {
+          "file": "Azure_base.blend",
+          "at_seconds": 6.844
+        },
+        {
+          "file": "Azure.blend",
+          "at_seconds": 11.391
+        },
+        {
+          "file": "Lilac_base.blend",
+          "at_seconds": 12.36
+        },
+        {
+          "file": "Lilac.blend",
+          "at_seconds": 20.078
+        },
+        {
+          "file": "Jade_base.blend",
+          "at_seconds": 20.11
+        },
+        {
+          "file": "Jade.blend",
+          "at_seconds": 27.469
+        },
+        {
+          "file": "Ember.blend",
+          "at_seconds": 27.906
+        },
+        {
+          "file": "Azure.blend",
+          "at_seconds": 27.922
+        },
+        {
+          "file": "Lilac.blend",
+          "at_seconds": 27.938
+        },
+        {
+          "file": "Jade.blend",
+          "at_seconds": 27.969
+        },
+        {
+          "file": "Timeline.blend",
+          "at_seconds": 27.985
+        }
+      ]
+    },
+    "base_to_project_intervals": {
+      "Ember.blend": 6.016,
+      "Azure.blend": 4.547,
+      "Lilac.blend": 7.718,
+      "Jade.blend": 7.359
+    },
+    "base_to_project_sum": 25.64
+  },
+  "sampled_processes": {
+    "first": {
+      "local_time": "2027-01-01 15:33:47",
+      "blender_count": "4",
+      "latest_log": ""
+    },
+    "last": {
+      "local_time": "2027-01-01 15:45:32",
+      "blender_count": "6",
+      "latest_log": "v16_playback.log"
+    },
+    "range": [
+      2,
+      7
+    ],
+    "count": 139,
+    "interval_s": 5,
+    "note": "Whole machine, including test processes. Log names indicate most recent writes only."
+  }
+}

@@ -38,6 +38,21 @@ def worker_request(job, solve):
     return result
 
 
+def write_pending(tmp, result):
+    # The parent may just have returned the preceding reply to this slot.
+    # A transient sharing violation must not kill the persistent worker.
+    payload = json.dumps(result)
+    for delay in (0., .01, .03, .1, .25):
+        if delay:
+            time.sleep(delay)
+        try:
+            tmp.write_text(payload, encoding='utf8')
+            return
+        except PermissionError:
+            if delay == .25:
+                raise
+
+
 def main():
     dlls = os.add_dll_directory(str(Path(sys.prefix).parents[1]))
     pkg = types.ModuleType('aurelia_worker')
@@ -49,12 +64,14 @@ def main():
     device = last_mesh = mesh_id = None
     init_time = 0.
     root = Path(sys.argv[1]).resolve()
+    # Each process owns one CUDA context and one buffer pool for its lifetime.
+    device_index = int(sys.argv[2]) if len(sys.argv)>2 else 0
 
-    def acquire():
+    def acquire(*, preview=False):
         nonlocal device, init_time
         if device is None:
             t = time.perf_counter()
-            device = Driver()
+            device = Driver(device_index=device_index, preview_pool=preview)
             init_time += time.perf_counter()-t
         return device
 
@@ -75,17 +92,19 @@ def main():
         still = job.get('still', False)
         recipe = engine.plan(args, job['handles'], not still, mesh)
         if frame:
-            path, hit, info = take.process_frame(job, recipe, acquire)
+            path, hit, info, stamp = take.process_frame(job, recipe, acquire)
         else:
             path, hit = engine.bake(recipe, Path(job['folder']), not still,
-                                    refresh=job.get('refresh', False), device_factory=acquire)
+                                    refresh=job.get('refresh', False),
+                                    device_factory=lambda: acquire(preview=not still))
         elapsed = max(0., time.perf_counter()-t0-init_time)
         result = dict(path=str(path), hit=hit, reuses=device.reuses if device else 0,
+                      device_index=None if hit else device.device_index,
                       relight=bool(engine.LAST_STATS.get('relight_only', False)),
                       sdf_hit=bool(engine.LAST_STATS.get('sdf_hit', False)),
                       key=recipe[2], dims=recipe[0]['dims'], elapsed=round(elapsed, 6))
         if frame:
-            result['record'] = info
+            result.update(record=info, stamp=stamp)
         return result
 
     for command in sys.stdin.buffer:
@@ -101,7 +120,7 @@ def main():
                 except Exception:pass
                 device = None
         tmp = root/'pending'
-        tmp.write_text(json.dumps(result), encoding='utf8')
+        write_pending(tmp, result)
         for delay in (0., .01, .03, .1, .25):
             if delay:
                 time.sleep(delay)

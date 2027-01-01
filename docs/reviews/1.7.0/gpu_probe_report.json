@@ -1,0 +1,51 @@
+{
+  "status": "PROBED",
+  "version": "1.7.0",
+  "legacy": false,
+  "stages": {
+    "v14/playback": {
+      "status": "SKIPPED",
+      "missing": [
+        "Studio14/Summer.blend",
+        "Studio14/Tower.blend",
+        "Studio14/Ribbon.blend",
+        "Studio14/CloudBakes/**/*.vdb"
+      ]
+    },
+    "v15/playback": {
+      "status": "SKIPPED",
+      "missing": [
+        "Studio15/Timeline.blend",
+        "Studio15/CloudBakes/**/*.vdb"
+      ]
+    },
+    "v16/playback": {
+      "status": "SKIPPED",
+      "missing": [
+        "Studio16/Ember.blend",
+        "Studio16/Azure.blend",
+        "Studio16/Lilac.blend",
+        "Studio16/Jade.blend",
+        "Studio16/Ember_base.blend",
+        "Studio16/Azure_base.blend",
+        "Studio16/Lilac_base.blend",
+        "Studio16/Jade_base.blend",
+        "Studio16/CloudBakes/**/*.vdb",
+        "Studio15/Timeline.blend",
+        "Studio15/CloudBakes/**/*.vdb"
+      ]
+    }
+  },
+  "environment": {
+    "blender": "5.3.1",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4060",
+        "driver_version": "617.14"
+      }
+    ],
+    "nvrtc": "12.9",
+    "ptx_compiler": "12.6.85"
+  }
+}

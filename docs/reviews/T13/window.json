@@ -1,0 +1,269 @@
+{
+  "status": "PASS",
+  "case": "instances16",
+  "trials": 1,
+  "cache": "cold",
+  "blender": "5.3.1",
+  "version": [
+    1,
+    7,
+    0
+  ],
+  "archive_sha256": "e9703961c97c6c99a22a9c3dee646e514679e78883709ce4b4ca87a3566d8155",
+  "clock": "perf_counter_ns",
+  "scope": "Solid viewport POST_PIXEL after attachment. No display scanout or shading comparison.",
+  "rotation": [
+    [
+      0.92,
+      -0.21,
+      0.14
+    ],
+    [
+      0.92,
+      -0.21,
+      1.24
+    ]
+  ],
+  "seed": 13,
+  "preview": 160,
+  "warmup_draws": 8,
+  "visible_centers": 16,
+  "draws": [
+    {
+      "t_ns": 6760296912800,
+      "ms": 3.7029,
+      "attached": 0
+    },
+    {
+      "t_ns": 6761670444000,
+      "ms": 1377.2341,
+      "attached": 1
+    },
+    {
+      "t_ns": 6762649924900,
+      "ms": 2356.715,
+      "attached": 2
+    },
+    {
+      "t_ns": 6762732210900,
+      "ms": 2439.001,
+      "attached": 3
+    },
+    {
+      "t_ns": 6762814019900,
+      "ms": 2520.81,
+      "attached": 4
+    },
+    {
+      "t_ns": 6762897787100,
+      "ms": 2604.5772,
+      "attached": 5
+    },
+    {
+      "t_ns": 6762971929700,
+      "ms": 2678.7198,
+      "attached": 6
+    },
+    {
+      "t_ns": 6763056594200,
+      "ms": 2763.3843,
+      "attached": 7
+    },
+    {
+      "t_ns": 6763142156200,
+      "ms": 2848.9463,
+      "attached": 8
+    },
+    {
+      "t_ns": 6763225299400,
+      "ms": 2932.0895,
+      "attached": 9
+    },
+    {
+      "t_ns": 6763330559300,
+      "ms": 3037.3494,
+      "attached": 10
+    },
+    {
+      "t_ns": 6763397869000,
+      "ms": 3104.6591,
+      "attached": 11
+    },
+    {
+      "t_ns": 6763480490900,
+      "ms": 3187.281,
+      "attached": 12
+    },
+    {
+      "t_ns": 6763585592900,
+      "ms": 3292.383,
+      "attached": 13
+    },
+    {
+      "t_ns": 6763650046900,
+      "ms": 3356.837,
+      "attached": 14
+    },
+    {
+      "t_ns": 6763731455000,
+      "ms": 3438.2451,
+      "attached": 15
+    },
+    {
+      "t_ns": 6763814706000,
+      "ms": 3521.4961,
+      "attached": 16
+    }
+  ],
+  "first_draw_ns": 6761670444000,
+  "stable_draw_ns": 6763814706000,
+  "first_draw_ms": 1377.2341,
+  "stable_draw_ms": 3521.4961,
+  "initial_match": true,
+  "mode": "SOLID",
+  "viewport": [
+    1262,
+    852
+  ],
+  "timer_registered": true,
+  "start_ns": 6760293209900,
+  "first_draw_count": 1,
+  "first_observed_ns": 6761671120900,
+  "all_observed_ns": 6763815701900,
+  "first_observed_ms": 1377.911,
+  "all_observed_ms": 3522.492,
+  "final": {
+    "云 · Peak_0": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.001": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.002": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.003": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.004": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.005": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.006": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.007": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.008": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.009": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.010": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.011": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.012": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.013": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.014": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    },
+    "云 · Peak_0.015": {
+      "key": "a6c941ab9429048703e7",
+      "seed": 13,
+      "profile": "Peak_0",
+      "density": "83c3a99798075bea61dbbf9f5c1cdd7fb0413596bc03b211c24d8e1b7eee0710",
+      "sunlight": "3f760fc67d26457015adfd0b1658db41322b3e14c5da95ef04cd7056eb85fa78"
+    }
+  },
+  "grids_match": true,
+  "levels": [
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160,
+    160
+  ],
+  "screenshot_sha256": "7c7d81cb7d180e13a4f17962317e5bdb11fb7d30371797bf35fbab5d8cd3e784"
+}

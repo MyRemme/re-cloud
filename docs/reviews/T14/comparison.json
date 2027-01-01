@@ -1,0 +1,446 @@
+{
+  "baseline": "e9703961c97c6c99a22a9c3dee646e514679e78883709ce4b4ca87a3566d8155",
+  "candidate": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+  "samples_per_mode": 20,
+  "results": {
+    "single": {
+      "matching_stimulus": true,
+      "matching_images": 3,
+      "cold": {
+        "first_ms_median": {
+          "before": 543.52,
+          "after": 468.967,
+          "change_pct": -13.717
+        },
+        "first_ms_p95": {
+          "before": 617.771,
+          "after": 470.652,
+          "change_pct": -23.814
+        },
+        "stable_ms_median": {
+          "before": 543.52,
+          "after": 468.967,
+          "change_pct": -13.717
+        },
+        "stable_ms_p95": {
+          "before": 617.771,
+          "after": 470.652,
+          "change_pct": -23.814
+        },
+        "peak_mib_max": {
+          "before": 4833.551,
+          "after": 2278.723,
+          "change_pct": -52.856
+        },
+        "pre_gpu_pct_median": {
+          "before": 100.0,
+          "after": 4.0,
+          "change_pct": -96.0
+        },
+        "pre_temp_c_median": {
+          "before": 57.0,
+          "after": 39.0,
+          "change_pct": -31.579
+        },
+        "wait_ms_median": {
+          "before": 519.405,
+          "after": 448.312,
+          "change_pct": -13.687
+        },
+        "poll_ms_median": {
+          "before": 24.269,
+          "after": 20.437,
+          "change_pct": -15.79
+        },
+        "worker_calc_ms_median": {
+          "before": 33.797,
+          "after": 24.361,
+          "change_pct": -27.92
+        },
+        "first_submit_ms_median": {
+          "before": 167.513,
+          "after": 167.368,
+          "change_pct": -0.087
+        }
+      },
+      "hit": {
+        "first_ms_median": {
+          "before": 43.672,
+          "after": 43.297,
+          "change_pct": -0.859
+        },
+        "first_ms_p95": {
+          "before": 45.87,
+          "after": 43.92,
+          "change_pct": -4.251
+        },
+        "stable_ms_median": {
+          "before": 43.672,
+          "after": 43.297,
+          "change_pct": -0.859
+        },
+        "stable_ms_p95": {
+          "before": 45.87,
+          "after": 43.92,
+          "change_pct": -4.251
+        },
+        "peak_mib_max": {
+          "before": 4833.551,
+          "after": 2278.723,
+          "change_pct": -52.856
+        },
+        "pre_gpu_pct_median": {
+          "before": 100.0,
+          "after": 4.0,
+          "change_pct": -96.0
+        },
+        "pre_temp_c_median": {
+          "before": 57.0,
+          "after": 39.0,
+          "change_pct": -31.579
+        },
+        "wait_ms_median": {
+          "before": 35.367,
+          "after": 35.4,
+          "change_pct": 0.093
+        },
+        "poll_ms_median": {
+          "before": 8.25,
+          "after": 7.837,
+          "change_pct": -5.006
+        },
+        "worker_calc_ms_median": {
+          "before": 0.98,
+          "after": 0.735,
+          "change_pct": -25.0
+        },
+        "first_submit_ms_median": {
+          "before": 0.587,
+          "after": 0.515,
+          "change_pct": -12.266
+        }
+      }
+    },
+    "instances16": {
+      "matching_stimulus": true,
+      "matching_images": 3,
+      "cold": {
+        "first_ms_median": {
+          "before": 1270.638,
+          "after": 592.223,
+          "change_pct": -53.392
+        },
+        "first_ms_p95": {
+          "before": 1356.806,
+          "after": 724.846,
+          "change_pct": -46.577
+        },
+        "stable_ms_median": {
+          "before": 3491.011,
+          "after": 1540.435,
+          "change_pct": -55.874
+        },
+        "stable_ms_p95": {
+          "before": 3583.581,
+          "after": 1705.578,
+          "change_pct": -52.406
+        },
+        "peak_mib_max": {
+          "before": 4935.422,
+          "after": 3560.273,
+          "change_pct": -27.863
+        },
+        "pre_gpu_pct_median": {
+          "before": 100.0,
+          "after": 5.0,
+          "change_pct": -95.0
+        },
+        "pre_temp_c_median": {
+          "before": 57.0,
+          "after": 37.0,
+          "change_pct": -35.088
+        },
+        "wait_ms_median": {
+          "before": 3363.228,
+          "after": 1373.585,
+          "change_pct": -59.159
+        },
+        "poll_ms_median": {
+          "before": 126.686,
+          "after": 160.804,
+          "change_pct": 26.931
+        },
+        "worker_calc_ms_median": {
+          "before": 45.676,
+          "after": 40.633,
+          "change_pct": -11.041
+        },
+        "first_submit_ms_median": {
+          "before": 893.889,
+          "after": 268.41,
+          "change_pct": -69.973
+        }
+      },
+      "hit": {
+        "first_ms_median": {
+          "before": 880.453,
+          "after": 278.33,
+          "change_pct": -68.388
+        },
+        "first_ms_p95": {
+          "before": 892.294,
+          "after": 291.422,
+          "change_pct": -67.34
+        },
+        "stable_ms_median": {
+          "before": 2190.484,
+          "after": 891.332,
+          "change_pct": -59.309
+        },
+        "stable_ms_p95": {
+          "before": 2225.738,
+          "after": 918.514,
+          "change_pct": -58.732
+        },
+        "peak_mib_max": {
+          "before": 5002.227,
+          "after": 3560.273,
+          "change_pct": -28.826
+        },
+        "pre_gpu_pct_median": {
+          "before": 100.0,
+          "after": 4.5,
+          "change_pct": -95.5
+        },
+        "pre_temp_c_median": {
+          "before": 57.5,
+          "after": 37.5,
+          "change_pct": -34.783
+        },
+        "wait_ms_median": {
+          "before": 2078.867,
+          "after": 750.666,
+          "change_pct": -63.891
+        },
+        "poll_ms_median": {
+          "before": 105.917,
+          "after": 140.918,
+          "change_pct": 33.046
+        },
+        "worker_calc_ms_median": {
+          "before": 14.165,
+          "after": 12.438,
+          "change_pct": -12.192
+        },
+        "first_submit_ms_median": {
+          "before": 837.672,
+          "after": 252.231,
+          "change_pct": -69.889
+        }
+      }
+    },
+    "sea30": {
+      "matching_stimulus": true,
+      "matching_images": 3,
+      "cold": {
+        "first_ms_median": {
+          "before": 2051.6,
+          "after": 820.918,
+          "change_pct": -59.986
+        },
+        "first_ms_p95": {
+          "before": 2065.268,
+          "after": 871.941,
+          "change_pct": -57.781
+        },
+        "stable_ms_median": {
+          "before": 6245.285,
+          "after": 2739.355,
+          "change_pct": -56.137
+        },
+        "stable_ms_p95": {
+          "before": 6435.34,
+          "after": 3064.689,
+          "change_pct": -52.377
+        },
+        "peak_mib_max": {
+          "before": 4929.008,
+          "after": 4923.32,
+          "change_pct": -0.115
+        },
+        "pre_gpu_pct_median": {
+          "before": 100.0,
+          "after": 3.0,
+          "change_pct": -97.0
+        },
+        "pre_temp_c_median": {
+          "before": 57.0,
+          "after": 36.0,
+          "change_pct": -36.842
+        },
+        "wait_ms_median": {
+          "before": 6037.296,
+          "after": 2528.65,
+          "change_pct": -58.116
+        },
+        "poll_ms_median": {
+          "before": 218.315,
+          "after": 213.701,
+          "change_pct": -2.113
+        },
+        "worker_calc_ms_median": {
+          "before": 444.593,
+          "after": 379.906,
+          "change_pct": -14.55
+        },
+        "first_submit_ms_median": {
+          "before": 1684.446,
+          "after": 506.247,
+          "change_pct": -69.946
+        }
+      },
+      "hit": {
+        "first_ms_median": {
+          "before": 1666.715,
+          "after": 511.478,
+          "change_pct": -69.312
+        },
+        "first_ms_p95": {
+          "before": 1693.406,
+          "after": 529.741,
+          "change_pct": -68.717
+        },
+        "stable_ms_median": {
+          "before": 4142.089,
+          "after": 1637.377,
+          "change_pct": -60.47
+        },
+        "stable_ms_p95": {
+          "before": 4277.094,
+          "after": 2051.312,
+          "change_pct": -52.04
+        },
+        "peak_mib_max": {
+          "before": 4928.508,
+          "after": 4923.32,
+          "change_pct": -0.105
+        },
+        "pre_gpu_pct_median": {
+          "before": 100.0,
+          "after": 3.0,
+          "change_pct": -97.0
+        },
+        "pre_temp_c_median": {
+          "before": 57.0,
+          "after": 36.0,
+          "change_pct": -36.842
+        },
+        "wait_ms_median": {
+          "before": 3987.197,
+          "after": 1435.999,
+          "change_pct": -63.985
+        },
+        "poll_ms_median": {
+          "before": 157.345,
+          "after": 202.075,
+          "change_pct": 28.428
+        },
+        "worker_calc_ms_median": {
+          "before": 28.367,
+          "after": 25.325,
+          "change_pct": -10.724
+        },
+        "first_submit_ms_median": {
+          "before": 1625.204,
+          "after": 489.245,
+          "change_pct": -69.896
+        }
+      }
+    },
+    "sequence48": {
+      "matching_stimulus": true,
+      "matching_images": 3,
+      "cold": {
+        "first_ms_median": {
+          "before": 1847.754,
+          "after": 1774.393,
+          "change_pct": -3.97
+        },
+        "first_ms_p95": {
+          "before": 2079.852,
+          "after": 1882.252,
+          "change_pct": -9.501
+        },
+        "stable_ms_median": {
+          "before": 1847.754,
+          "after": 1774.393,
+          "change_pct": -3.97
+        },
+        "stable_ms_p95": {
+          "before": 2079.852,
+          "after": 1882.252,
+          "change_pct": -9.501
+        },
+        "peak_mib_max": {
+          "before": 4740.07,
+          "after": 2280.41,
+          "change_pct": -51.891
+        },
+        "pre_gpu_pct_median": {
+          "before": 17.0,
+          "after": 4.0,
+          "change_pct": -76.471
+        },
+        "pre_temp_c_median": {
+          "before": 44.0,
+          "after": 38.0,
+          "change_pct": -13.636
+        }
+      },
+      "hit": {
+        "first_ms_median": {
+          "before": 267.075,
+          "after": 236.247,
+          "change_pct": -11.543
+        },
+        "first_ms_p95": {
+          "before": 400.539,
+          "after": 242.177,
+          "change_pct": -39.537
+        },
+        "stable_ms_median": {
+          "before": 267.075,
+          "after": 236.247,
+          "change_pct": -11.543
+        },
+        "stable_ms_p95": {
+          "before": 400.539,
+          "after": 242.177,
+          "change_pct": -39.537
+        },
+        "peak_mib_max": {
+          "before": 4811.016,
+          "after": 2195.793,
+          "change_pct": -54.359
+        },
+        "pre_gpu_pct_median": {
+          "before": 17.0,
+          "after": 4.0,
+          "change_pct": -76.471
+        },
+        "pre_temp_c_median": {
+          "before": 44.0,
+          "after": 38.0,
+          "change_pct": -13.636
+        }
+      }
+    }
+  },
+  "criteria": {
+    "cold_single_median": true,
+    "hit_single_median": true,
+    "cold_instances16_p95": true,
+    "hit_instances16_p95": true
+  },
+  "status": "PASS"
+}

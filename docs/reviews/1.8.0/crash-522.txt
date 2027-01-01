@@ -1,0 +1,33 @@
+# Blender 5.2.2, Commit date: 2026-09-14 15:14, Hash d13f752e3b9c
+
+# backtrace
+Exception Record:
+
+ExceptionCode         : EXCEPTION_ACCESS_VIOLATION (0xc0000005)
+Exception Address     : 0x00007FF787A07703
+Exception Module      : blender.exe
+Exception Flags       : 0x00000000
+Exception Parameters  : 0x2
+	Parameters[0] (action)  : 0x0000000000000001 (write)
+	Parameters[1] (address) : 0x0000000000000010
+
+
+Stack trace:
+blender.exe         :0x00007FF787A075D0  blender::BKE_view_layer_copy_data
+blender.exe         :0x00007FF7875BF480  blender::scene_copy_data
+blender.exe         :0x00007FF78759A7F0  blender::BKE_id_copy_in_lib
+blender.exe         :0x00007FF787571480  blender::bke::blendfile::PartialWriteContext::id_add_copy
+blender.exe         :0x00007FF787571F90  blender::bke::blendfile::PartialWriteContext::id_add
+blender.exe         :0x00007FF78A9D5F30  blender::bpy_lib_write
+python313.dll       :0x00007FFBC9ACE840  PyCFunction_GetFlags
+python313.dll       :0x00007FFBC9A73790  PyObject_MakeTpCall
+
+# Python backtrace
+  File "aurelia_clouds\handoff.py", line 178 in _scene
+  File "aurelia_clouds\handoff.py", line 226 in export
+  File "aurelia_clouds\handoff.py", line 265 in action
+  File "aurelia_clouds\__init__.py", line 578 in run
+  File "aurelia_clouds\__init__.py", line 806 in execute
+  File "tests\v17\gui.py", line 135 in act
+  File "tests\v17\gui.py", line 208 in exercise
+  File "tests\v17\gui.py", line 233 in step

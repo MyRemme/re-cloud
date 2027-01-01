@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "blender": "5.3.1",
+  "rollback": "1.6.3",
+  "hits": 5,
+  "frames": 5,
+  "verified_bytes": 1848877,
+  "playback": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "clean_profile": true,
+  "previous_sha256": "6c19c1d29db04adf3d0f68fdad5a1cc2938278b6673395e09eaf10cfedfacfe9",
+  "upgrade": {
+    "archive": "re-cloud-1.7.0.zip",
+    "version": "1.7.0",
+    "sha256": "e9703961c97c6c99a22a9c3dee646e514679e78883709ce4b4ca87a3566d8155",
+    "files": 66,
+    "status": "PASS",
+    "previous": "1.6.3",
+    "module": "scripts/addons/aurelia_clouds/__init__.py",
+    "runtime_version": [
+      1,
+      7,
+      0
+    ],
+    "legacy_frames": 5,
+    "upgraded_frames": 5,
+    "style": "AZURE",
+    "mix": 0.625,
+    "icons": 42
+  },
+  "restored_unchanged": true,
+  "upgrade_preserved_original": true,
+  "original_sha256": {
+    "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00001.vdb": "705ff00246780458bc76ceaa5d38d2e03f5edeb2cdf1f4fe2f4c22bc18ecbf40",
+    "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00002.vdb": "1d07c33f994a951c88ff3a8944e1b74f31eeae6a2469a50f52412b833be036db",
+    "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00003.vdb": "be002507c8c85090a990791face4cf0e42912a99a62f9ec5dea7ae8ffafd9c24",
+    "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00004.vdb": "42797fc2b6f033133e9c028e4cf0312be6da1dd5d61c6c50ac5b589632eb3d37",
+    "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00005.vdb": "11d942150a13debea27fb0d5e328a30608cc9d29a990b6d9971429d78e2f06da",
+    "Volume/Sequences/ba2f51c85e7e435cd1bc/sequence.json": "713b352febee05846320c411222fda202f70a4c86ec6c97d0451fc5df238d450",
+    "old.blend": "8b8967ae880080817f3eef108f6d34d00efb28f0087567e78abd8b7fb4d3d83b"
+  }
+}

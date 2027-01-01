@@ -868,134 +868,183 @@ def apply_weather_defaults(settings, weather_id):
     return preset["name"]
 
 
-def clear_cloud_sea(ctx, collection_name=None):
-    """Remove all cloud sea collections (marked with `ac_cloud_sea` or matching `collection_name`),
-    unlinking & removing their objects plus any orphaned Volume and Material datablocks.
+def _sea_member(obj):
+    return obj.get("ac_cloud_sea") or obj.get("ac_cloud_sea_root")
 
-    Returns the number of removed objects.
-    """
-    if bpy is None:
-        return 0
 
-    targets = []
-    for col in list(ctx.scene.collection.children_recursive if ctx else bpy.data.collections):
-        if col.library:continue
-        if collection_name is not None:
-            if col.name == collection_name:
-                targets.append(col)
-        elif col.get("ac_cloud_sea"):
-            targets.append(col)
+def _scene_cloud_references(scene):
+    """Separate explicit plugin inputs from the scene's implicit view-layer users."""
+    settings = scene.ac_cloud
+    refs = {settings.sea_avoid_obj, settings.sea_path, settings.wind_object,
+            settings.source, settings.bool_add_obj}
+    refs.update(item.obj for item in settings.booleans)
+    refs.update(item.target for item in settings.regions)
+    refs.discard(None)
+    return refs | {ob.parent for ob in refs if ob.parent}
 
+
+def _plan_clear(scene, collection_name=None, layer=None):
+    """Classify all targets before touching links, including on a multi-layer clear."""
+    parents = {c: [] for c in scene.collection.children_recursive}
+    targets = [c for c in parents if c.get("ac_cloud_sea") and not c.library
+               and (collection_name is None or c.name == collection_name)
+               and (layer is None or c.get("ac_layer", 1) == layer)]
     if not targets:
-        return 0
+        return [], [], set()
 
-    objects_to_remove = []
-    seen_obj_ptrs = set()
-    volumes_to_check = []
-    seen_vol_ptrs = set()
-    materials_to_check = []
-    seen_mat_ptrs = set()
+    for parent in (scene.collection, *parents):
+        for child in parent.children:
+            parents[child].append(parent)
 
+    # Any user beyond this scene's direct links (another parent, an instance,
+    # a fake user, etc.) needs the original collection and all its descendants.
+    shared = set()
+    for col, links in parents.items():
+        if col.library or col.override_library or col.users != len(links):
+            shared.add(col)
+            shared.update(col.children_recursive)
+
+    protected = _scene_cloud_references(scene)
+    detach, local = [], []
     for col in targets:
-        for obj in list(col.objects):
-            if not (obj.get("ac_cloud_sea") or obj.get("ac_cloud_sea_root")):continue
-            ptr = obj.as_pointer()
-            if ptr in seen_obj_ptrs:
-                continue
-            seen_obj_ptrs.add(ptr)
-            objects_to_remove.append(obj)
+        if any(parent in shared for parent in parents[col]):
+            raise ValueError(f"云海「{col.name}」的父集合被共享，请先将父集合独立化")
+        if col in shared:
+            if any(ob in protected for ob in col.objects):
+                raise ValueError(f"当前场景仍引用共享云海「{col.name}」中的对象，请先解除引用")
+            if col.children or any(not _sea_member(ob) for ob in col.objects):
+                raise ValueError(f"共享云海「{col.name}」含有其他内容，请先将其移出云海集合")
+            detach.extend((parent, col) for parent in parents[col])
+        else:
+            local.append(col)
+    return detach, local, protected
 
-            if obj.type == "VOLUME" and obj.data is not None:
-                vptr = obj.data.as_pointer()
-                if vptr not in seen_vol_ptrs:
-                    seen_vol_ptrs.add(vptr)
-                    volumes_to_check.append(obj.data)
-                for mat in list(getattr(obj.data, "materials", ()) or ()):
-                    if mat is not None:
-                        mptr = mat.as_pointer()
-                        if mptr not in seen_mat_ptrs:
-                            seen_mat_ptrs.add(mptr)
-                            materials_to_check.append(mat)
 
-            for slot in list(getattr(obj, "material_slots", ()) or ()):
-                mat = slot.material
-                if mat is not None:
-                    mptr = mat.as_pointer()
-                    if mptr not in seen_mat_ptrs:
-                        seen_mat_ptrs.add(mptr)
-                        materials_to_check.append(mat)
+def _apply_clear(scene, plan):
+    detach, local, protected = plan
+    members = {ob for col in local for ob in col.objects if _sea_member(ob) and ob not in protected}
+    outside = {ob for ob in members if any(c not in local for c in ob.users_collection)}
+    # Keep dependencies of surviving objects, e.g. the moving controller of
+    # a cloud also linked to an artist's collection. The scene has view-layer
+    # references to every visible object, so disregard that implicit user.
+    remove = {ob for ob in members - outside if not (ob.library or ob.override_library or ob.use_fake_user)}
+    if remove:
+        users = bpy.data.user_map(subset=remove)
+        allowed = set(local) | {scene}
+        while True:
+            keep = {ob for ob in remove if users[ob] - allowed - remove}
+            if not keep:
+                break
+            remove -= keep
 
-    removed_count = 0
-    for obj in objects_to_remove:
-        if any(col not in targets for col in obj.users_collection):
-            for col in targets:
-                if obj.name in col.objects:col.objects.unlink(obj)
-            continue
-        try:
-            bpy.data.objects.remove(obj, do_unlink=True)
-            removed_count += 1
-        except ReferenceError:
-            pass
+    volumes = {ob.data for ob in remove if ob.type == 'VOLUME' and ob.data}
+    materials = {slot.material for ob in remove for slot in ob.material_slots if slot.material}
+    materials.update(mat for vol in volumes for mat in vol.materials if mat)
 
-    # Unlink & remove each target collection cleanly from scene and any parent collections.
-    scene_cols = []
-    if ctx is not None and getattr(ctx, "scene", None) is not None:
-        scene_cols.append(ctx.scene.collection)
-    for sc in list(bpy.data.scenes):
-        if sc.collection not in scene_cols:
-            scene_cols.append(sc.collection)
+    # Unlink only edges owned by this scene. Restore earlier links if Blender
+    # refuses a later one before the irreversible local cleanup.
+    links = [(parent.children, col) for parent, col in detach]
+    links.extend((col.objects, ob) for ob in outside for col in ob.users_collection if col in local)
+    unlinked = []
+    try:
+        for group, item in links:
+            group.unlink(item)
+            unlinked.append((group, item))
+    except Exception:
+        for group, item in reversed(unlinked):
+            group.link(item)
+        raise
 
-    for col in targets:
+    count = len(remove)
+    for ob in remove:
+        bpy.data.objects.remove(ob, do_unlink=True)
+    for col in local:
         if col.objects or col.children:
             # Leave user-added contents and their links in place.
-            for key in ('ac_cloud_sea','ac_layer','ac_settings'):
-                if key in col:del col[key]
-            continue
-        for root_col in scene_cols:
-            if col.name in root_col.children:
-                try:
-                    root_col.children.unlink(col)
-                except RuntimeError:
-                    pass
-        for parent_col in list(bpy.data.collections):
-            if parent_col is col:
-                continue
-            if col.name in parent_col.children:
-                try:
-                    parent_col.children.unlink(col)
-                except RuntimeError:
-                    pass
-        try:
+            for key in ('ac_cloud_sea', 'ac_layer', 'ac_settings', 'ac_settings_version'):
+                if key in col:
+                    del col[key]
+        else:
             bpy.data.collections.remove(col)
-        except ReferenceError:
-            pass
-
-    for vol in volumes_to_check:
-        try:
-            if vol.users == 0 and not vol.library:
-                bpy.data.volumes.remove(vol)
-        except ReferenceError:
-            pass
-
-    for mat in materials_to_check:
-        try:
-            if mat.users == 0 and not mat.library:
-                bpy.data.materials.remove(mat)
-        except ReferenceError:
-            pass
-
-    return removed_count
+    for vol in volumes:
+        if vol.users == 0 and not vol.library:
+            bpy.data.volumes.remove(vol)
+    for mat in materials:
+        if mat.users == 0 and not mat.library:
+            bpy.data.materials.remove(mat)
+    return count
 
 
-def read_layer(ctx,settings):
-    col=next((c for c in reversed(list(ctx.scene.collection.children_recursive))
-              if c.get('ac_layer')==settings.sea_layer and c.get('ac_settings')),None)
-    if not col:raise ValueError('未找到这一层的生成参数')
-    for key,value in json.loads(col['ac_settings']).items():
-        if key.startswith('sea_') and hasattr(settings,key):
-            if key in ('sea_avoid_obj','sea_path'):value=ctx.scene.objects.get(value) if value else None
-            setattr(settings,key,value)
-    return f'已载入第 {settings.sea_layer} 层参数'
+def clear_cloud_sea(ctx, collection_name=None):
+    """Clear generated layers in the current scene and return the removed object count."""
+    if bpy is None:
+        return 0
+    scene = ctx.scene if ctx else bpy.context.scene
+    return _apply_clear(scene, _plan_clear(scene, collection_name))
+
+
+def _effective_mid(near, mid):
+    # The next RNA float may be needed when near + 5 falls between two
+    # representable values. Keep the same minimum gap after a round trip.
+    limit = near + 5.0
+    if mid >= limit:
+        return mid
+    value = np.float32(limit)
+    if float(value) < limit:
+        value = np.nextafter(value, np.float32(math.inf))
+    return float(value)
+
+
+def _legacy_ranges(settings, values):
+    # Through 1.9, generation corrected the order only in its local variables.
+    # Reject invalid individual inputs before either correction can hide one.
+    for key in ('sea_scale_min', 'sea_scale_max', 'sea_lod_near', 'sea_lod_mid'):
+        prop = settings.bl_rna.properties[key]
+        value = values.get(key)
+        if type(value) not in (int, float) or not prop.hard_min <= value <= prop.hard_max:
+            raise ValueError(f'图层的「{prop.name}」类型或数值无效')
+    values['sea_scale_min'], values['sea_scale_max'] = sorted((values['sea_scale_min'], values['sea_scale_max']))
+    values['sea_lod_mid'] = _effective_mid(values['sea_lod_near'], values['sea_lod_mid'])
+
+
+def read_layer(ctx, settings):
+    from . import art_recipe
+    layer = settings.sea_layer
+    col = next((c for c in reversed(list(ctx.scene.collection.children_recursive))
+                if c.get('ac_cloud_sea') and c.get('ac_layer') == layer), None)
+    if not col:
+        raise ValueError('未找到这一层的生成参数')
+    raw = col.get('ac_settings')
+    if not isinstance(raw, str) or len(raw.encode('utf8')) > art_recipe.MAX_BYTES:
+        raise ValueError('图层参数缺失或过长')
+    try:
+        values = json.loads(raw, object_pairs_hook=art_recipe._unique)
+    except (json.JSONDecodeError, RecursionError):
+        raise ValueError('无法解析图层参数') from None
+    if not isinstance(values, dict) or values.get('sea_layer') != layer:
+        raise ValueError('保存的图层编号与所选图层不符')
+    if 'ac_settings_version' not in col:
+        _legacy_ranges(settings, values)
+    elif col['ac_settings_version'] != 2:
+        raise ValueError('不支持此图层参数版本')
+
+    # Older snapshots include the generation command's replace/append option.
+    # Reading a layer must never change the user's next generation operation.
+    values.pop('sea_replace', None)
+    references = {}
+    for key in ('sea_path', 'sea_avoid_obj'):
+        if key not in values:
+            continue
+        name = values.pop(key)
+        if name is None:
+            references[key] = None
+            continue
+        matches = [ob for ob in ctx.scene.objects if ob.name == name]
+        if len(matches) != 1:
+            label = settings.bl_rna.properties[key].name
+            raise ValueError(f'图层的「{label}」缺失或重名，请检查当前场景')
+        references[key] = matches[0]
+    return art_recipe.apply_layer(ctx.scene, values, references=references)
 
 def redistribute(ctx,settings):
     from .distribution import sampler
@@ -1059,7 +1108,7 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
     camera_avoid = max(0.0, float(_get_param(settings, "sea_camera_avoid", 18.0, base_settings)))
 
     lod_near = max(5.0, float(_get_param(settings, "sea_lod_near", 75.0, base_settings)))
-    lod_mid = max(lod_near + 5.0, float(_get_param(settings, "sea_lod_mid", 150.0, base_settings)))
+    lod_mid = _effective_mid(lod_near, float(_get_param(settings, "sea_lod_mid", 150.0, base_settings)))
 
     qualities = {
         "near": _norm_quality(_get_param(settings, "sea_quality_near", "192", base_settings), 192, lo=64, hi=512),
@@ -1093,6 +1142,7 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
 
     from . import distribution
     layer=int(getattr(settings,'sea_layer',1))
+    previous = _plan_clear(scene, layer=layer) if sea_replace else None
     if not getattr(settings,'sea_lock',True):
         seed=int(np.random.default_rng().integers(0,99999))
         settings.sea_seed=seed
@@ -1159,23 +1209,23 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
     try:
         from . import live
         if getattr(live, "preview", None) is not None:
-            live.preview.stop()
+            live.preview.release(scene)
     except Exception:
         pass
 
-    # Replace only the target layer after the new generation has succeeded.
-    previous=[c.name for c in scene.collection.children_recursive if c.get("ac_cloud_sea")
-              and c.get("ac_layer",1)==layer and not c.library] if sea_replace else []
-
     # 7. Bake <= 8 unique prototypes (reusing one Driver only on cache misses, releasing after).
-    driver_holder = [None]
+    driver = None
     use_factory = _accepts_kwarg(engine.bake, "device_factory")
+    device_index = ctx.scene.ac_device_index
+    if device_index and not use_factory:
+        raise RuntimeError('当前云海引擎不支持指定 CUDA 设备，请重新加载插件')
 
     def _get_driver():
-        if driver_holder[0] is None:
+        nonlocal driver
+        if driver is None:
             from .device import Driver
-            driver_holder[0] = Driver()
-        return driver_holder[0]
+            driver = Driver(device_index=device_index)
+        return driver
 
     proto_map = {}
     created_volumes = []
@@ -1198,13 +1248,16 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
                 "size": vdb_path.stat().st_size,
                 "volume": None,
             }
-    finally:
-        if driver_holder[0] is not None:
-            try:
-                driver_holder[0].close()
-            except Exception:
-                pass
-            driver_holder[0] = None
+    except BaseException as error:
+        if driver is not None:
+            from .device import cleanup_step
+            cleanup_step(error, driver.close)
+        raise
+    else:
+        # A teardown failure must abort before creating or replacing any layer.
+        # Completed VDBs remain available for the next attempt.
+        if driver is not None:
+            driver.close()
 
     # 8. Build shared material, instanced Volume datablocks, collection, controller, and objects.
     try:
@@ -1237,6 +1290,9 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
                 if prop.identifier.startswith('sea_'):
                     value=getattr(settings,prop.identifier)
                     params[prop.identifier]=getattr(value,"name",None) if prop.type=='POINTER' else value
+            params.update(sea_scale_min=scale_min, sea_scale_max=scale_max,
+                          sea_lod_near=lod_near, sea_lod_mid=lod_mid)
+            col["ac_settings_version"] = 2
             col["ac_settings"]=json.dumps(params)
         col.name=f"云海 L{layer:02d} · {preset['name']}"
         scene.collection.children.link(col)
@@ -1288,6 +1344,8 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
             )
         if ctx is not None and getattr(ctx, "view_layer", None) is not None:
             ctx.view_layer.update()
+        if previous:
+            _apply_clear(scene, previous)
 
     except Exception:
         # Roll back partially created scene datablocks cleanly on any error.
@@ -1317,7 +1375,6 @@ def generate_cloud_sea(ctx, settings, folder_path, base_settings=None):
                 pass
         raise
 
-    for old_name in previous:clear_cloud_sea(ctx,old_name)
     elapsed = time.perf_counter() - t0
     return dict(
         collection=col.name,

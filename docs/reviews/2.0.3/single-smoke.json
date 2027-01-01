@@ -1,0 +1,737 @@
+{
+  "status": "SMOKE",
+  "device": 0,
+  "drive": "D:",
+  "blender_sha256": "ec3f3c8b219a91de7bd6afe48d2e5dd46ce2b4e39d057b9ce6a39ba6a2df6820",
+  "repeats": 1,
+  "scripts": {
+    "run.py": "28e8740851cc5e02cc721613416894fef4d740c9f3461ab657b28dfc31ed76f8",
+    "measure.py": "2a1df0360eb933c3a2a20f30a4b0c0dfa5c7aecfccdccc85ee7c829b851b4ec7",
+    "worker_trace.py": "d4f39e5e29181453ec04d3c4d187176e3e3743ce8493a01ffb3d13c751d14671"
+  },
+  "evidence": {
+    "blender": "5.3.1",
+    "adapter": "NVIDIA GeForce RTX 4060",
+    "source": {
+      "source": {
+        "vertices": 507,
+        "triangles": 968,
+        "sha256": "d1db702e516fa763608d1214988490c8d3d85ab2f893029d6949b5c75b4a3f06"
+      },
+      "outline": {
+        "vertices": 31658,
+        "triangles": 62976,
+        "sha256": "a28c34f640124d96217a22b4777f7adc0b3d00b05b905fa9985a9f87334bc8c4"
+      },
+      "camera": [
+        [
+          0.6859206557273865,
+          -0.32401347160339355,
+          0.6515582203865051,
+          7.358891487121582
+        ],
+        [
+          0.7276763319969177,
+          0.305420845746994,
+          -0.6141703724861145,
+          -6.925790786743164
+        ],
+        [
+          0.0,
+          0.8953956365585327,
+          0.44527140259742737,
+          4.958309173583984
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 50.0
+    },
+    "fixture": {
+      "model": "Suzanne",
+      "subdivision": 3,
+      "controls": {
+        "profile": "Peak_0",
+        "width": 20.0,
+        "depth": 1.0,
+        "height": 1.0,
+        "seed": 13,
+        "density": 1.0,
+        "turbulence": 1.0,
+        "erosion": 1.0,
+        "azimuth": 0.9573362469673157,
+        "elevation": 0.5728151798248291,
+        "light": 1.0,
+        "bias": 0.0,
+        "preview": "224",
+        "warp_on": true,
+        "warp_gain": 1.0,
+        "warp_scale": 1.0,
+        "warp_seed": 0,
+        "macro_on": true,
+        "macro_gain": 1.0,
+        "macro_scale": 1.0,
+        "macro_seed": 0,
+        "billow_on": true,
+        "billow_gain": 1.0,
+        "billow_scale": 1.0,
+        "billow_seed": 0,
+        "cell_on": true,
+        "cell_gain": 1.0,
+        "cell_scale": 1.0,
+        "cell_seed": 0,
+        "edge_on": true,
+        "edge_gain": 1.0,
+        "edge_scale": 1.0,
+        "edge_seed": 0,
+        "micro_on": true,
+        "micro_gain": 1.0,
+        "micro_scale": 1.0,
+        "micro_seed": 0,
+        "octaves": 4,
+        "roughness": 1.0,
+        "surface": "SHELL",
+        "shell": 5.0,
+        "inflate": 0.0,
+        "fidelity": 0.6399999856948853,
+        "mesh_span": 5.3151702880859375,
+        "silver_lining": 1.0,
+        "multi_scatter": 1.0,
+        "translucency": 1.0,
+        "sky_fill": 1.0,
+        "bottom_shadow": 1.0
+      },
+      "noise": "warp_seed",
+      "level": 384,
+      "dual": [
+        256,
+        384,
+        256
+      ],
+      "deformed": {
+        "vertices": 31658,
+        "triangles": 62976,
+        "sha256": "47003d73b29c3c3980dd09f8ead8a0a6c4e75983893c9dffc5c1cd50077931d3"
+      }
+    },
+    "grid_values_sha256": "8cf30a57bd911f181f36c5c84b896d7e66b6281325a8838b9116bee052504de5",
+    "recipes_sha256": "906561ea2f3f21bbd7dbc5747a5ab532543a15c95f1f4f6aa307ab765ad1f09f",
+    "ptx_sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4"
+  },
+  "runs": {
+    "T29-shape202": {
+      "version": "2.0.2",
+      "sha256": "d173b04f2053b1a7f0e7cccaa7a42f3a8e6bd2c0fdff8944d71d9a37ae973e27",
+      "summary_sha256": "892112ab2f90da36f2028765c4f8457ed50d527e2c381f89e17d15629145fca1",
+      "lanes": {
+        "plain-sync": {
+          "rows": 9,
+          "noise": 1,
+          "ms": {
+            "total_ms": {
+              "median": 1109.2627,
+              "p95": 1109.2627,
+              "max": 1109.2627
+            },
+            "view_update_ms": {
+              "median": 75.1578,
+              "p95": 75.1578,
+              "max": 75.1578
+            },
+            "native_read_ms": {
+              "median": 0.0283,
+              "p95": 0.0283,
+              "max": 0.0283
+            }
+          }
+        },
+        "plain-worker": {
+          "rows": 9,
+          "noise": 1,
+          "ms": {
+            "total_ms": {
+              "median": 746.3813,
+              "p95": 746.3813,
+              "max": 746.3813
+            },
+            "attach_ms": {
+              "median": 1.1079,
+              "p95": 1.1079,
+              "max": 1.1079
+            },
+            "view_update_ms": {
+              "median": 78.4253,
+              "p95": 78.4253,
+              "max": 78.4253
+            },
+            "native_read_ms": {
+              "median": 0.0342,
+              "p95": 0.0342,
+              "max": 0.0342
+            },
+            "submit_ms": {
+              "median": 1.2212,
+              "p95": 1.2212,
+              "max": 1.2212
+            }
+          }
+        },
+        "trace-sync": {
+          "rows": 9,
+          "noise": 1,
+          "ms": {
+            "total_ms": {
+              "median": 1129.208,
+              "p95": 1129.208,
+              "max": 1129.208
+            },
+            "sdf_ms": {
+              "median": 0.0163,
+              "p95": 0.0163,
+              "max": 0.0163
+            },
+            "htod_ms": {
+              "median": 14.6228,
+              "p95": 14.6228,
+              "max": 14.6228
+            },
+            "dtoh_ms": {
+              "median": 75.187,
+              "p95": 75.187,
+              "max": 75.187
+            },
+            "cuda_ms": {
+              "median": 34.3318,
+              "p95": 34.3318,
+              "max": 34.3318
+            },
+            "cuda_puffs_ms": {
+              "median": 25.9017,
+              "p95": 25.9017,
+              "max": 25.9017
+            },
+            "cuda_illuminate_ms": {
+              "median": 8.4301,
+              "p95": 8.4301,
+              "max": 8.4301
+            },
+            "cuda_init_ms": {
+              "median": 490.9561,
+              "p95": 490.9561,
+              "max": 490.9561
+            },
+            "cuda_cleanup_ms": {
+              "median": 19.0535,
+              "p95": 19.0535,
+              "max": 19.0535
+            },
+            "pack_ms": {
+              "median": 114.721,
+              "p95": 114.721,
+              "max": 114.721
+            },
+            "pack_density_ms": {
+              "median": 61.2119,
+              "p95": 61.2119,
+              "max": 61.2119
+            },
+            "pack_sunlight_ms": {
+              "median": 53.5091,
+              "p95": 53.5091,
+              "max": 53.5091
+            },
+            "vdb_io_ms": {
+              "median": 252.72639999999998,
+              "p95": 252.72639999999998,
+              "max": 252.72639999999998
+            },
+            "vdb_write_ms": {
+              "median": 251.7799,
+              "p95": 251.7799,
+              "max": 251.7799
+            },
+            "vdb_metadata_ms": {
+              "median": 0.3878,
+              "p95": 0.3878,
+              "max": 0.3878
+            },
+            "vdb_rename_ms": {
+              "median": 0.5587,
+              "p95": 0.5587,
+              "max": 0.5587
+            },
+            "attach_ms": {
+              "median": 1.0876,
+              "p95": 1.0876,
+              "max": 1.0876
+            },
+            "view_update_ms": {
+              "median": 74.5535,
+              "p95": 74.5535,
+              "max": 74.5535
+            },
+            "native_read_ms": {
+              "median": 0.0281,
+              "p95": 0.0281,
+              "max": 0.0281
+            },
+            "plan_ms": {
+              "median": 8.2046,
+              "p95": 8.2046,
+              "max": 8.2046
+            },
+            "other_ms": {
+              "median": 43.7263,
+              "p95": 43.7263,
+              "max": 43.7263
+            }
+          }
+        },
+        "trace-worker": {
+          "rows": 9,
+          "noise": 1,
+          "ms": {
+            "total_ms": {
+              "median": 744.0063,
+              "p95": 744.0063,
+              "max": 744.0063
+            },
+            "sdf_ms": {
+              "median": 0.0062,
+              "p95": 0.0062,
+              "max": 0.0062
+            },
+            "htod_ms": {
+              "median": 14.1031,
+              "p95": 14.1031,
+              "max": 14.1031
+            },
+            "dtoh_ms": {
+              "median": 72.4119,
+              "p95": 72.4119,
+              "max": 72.4119
+            },
+            "cuda_ms": {
+              "median": 36.9938,
+              "p95": 36.9938,
+              "max": 36.9938
+            },
+            "cuda_puffs_ms": {
+              "median": 25.4783,
+              "p95": 25.4783,
+              "max": 25.4783
+            },
+            "cuda_illuminate_ms": {
+              "median": 11.5155,
+              "p95": 11.5155,
+              "max": 11.5155
+            },
+            "cuda_cleanup_ms": {
+              "median": 1.1449,
+              "p95": 1.1449,
+              "max": 1.1449
+            },
+            "pack_ms": {
+              "median": 132.965,
+              "p95": 132.965,
+              "max": 132.965
+            },
+            "pack_density_ms": {
+              "median": 70.8158,
+              "p95": 70.8158,
+              "max": 70.8158
+            },
+            "pack_sunlight_ms": {
+              "median": 62.1492,
+              "p95": 62.1492,
+              "max": 62.1492
+            },
+            "vdb_io_ms": {
+              "median": 311.96979999999996,
+              "p95": 311.96979999999996,
+              "max": 311.96979999999996
+            },
+            "vdb_write_ms": {
+              "median": 310.6153,
+              "p95": 310.6153,
+              "max": 310.6153
+            },
+            "vdb_metadata_ms": {
+              "median": 0.4439,
+              "p95": 0.4439,
+              "max": 0.4439
+            },
+            "vdb_rename_ms": {
+              "median": 0.9106,
+              "p95": 0.9106,
+              "max": 0.9106
+            },
+            "attach_ms": {
+              "median": 1.4669,
+              "p95": 1.4669,
+              "max": 1.4669
+            },
+            "view_update_ms": {
+              "median": 88.9106,
+              "p95": 88.9106,
+              "max": 88.9106
+            },
+            "native_read_ms": {
+              "median": 0.0367,
+              "p95": 0.0367,
+              "max": 0.0367
+            },
+            "plan_ms": {
+              "median": 9.5603,
+              "p95": 9.5603,
+              "max": 9.5603
+            },
+            "submit_ms": {
+              "median": 0.9919,
+              "p95": 0.9919,
+              "max": 0.9919
+            },
+            "queue_wait_ms": {
+              "median": 0.0138,
+              "p95": 0.0138,
+              "max": 0.0138
+            },
+            "request_read_ms": {
+              "median": 0.2691,
+              "p95": 0.2691,
+              "max": 0.2691
+            },
+            "response_publish_ms": {
+              "median": 1.5343,
+              "p95": 1.5343,
+              "max": 1.5343
+            },
+            "poll_and_read_ms": {
+              "median": 34.1793,
+              "p95": 34.1793,
+              "max": 34.1793
+            },
+            "other_ms": {
+              "median": 37.4259,
+              "p95": 37.4259,
+              "max": 37.4259
+            }
+          }
+        }
+      }
+    },
+    "T29-shape203": {
+      "version": "2.0.3",
+      "sha256": "164118022ba5f1bc883212fe826e3e760c0871b2d5ad261896b8d484107cc9eb",
+      "summary_sha256": "2d77fd093f33c45fcd8dc63f1d1b5ce8d38c125a605606f033865801ba5439be",
+      "lanes": {
+        "plain-sync": {
+          "rows": 9,
+          "noise": 1,
+          "ms": {
+            "total_ms": {
+              "median": 1940.4626,
+              "p95": 1940.4626,
+              "max": 1940.4626
+            },
+            "view_update_ms": {
+              "median": 169.8853,
+              "p95": 169.8853,
+              "max": 169.8853
+            },
+            "native_read_ms": {
+              "median": 0.0395,
+              "p95": 0.0395,
+              "max": 0.0395
+            }
+          }
+        },
+        "plain-worker": {
+          "rows": 9,
+          "noise": 1,
+          "ms": {
+            "total_ms": {
+              "median": 793.5514,
+              "p95": 793.5514,
+              "max": 793.5514
+            },
+            "attach_ms": {
+              "median": 1.3747,
+              "p95": 1.3747,
+              "max": 1.3747
+            },
+            "view_update_ms": {
+              "median": 133.7465,
+              "p95": 133.7465,
+              "max": 133.7465
+            },
+            "native_read_ms": {
+              "median": 0.0439,
+              "p95": 0.0439,
+              "max": 0.0439
+            },
+            "submit_ms": {
+              "median": 2.4148,
+              "p95": 2.4148,
+              "max": 2.4148
+            }
+          }
+        },
+        "trace-sync": {
+          "rows": 9,
+          "noise": 1,
+          "ms": {
+            "total_ms": {
+              "median": 1161.0657,
+              "p95": 1161.0657,
+              "max": 1161.0657
+            },
+            "sdf_ms": {
+              "median": 0.0161,
+              "p95": 0.0161,
+              "max": 0.0161
+            },
+            "htod_ms": {
+              "median": 14.5747,
+              "p95": 14.5747,
+              "max": 14.5747
+            },
+            "dtoh_ms": {
+              "median": 67.5074,
+              "p95": 67.5074,
+              "max": 67.5074
+            },
+            "cuda_ms": {
+              "median": 30.056800000000003,
+              "p95": 30.056800000000003,
+              "max": 30.056800000000003
+            },
+            "cuda_puffs_ms": {
+              "median": 22.3259,
+              "p95": 22.3259,
+              "max": 22.3259
+            },
+            "cuda_illuminate_ms": {
+              "median": 7.7309,
+              "p95": 7.7309,
+              "max": 7.7309
+            },
+            "cuda_init_ms": {
+              "median": 572.5741,
+              "p95": 572.5741,
+              "max": 572.5741
+            },
+            "cuda_cleanup_ms": {
+              "median": 24.2263,
+              "p95": 24.2263,
+              "max": 24.2263
+            },
+            "pack_ms": {
+              "median": 68.7459,
+              "p95": 68.7459,
+              "max": 68.7459
+            },
+            "pack_density_ms": {
+              "median": 32.7445,
+              "p95": 32.7445,
+              "max": 32.7445
+            },
+            "pack_sunlight_ms": {
+              "median": 36.0014,
+              "p95": 36.0014,
+              "max": 36.0014
+            },
+            "vdb_io_ms": {
+              "median": 266.3034,
+              "p95": 266.3034,
+              "max": 266.3034
+            },
+            "vdb_write_ms": {
+              "median": 265.2677,
+              "p95": 265.2677,
+              "max": 265.2677
+            },
+            "vdb_metadata_ms": {
+              "median": 0.4667,
+              "p95": 0.4667,
+              "max": 0.4667
+            },
+            "vdb_rename_ms": {
+              "median": 0.569,
+              "p95": 0.569,
+              "max": 0.569
+            },
+            "attach_ms": {
+              "median": 1.0564,
+              "p95": 1.0564,
+              "max": 1.0564
+            },
+            "view_update_ms": {
+              "median": 78.8385,
+              "p95": 78.8385,
+              "max": 78.8385
+            },
+            "native_read_ms": {
+              "median": 0.037,
+              "p95": 0.037,
+              "max": 0.037
+            },
+            "plan_ms": {
+              "median": 8.9249,
+              "p95": 8.9249,
+              "max": 8.9249
+            },
+            "other_ms": {
+              "median": 28.2108,
+              "p95": 28.2108,
+              "max": 28.2108
+            }
+          }
+        },
+        "trace-worker": {
+          "rows": 9,
+          "noise": 1,
+          "ms": {
+            "total_ms": {
+              "median": 688.6853,
+              "p95": 688.6853,
+              "max": 688.6853
+            },
+            "sdf_ms": {
+              "median": 0.0079,
+              "p95": 0.0079,
+              "max": 0.0079
+            },
+            "htod_ms": {
+              "median": 13.5797,
+              "p95": 13.5797,
+              "max": 13.5797
+            },
+            "dtoh_ms": {
+              "median": 82.7315,
+              "p95": 82.7315,
+              "max": 82.7315
+            },
+            "cuda_ms": {
+              "median": 73.3759,
+              "p95": 73.3759,
+              "max": 73.3759
+            },
+            "cuda_puffs_ms": {
+              "median": 50.7812,
+              "p95": 50.7812,
+              "max": 50.7812
+            },
+            "cuda_illuminate_ms": {
+              "median": 22.5947,
+              "p95": 22.5947,
+              "max": 22.5947
+            },
+            "cuda_cleanup_ms": {
+              "median": 0.0616,
+              "p95": 0.0616,
+              "max": 0.0616
+            },
+            "pack_ms": {
+              "median": 82.6662,
+              "p95": 82.6662,
+              "max": 82.6662
+            },
+            "pack_density_ms": {
+              "median": 42.4948,
+              "p95": 42.4948,
+              "max": 42.4948
+            },
+            "pack_sunlight_ms": {
+              "median": 40.1714,
+              "p95": 40.1714,
+              "max": 40.1714
+            },
+            "vdb_io_ms": {
+              "median": 313.9524,
+              "p95": 313.9524,
+              "max": 313.9524
+            },
+            "vdb_write_ms": {
+              "median": 312.8963,
+              "p95": 312.8963,
+              "max": 312.8963
+            },
+            "vdb_metadata_ms": {
+              "median": 0.4336,
+              "p95": 0.4336,
+              "max": 0.4336
+            },
+            "vdb_rename_ms": {
+              "median": 0.6225,
+              "p95": 0.6225,
+              "max": 0.6225
+            },
+            "attach_ms": {
+              "median": 1.4467,
+              "p95": 1.4467,
+              "max": 1.4467
+            },
+            "view_update_ms": {
+              "median": 83.225,
+              "p95": 83.225,
+              "max": 83.225
+            },
+            "native_read_ms": {
+              "median": 0.0468,
+              "p95": 0.0468,
+              "max": 0.0468
+            },
+            "plan_ms": {
+              "median": 11.6815,
+              "p95": 11.6815,
+              "max": 11.6815
+            },
+            "submit_ms": {
+              "median": 1.0488,
+              "p95": 1.0488,
+              "max": 1.0488
+            },
+            "queue_wait_ms": {
+              "median": 0.0121,
+              "p95": 0.0121,
+              "max": 0.0121
+            },
+            "request_read_ms": {
+              "median": 0.3122,
+              "p95": 0.3122,
+              "max": 0.3122
+            },
+            "response_publish_ms": {
+              "median": 1.2294,
+              "p95": 1.2294,
+              "max": 1.2294
+            },
+            "poll_and_read_ms": {
+              "median": 2.9278,
+              "p95": 2.9278,
+              "max": 2.9278
+            },
+            "other_ms": {
+              "median": 20.3675,
+              "p95": 20.3675,
+              "max": 20.3675
+            }
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Only noise rows enter statistics. P95 uses nearest rank. Runs are independent.",
+    "Plain is wall time. Trace is diagnostic. Worker is a single 384 request, not an interactive preview.",
+    "CUDA counts synchronized kernel calls only. HtoD, DtoH, initialization and cleanup are separate.",
+    "CUDA, pack and VDB I/O sum their own components per sample. Do not add them again.",
+    "Device identity is limited to CUDA ordinal and model. Missing measurements are blank."
+  ],
+  "sdf_sequence_sha256": "d5c08221c921ea4a403c14c83f13cb9b007092b5c4645ac904eb70c424ba0d8e"
+}

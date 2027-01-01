@@ -1,0 +1,171 @@
+{
+  "studies": [
+    "Ember",
+    "Azure",
+    "Lilac",
+    "Jade"
+  ],
+  "detail": 0.8,
+  "legacy_import": true,
+  "scripts": {
+    "render_detail.py": "90585667b84454107c9c22771611135e12960b6f1c05e0c43347b859806fc593",
+    "measure_detail.py": "2348ff7248cd9c7f9cc9bb8f4a71015c49c23e830fd24ddcfbdc6180ba3abdf3",
+    "render_recipe.py": "6451d0eca5b399e511c87df3fb87e2a091b87eddc02c9a67d77f091c527c965e"
+  },
+  "baseline": {
+    "archive": "re-cloud-2.0.0.zip",
+    "version": "2.0.0",
+    "sha256": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245"
+  },
+  "candidate": {
+    "archive": "re-cloud-2.0.1.zip",
+    "version": "2.0.1",
+    "sha256": "732d21a6d1e94c077dbfa00d78aae52be35a2c99e42051630edcfde28fa804e4",
+    "files": 68
+  },
+  "inputs": {
+    "Ember": {
+      "Ember_base.blend": {
+        "sha256": "82edc8d67e2db250d24b7f0e144872e529041ce924b85bd6460b0e6f2d8616c3",
+        "bytes": 129671,
+        "mtime_ns": 1798777015186369700
+      },
+      "CloudBakes/Cloud_5bffc4d0b2699a2ec3ec.vdb": {
+        "sha256": "6225d7586a3b60713be35408fa836513ac20d78d4a036a52e0e1a71b34fd7ce9",
+        "bytes": 8479188,
+        "mtime_ns": 1798777010144461700
+      },
+      "CloudBakes/Cloud_6b7a7829c51b112d1443.vdb": {
+        "sha256": "0c2b72be596a87ffd332eede783983ac1b0ec19958d18ed640ead447acb0873b",
+        "bytes": 10945165,
+        "mtime_ns": 1798777013794953400
+      },
+      "CloudBakes/Cloud_704104ad36034dd5d2ba.vdb": {
+        "sha256": "273ef25b35b4a5ed5d6d67cef87d7ab6e9938b3ac49322039eab067d1ef4d716",
+        "bytes": 2014820,
+        "mtime_ns": 1798777008478006200
+      },
+      "CloudBakes/Cloud_8c15495141d0f1abaf1f.vdb": {
+        "sha256": "b606117fd160f8f6c9bf4b837c37b39a358a367686d2e410fb688883e805f6cc",
+        "bytes": 956279,
+        "mtime_ns": 1798777015171421900
+      },
+      "CloudBakes/Cloud_c2e90ab065bb876d4030.vdb": {
+        "sha256": "8117687962d2b2edb8d0f406b378025334a968e1a5ea5d5eeca044623ac40b04",
+        "bytes": 27236006,
+        "mtime_ns": 1798777006908235600
+      },
+      "CloudBakes/Cloud_eeb37659dce9270dbbb0.vdb": {
+        "sha256": "c4d862cf9c02ef4447829968207970af86866ae3bfc462a9f4f79e49ec0666e5",
+        "bytes": 12709262,
+        "mtime_ns": 1798777012032289800
+      }
+    },
+    "Azure": {
+      "Azure_base.blend": {
+        "sha256": "d93adf85155a2cb808cb835f55064a6ef81d7496659b773a4da082fff2544945",
+        "bytes": 124981,
+        "mtime_ns": 1798777003694421600
+      },
+      "CloudBakes/Cloud_22c71cde8f3136694cdb.vdb": {
+        "sha256": "121715716f4b7444901d1c0d20ee4dadf385a8ab73c6950dbb1aa99170a1ca2f",
+        "bytes": 4055641,
+        "mtime_ns": 1798777000392461400
+      },
+      "CloudBakes/Cloud_2972ac8b92a7ec7e0d01.vdb": {
+        "sha256": "f234a839dbceca034a3668cc4c2c6dea21ba5e67a2e390ae3954fe843a60cb25",
+        "bytes": 10152883,
+        "mtime_ns": 1798776998972074500
+      },
+      "CloudBakes/Cloud_3bd393904d239a30ef0d.vdb": {
+        "sha256": "762801bfff144b900210ffc3bfd540b494ba67654f1d1ef0bdc1c74fd1e21340",
+        "bytes": 48407776,
+        "mtime_ns": 1798776997240643700
+      },
+      "CloudBakes/Cloud_ab59ddca6481e7ad4506.vdb": {
+        "sha256": "2176de1d3f71db33ca6488f2fbb47b28769c1826a4c59d5ca17307a3ddc3505a",
+        "bytes": 1154458,
+        "mtime_ns": 1798777003678247000
+      },
+      "CloudBakes/Cloud_f9aeccf573c761ee83a2.vdb": {
+        "sha256": "f69aebeb96f2c14b2f2fca6670f5758ae9e449dd01b5bbd393ed124e4432d1e6",
+        "bytes": 11105547,
+        "mtime_ns": 1798777002304734600
+      }
+    },
+    "Lilac": {
+      "Lilac_base.blend": {
+        "sha256": "2cc422c0e9b8792e40d81dba7354b11a1f4154495190a7e978e271b2111c1c72",
+        "bytes": 127807,
+        "mtime_ns": 1798777026959031100
+      },
+      "CloudBakes/Cloud_36ada3db2b69c8071ff7.vdb": {
+        "sha256": "00cf6bac3042b0ac78aacd77c17c7690852180b41ed7c3c5fc53a128c5af2e60",
+        "bytes": 2578781,
+        "mtime_ns": 1798777021560488600
+      },
+      "CloudBakes/Cloud_3a98793b5aa9b6083a8c.vdb": {
+        "sha256": "a64c4a9957650327eb3b1f271cce0491b1436df5db72a9e9e12429e4e7735d03",
+        "bytes": 1089304,
+        "mtime_ns": 1798777026941836400
+      },
+      "CloudBakes/Cloud_72c13e17256fc38fd99a.vdb": {
+        "sha256": "8e34ebe3ee64c1a3986329ced3c028812d52c3a69757d38a0bbd1fb6303fabf6",
+        "bytes": 25835646,
+        "mtime_ns": 1798777017961207700
+      },
+      "CloudBakes/Cloud_7ea58376be5cd2a30b73.vdb": {
+        "sha256": "b4a42c3208b436f27cfbc9df9fea5dde30c89f70e0af956a96d4c6b24a6a09b3",
+        "bytes": 12601260,
+        "mtime_ns": 1798777025410132800
+      },
+      "CloudBakes/Cloud_b3b791d66e78923054e9.vdb": {
+        "sha256": "b8f040df2a8d728c1142d974a5cb4b98d03d1b7906018000f711ef3a13c9150d",
+        "bytes": 13560284,
+        "mtime_ns": 1798777019859149100
+      },
+      "CloudBakes/Cloud_e9e95694af21d8c92928.vdb": {
+        "sha256": "59de3766128d003a631fe9652f59a7c13b0b8bf7c06296c3b0b0e9c176979f56",
+        "bytes": 15739503,
+        "mtime_ns": 1798777023394677800
+      }
+    },
+    "Jade": {
+      "Jade_base.blend": {
+        "sha256": "66286eafe9417126ecb410b103933df8c4cc348257a8b6957ba90e73765a7734",
+        "bytes": 122276,
+        "mtime_ns": 1798777041382090200
+      },
+      "CloudBakes/Cloud_046ea60abb1a0e53c538.vdb": {
+        "sha256": "c957cf127d130a9fef91cd9345bc5e4f580aed521ba2a972a3dbf4a8c9edcf26",
+        "bytes": 2271295,
+        "mtime_ns": 1798777035701521900
+      },
+      "CloudBakes/Cloud_46b83926c48815774069.vdb": {
+        "sha256": "45b7a5402461a0259181e22639662eb32a4e831fc0c1433e80810369ce770c40",
+        "bytes": 10405077,
+        "mtime_ns": 1798777037558070700
+      },
+      "CloudBakes/Cloud_7b9b695888b5ce3a54f2.vdb": {
+        "sha256": "e95345a688d6727e76a891d60bc08ed4fb445d9d7d70ff84cef565cc3a273705",
+        "bytes": 1672481,
+        "mtime_ns": 1798777041364037300
+      },
+      "CloudBakes/Cloud_7d5fc2431b1778603e3d.vdb": {
+        "sha256": "c1b4adcbe236914fc201b2d334da8be655742eda9acadcca2f3e480f32ffc402",
+        "bytes": 31854930,
+        "mtime_ns": 1798777040074971100
+      },
+      "CloudBakes/Cloud_7e7bc3ef022fe5ae83de.vdb": {
+        "sha256": "ac13e3066ab970cf46f0f2031abda82fd4e9fb4def5307d573f2a176c6c04f7e",
+        "bytes": 80335151,
+        "mtime_ns": 1798777032469777300
+      },
+      "CloudBakes/Cloud_d3f378472ce2b9690b7f.vdb": {
+        "sha256": "3cbe508ca1170d259b35446f200747084640b95abf62fc655319ee961d88fdad",
+        "bytes": 13608495,
+        "mtime_ns": 1798777034320991100
+      }
+    }
+  }
+}

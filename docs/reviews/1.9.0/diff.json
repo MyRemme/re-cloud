@@ -1,0 +1,23 @@
+{
+  "archive": "re-cloud-1.9.0.zip",
+  "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+  "previous": "re-cloud-1.8.1.zip",
+  "previous_sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+  "added": [
+    "aurelia_clouds/art_recipe.py",
+    "aurelia_clouds/batch.py"
+  ],
+  "changed": [
+    "aurelia_clouds/__init__.py",
+    "aurelia_clouds/atmosphere.py",
+    "aurelia_clouds/cloudsea.py",
+    "aurelia_clouds/device.py",
+    "aurelia_clouds/engine.py",
+    "aurelia_clouds/handoff.py",
+    "aurelia_clouds/handoff_writer.py",
+    "aurelia_clouds/live.py",
+    "aurelia_clouds/preview_worker.py",
+    "aurelia_clouds/sequence.py"
+  ],
+  "unchanged": 56
+}

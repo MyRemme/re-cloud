@@ -1,0 +1,342 @@
+{
+  "reference": {
+    "archive": "re-cloud-1.8.0.zip",
+    "version": "1.8.0",
+    "sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+    "files": 66
+  },
+  "candidate": {
+    "archive": "re-cloud-1.8.1.zip",
+    "version": "1.8.1",
+    "sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+    "files": 66
+  },
+  "inputs_match": true,
+  "groups": {
+    "regression/Ember": {
+      "before": {
+        "pixels_changed": 151,
+        "max_8bit": 1,
+        "mean_8bit": 5.46e-05
+      },
+      "repeat": {
+        "pixels_changed": 163,
+        "max_8bit": 1,
+        "mean_8bit": 5.9e-05
+      },
+      "after": {
+        "pixels_changed": 155,
+        "max_8bit": 1,
+        "mean_8bit": 5.61e-05
+      },
+      "fast": {
+        "pixels_changed": 158,
+        "max_8bit": 1,
+        "mean_8bit": 5.71e-05
+      },
+      "restored": {
+        "pixels_changed": 169,
+        "max_8bit": 1,
+        "mean_8bit": 6.11e-05
+      }
+    },
+    "regression/Azure": {
+      "before": {
+        "pixels_changed": 152,
+        "max_8bit": 1,
+        "mean_8bit": 5.5e-05
+      },
+      "repeat": {
+        "pixels_changed": 146,
+        "max_8bit": 1,
+        "mean_8bit": 5.28e-05
+      },
+      "after": {
+        "pixels_changed": 161,
+        "max_8bit": 1,
+        "mean_8bit": 5.82e-05
+      },
+      "fast": {
+        "pixels_changed": 153,
+        "max_8bit": 1,
+        "mean_8bit": 5.53e-05
+      },
+      "restored": {
+        "pixels_changed": 134,
+        "max_8bit": 1,
+        "mean_8bit": 4.85e-05
+      }
+    },
+    "regression/Lilac": {
+      "before": {
+        "pixels_changed": 144,
+        "max_8bit": 1,
+        "mean_8bit": 5.21e-05
+      },
+      "repeat": {
+        "pixels_changed": 162,
+        "max_8bit": 1,
+        "mean_8bit": 5.86e-05
+      },
+      "after": {
+        "pixels_changed": 141,
+        "max_8bit": 1,
+        "mean_8bit": 5.1e-05
+      },
+      "fast": {
+        "pixels_changed": 149,
+        "max_8bit": 1,
+        "mean_8bit": 5.39e-05
+      },
+      "restored": {
+        "pixels_changed": 136,
+        "max_8bit": 1,
+        "mean_8bit": 4.92e-05
+      }
+    },
+    "regression/Jade": {
+      "before": {
+        "pixels_changed": 155,
+        "max_8bit": 1,
+        "mean_8bit": 5.61e-05
+      },
+      "repeat": {
+        "pixels_changed": 166,
+        "max_8bit": 1,
+        "mean_8bit": 6e-05
+      },
+      "after": {
+        "pixels_changed": 134,
+        "max_8bit": 1,
+        "mean_8bit": 4.85e-05
+      },
+      "fast": {
+        "pixels_changed": 161,
+        "max_8bit": 1,
+        "mean_8bit": 5.82e-05
+      },
+      "restored": {
+        "pixels_changed": 158,
+        "max_8bit": 1,
+        "mean_8bit": 5.71e-05
+      }
+    },
+    "regression/Ember_EEVEE": {
+      "before": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "repeat": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "after": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "fast": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "restored": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      }
+    },
+    "regression/Azure_EEVEE": {
+      "before": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "repeat": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "after": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "fast": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "restored": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      }
+    },
+    "regression/Lilac_EEVEE": {
+      "before": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "repeat": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "after": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "fast": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "restored": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      }
+    },
+    "regression/Jade_EEVEE": {
+      "before": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "repeat": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "after": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "fast": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "restored": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      }
+    },
+    "showcase/Ember_EEVEE": {
+      "before": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "repeat": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "after": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "fast": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "restored": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      }
+    },
+    "showcase/Azure_EEVEE": {
+      "before": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "repeat": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "after": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "fast": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "restored": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      }
+    },
+    "showcase/Lilac_EEVEE": {
+      "before": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "repeat": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "after": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "fast": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "restored": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      }
+    },
+    "showcase/Jade_EEVEE": {
+      "before": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "repeat": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "after": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "fast": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      },
+      "restored": {
+        "pixels_changed": 0,
+        "max_8bit": 0,
+        "mean_8bit": 0.0
+      }
+    }
+  },
+  "status": "PASS"
+}

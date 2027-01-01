@@ -1,0 +1,64 @@
+{
+  "baseline": "re-cloud-1.9.0.zip",
+  "baseline_sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+  "archive": "re-cloud-2.0.0.zip",
+  "sha256": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245",
+  "files": 68,
+  "unchanged": 55,
+  "added": [],
+  "removed": [],
+  "changed": {
+    "aurelia_clouds/__init__.py": {
+      "before": "506efdff456a444e59910da49a713fa3a9b696ed22607a73f73cf5aa282b49b6",
+      "after": "e2a9df394019868386a66de2027dce72cb32d665c7511e87c3a477c92acc703d"
+    },
+    "aurelia_clouds/art_recipe.py": {
+      "before": "8da17b75259896345250c8dd3c393419a400ac18a952197c4c47d0885b71bed8",
+      "after": "648495c83cf474c6aec02a6b62ded204e9fed604247352b9d9f6854266353b61"
+    },
+    "aurelia_clouds/atmosphere.py": {
+      "before": "e09837c13e8487f5ce82616114d0c9037857496b1ac7489a42155e045ee401de",
+      "after": "1cd156b420a319832fbb7d4233298b49266d3320bf242c8ec615949143609138"
+    },
+    "aurelia_clouds/batch.py": {
+      "before": "0984353b85e8250133c3b5be4442f087fa865af3c497c65545acb713fceaab1f",
+      "after": "1c487bf013a35b0d44d74bf19fdd8d72337fe280e86ecf2ff482cbf2850aa760"
+    },
+    "aurelia_clouds/cloudsea.py": {
+      "before": "b2b68c2a2318ae5e03f9f70ac4b3edc109dec68c72d1baf85418d64ce2c3b920",
+      "after": "3c5adff779ce1069cb7929520640823d10e823391d0c2046efefb6aa677c4d37"
+    },
+    "aurelia_clouds/handoff.py": {
+      "before": "710b30cfa0c07f50f6ec24e2d4d99828d31948c4b1ad090bac55cc727295b918",
+      "after": "797f7559c44fb0b58f4f767a729268a17a73335dfe2e7891e128cbc936c36785"
+    },
+    "aurelia_clouds/live.py": {
+      "before": "e3c47f3003bceb6196b7a2e0ad35ba5c413399d1b6a547d25d567631d2457dcd",
+      "after": "505e5e75354a08542b5413b6c0d0b057d50cd197872b413106ac8615e80785f0"
+    },
+    "aurelia_clouds/material.py": {
+      "before": "4618857b21415d79ae41da0a4e53c1cc926099bc8738504005dbd2e1572ac554",
+      "after": "96aaba088c1b89cd71dbe9c0a1932f0d31c2eb9b10a6f17c9eb45962ef27eb55"
+    },
+    "aurelia_clouds/preview_worker.py": {
+      "before": "78f52ec32045badef763bd10f7ae833d4436b5d311dd35d84f83f939e310a46b",
+      "after": "71b2b83e5a9a16648b623b13020dc8d6ee280814918868a3d56023b1eb9d9c68"
+    },
+    "aurelia_clouds/sampling.py": {
+      "before": "6d3d7635559088918f2ed32975cf27f1b3490b7a798e8475bf4a33bc4e9983e5",
+      "after": "85593cd42a6dda744354f245aef2e243e102f630524d179de4a90eca6a842f1d"
+    },
+    "aurelia_clouds/sequence.py": {
+      "before": "7f7245c0f86b8045f5c4e721b7ecc964f4d7f21cc8f7a2e18c24b2bb81e34df9",
+      "after": "e1a9022778e2160377edb789e2a87669ac4c5fff6097fa3d2ff9f5573fea25cf"
+    },
+    "aurelia_clouds/take.py": {
+      "before": "8fa5164ec7694c8c7773fc3d04a4e86123f616c9f6f1edb6c886929a276a8a03",
+      "after": "0787cba78be88508da60debb1cfc4e400613683a747b60a423da50d60fa4f43e"
+    },
+    "aurelia_clouds/weather.py": {
+      "before": "fcc2b03d78b71c1f5e92d0aeddcc5368233317397fcdd8f323947c54258da982",
+      "after": "39994a361171761908573c1f12899f39e31fd0c2a01ee06b6014a58f132cb42d"
+    }
+  }
+}

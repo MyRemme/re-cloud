@@ -1,6 +1,7 @@
 """OpenVDB disk cache inspection and safe preview cleanup for re-cloud."""
 import os
 import re
+import stat
 from pathlib import Path
 
 
@@ -116,12 +117,36 @@ def _scan_sequences(root, stats):
         stats['incomplete_scan'] = True
 
 
-def scan_cache(folder, blend_data=None):
+_PREVIEW_NAME = re.compile(r'Preview_([0-9a-f]{20})(?:_[0-9a-f]{8})?\.vdb')
+
+
+def _owned_preview(entry):
+    """Match the path and both grid recipes produced by engine.bake."""
+    match = _PREVIEW_NAME.fullmatch(entry.name)
+    if not match:
+        return False
+    try:
+        import openvdb
+        grids = openvdb.readAllGridMetadata(str(entry))
+        return (len(grids) == 2 and {g.name for g in grids} == {'density', 'sunlight'}
+                and all(g['recipe'] == match[1] for g in grids))
+    except Exception:
+        # Missing metadata, unreadable files and unavailable bindings are not proof of ownership.
+        return False
+
+
+def _identity(info):
+    return info.st_dev, info.st_ino, info.st_mtime_ns, info.st_size
+
+
+def scan_cache(folder, blend_data=None, *, candidates=None):
+    """Optionally collect the exact unreferenced files shown in the confirmation dialog."""
     root = Path(folder)
     stats = {
         'exists': False,
         'preview_count': 0,
         'preview_bytes': 0,
+        'unknown_preview_count': 0,
         'bake_count': 0,
         'bake_bytes': 0,
         'sequence_count': 0,
@@ -146,17 +171,16 @@ def scan_cache(folder, blend_data=None):
         return stats
 
     for entry in entries:
-        try:
-            if not entry.is_file():
-                continue
-        except OSError:
-            continue
         name = entry.name
         if name.startswith('.') or entry.suffix.lower() != '.vdb':
             continue
         try:
-            size = entry.stat().st_size
+            info = entry.lstat()
+            if not stat.S_ISREG(info.st_mode):
+                continue
+            size = info.st_size
         except OSError:
+            stats['incomplete_scan'] = True
             continue
 
         stats['total_count'] += 1
@@ -164,11 +188,16 @@ def scan_cache(folder, blend_data=None):
 
         low = name.lower()
         if low.startswith('preview_'):
+            if not _owned_preview(entry):
+                stats['unknown_preview_count'] += 1
+                continue
             stats['preview_count'] += 1
             stats['preview_bytes'] += size
             if not _in_use(entry, refs):
                 stats['unreferenced_preview_count'] += 1
                 stats['unreferenced_preview_bytes'] += size
+                if candidates is not None:
+                    candidates[entry] = _identity(info)
         elif low.startswith('cloud_'):
             stats['bake_count'] += 1
             stats['bake_bytes'] += size
@@ -176,46 +205,24 @@ def scan_cache(folder, blend_data=None):
     return stats
 
 
-def clean_unused_previews(folder, blend_data=None):
-    root = Path(folder)
+def clean_unused_previews(folder, blend_data=None, *, confirmed=None):
+    # Re-read ownership and references after the dialog. Never expand an approved set.
+    current = {}
+    scan_cache(folder, blend_data, candidates=current)
+    if confirmed is None:
+        confirmed = current
     deleted = 0
     freed_bytes = 0
     skipped = 0
-    if not root.is_dir():
-        return dict(deleted=deleted, freed_bytes=freed_bytes, skipped=skipped)
-
-    refs = referenced_vdbs(blend_data)
-    try:
-        entries = list(root.iterdir())
-    except OSError:
-        return dict(deleted=deleted, freed_bytes=freed_bytes, skipped=skipped)
-
-    for entry in entries:
+    for entry, identity in confirmed.items():
         try:
-            if not entry.is_file():
+            if current.get(entry) != identity or _identity(entry.lstat()) != identity:
+                skipped += 1
                 continue
-        except OSError:
-            continue
-        name = entry.name
-        if name.startswith('.') or entry.suffix.lower() != '.vdb':
-            continue
-        if not name.lower().startswith('preview_'):
-            continue
-        if _in_use(entry, refs):
-            continue
-        try:
-            size = entry.stat().st_size
-        except FileNotFoundError:
-            continue
-        except OSError:
-            size = 0
-        try:
             entry.unlink()
             deleted += 1
-            freed_bytes += size
-        except FileNotFoundError:
-            continue
-        except (PermissionError, OSError):
+            freed_bytes += identity[-1]
+        except OSError:
             skipped += 1
 
     return dict(deleted=deleted, freed_bytes=freed_bytes, skipped=skipped)

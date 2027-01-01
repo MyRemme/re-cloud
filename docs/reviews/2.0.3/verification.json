@@ -1,0 +1,515 @@
+{
+  "batches": [
+    {
+      "archive": "re-cloud-2.0.0.zip",
+      "sha256": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245",
+      "parent": "FAIL",
+      "scope": "plain only",
+      "cohort": "48e4822e7c8e1624bafb02277fc316c2fdb77badf4d10a66ee83ef2790f2d5ab",
+      "plain": {
+        "fixture": {
+          "mode": "FIXED",
+          "art": "盛夏积云",
+          "seed": 13,
+          "preview": 96,
+          "res": 64,
+          "start": 1,
+          "count": 48,
+          "fps": 24,
+          "replay_prefix": 16,
+          "cold": "empty take, new worker",
+          "camera": {
+            "matrix": [
+              [
+                0.6859206557273865,
+                -0.32401347160339355,
+                0.6515582203865051,
+                7.358891487121582
+              ],
+              [
+                0.7276763319969177,
+                0.305420845746994,
+                -0.6141703724861145,
+                -6.925790786743164
+              ],
+              [
+                0.0,
+                0.8953956365585327,
+                0.44527140259742737,
+                4.958309173583984
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "lens": 50.0
+          },
+          "profiles_sha256": "81310adbbc21aee042ab61b8b87e44298b4d6b2385dd23b86e8440f0ab750db5"
+        },
+        "status": "PASS",
+        "version": [
+          2,
+          0,
+          0
+        ],
+        "adapter": "NVIDIA GeForce RTX 4060",
+        "blender": "5.3.1",
+        "ptx_sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+        "grids_sha256": "9c92c911530052ca5a3e776730692afd3fc590a0d8693093bb32e2e378b84ee9",
+        "grid_values_sha256": "b2ccc9ee36f6c8c2aae24016e07b3b797f40c90ead662c1e64c659d39b2db854"
+      },
+      "long_smoke": {
+        "fixture": {
+          "mode": "SCENE",
+          "art": "盛夏积云",
+          "seed": 13,
+          "preview": 96,
+          "res": 64,
+          "start": 100,
+          "count": 252,
+          "motion": [
+            [
+              100,
+              -6
+            ],
+            [
+              226,
+              6
+            ],
+            [
+              352,
+              -6
+            ]
+          ],
+          "fps": 24.0,
+          "camera": {
+            "matrix": [
+              [
+                0.6859206557273865,
+                -0.32401347160339355,
+                0.6515582203865051,
+                7.358891487121582
+              ],
+              [
+                0.7276763319969177,
+                0.305420845746994,
+                -0.6141703724861145,
+                -6.925790786743164
+              ],
+              [
+                0.0,
+                0.8953956365585327,
+                0.44527140259742737,
+                4.958309173583984
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "lens": 50.0
+          },
+          "profiles_sha256": "81310adbbc21aee042ab61b8b87e44298b4d6b2385dd23b86e8440f0ab750db5"
+        },
+        "recovery": {
+          "worker_exit_code": 1,
+          "preserved": 8,
+          "faults": {
+            "missing": [
+              1,
+              33,
+              130
+            ],
+            "short": [
+              31,
+              65,
+              251
+            ],
+            "same_size": [
+              32,
+              64,
+              252
+            ]
+          },
+          "untouched": 243,
+          "repaired": 9,
+          "rejected_bad_load": true,
+          "verified_load": 252,
+          "native_frames": [
+            100,
+            226,
+            351,
+            352
+          ],
+          "decoded_twice": 252
+        },
+        "status": "PASS",
+        "version": [
+          2,
+          0,
+          0
+        ],
+        "adapter": "NVIDIA GeForce RTX 4060",
+        "blender": "5.3.1",
+        "ptx_sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+        "grids_sha256": "bd820744370ab9cb0604bec2329fa934d66a15d62e206a175b7c240548b0f491",
+        "grid_values_sha256": "777cb3f8a7c5cb2f96e06029ae0a2c3182d56115ca9b67ce97b77e5a16123823"
+      },
+      "scripts": {
+        "run.py": "d2c9e1572f121c0118d22a4e263510871761c2c96c997e6fc68b67441af8aa3f",
+        "bench.py": "01242d8d68d46878a7b01c13ef6c6b1d844dc1f8de3e2efd14251fd9a7b4a5b9",
+        "worker_trace.py": "6c42d0a75ecf0786ca90c89e7cc42f30f8738de2ba98d7cff8107e35608d4eae"
+      },
+      "raw": "releases\\qa21\\T29-bake200",
+      "smoke": "releases\\qa21\\T29-smoke200",
+      "raw_summary_sha256": "08580f69d32b4794eb95125cb2085403740c4997fc98e37f90adbc8238a95629",
+      "raw_rows_sha256": "d1436c5f2985230c9620423106a61619e58b6199d83a54158374828611815c69"
+    },
+    {
+      "archive": "re-cloud-2.0.2.zip",
+      "sha256": "d173b04f2053b1a7f0e7cccaa7a42f3a8e6bd2c0fdff8944d71d9a37ae973e27",
+      "parent": "PASS",
+      "scope": "plain only",
+      "cohort": "48e4822e7c8e1624bafb02277fc316c2fdb77badf4d10a66ee83ef2790f2d5ab",
+      "plain": {
+        "fixture": {
+          "mode": "FIXED",
+          "art": "盛夏积云",
+          "seed": 13,
+          "preview": 96,
+          "res": 64,
+          "start": 1,
+          "count": 48,
+          "fps": 24,
+          "replay_prefix": 16,
+          "cold": "empty take, new worker",
+          "camera": {
+            "matrix": [
+              [
+                0.6859206557273865,
+                -0.32401347160339355,
+                0.6515582203865051,
+                7.358891487121582
+              ],
+              [
+                0.7276763319969177,
+                0.305420845746994,
+                -0.6141703724861145,
+                -6.925790786743164
+              ],
+              [
+                0.0,
+                0.8953956365585327,
+                0.44527140259742737,
+                4.958309173583984
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "lens": 50.0
+          },
+          "profiles_sha256": "81310adbbc21aee042ab61b8b87e44298b4d6b2385dd23b86e8440f0ab750db5"
+        },
+        "status": "PASS",
+        "version": [
+          2,
+          0,
+          2
+        ],
+        "adapter": "NVIDIA GeForce RTX 4060",
+        "blender": "5.3.1",
+        "ptx_sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+        "grids_sha256": "9c92c911530052ca5a3e776730692afd3fc590a0d8693093bb32e2e378b84ee9",
+        "grid_values_sha256": "b2ccc9ee36f6c8c2aae24016e07b3b797f40c90ead662c1e64c659d39b2db854"
+      },
+      "long_smoke": {
+        "fixture": {
+          "mode": "SCENE",
+          "art": "盛夏积云",
+          "seed": 13,
+          "preview": 96,
+          "res": 64,
+          "start": 100,
+          "count": 252,
+          "motion": [
+            [
+              100,
+              -6
+            ],
+            [
+              226,
+              6
+            ],
+            [
+              352,
+              -6
+            ]
+          ],
+          "fps": 24.0,
+          "camera": {
+            "matrix": [
+              [
+                0.6859206557273865,
+                -0.32401347160339355,
+                0.6515582203865051,
+                7.358891487121582
+              ],
+              [
+                0.7276763319969177,
+                0.305420845746994,
+                -0.6141703724861145,
+                -6.925790786743164
+              ],
+              [
+                0.0,
+                0.8953956365585327,
+                0.44527140259742737,
+                4.958309173583984
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "lens": 50.0
+          },
+          "profiles_sha256": "81310adbbc21aee042ab61b8b87e44298b4d6b2385dd23b86e8440f0ab750db5"
+        },
+        "recovery": {
+          "worker_exit_code": 1,
+          "preserved": 8,
+          "faults": {
+            "missing": [
+              1,
+              33,
+              130
+            ],
+            "short": [
+              31,
+              65,
+              251
+            ],
+            "same_size": [
+              32,
+              64,
+              252
+            ]
+          },
+          "untouched": 243,
+          "repaired": 9,
+          "rejected_bad_load": true,
+          "verified_load": 252,
+          "native_frames": [
+            100,
+            226,
+            351,
+            352
+          ],
+          "decoded_twice": 252
+        },
+        "status": "PASS",
+        "version": [
+          2,
+          0,
+          2
+        ],
+        "adapter": "NVIDIA GeForce RTX 4060",
+        "blender": "5.3.1",
+        "ptx_sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+        "grids_sha256": "bd820744370ab9cb0604bec2329fa934d66a15d62e206a175b7c240548b0f491",
+        "grid_values_sha256": "777cb3f8a7c5cb2f96e06029ae0a2c3182d56115ca9b67ce97b77e5a16123823"
+      },
+      "scripts": {
+        "run.py": "d2c9e1572f121c0118d22a4e263510871761c2c96c997e6fc68b67441af8aa3f",
+        "bench.py": "01242d8d68d46878a7b01c13ef6c6b1d844dc1f8de3e2efd14251fd9a7b4a5b9",
+        "worker_trace.py": "6c42d0a75ecf0786ca90c89e7cc42f30f8738de2ba98d7cff8107e35608d4eae"
+      },
+      "raw": "releases\\qa21\\T29-bake202",
+      "smoke": "releases\\qa21\\T29-smoke202",
+      "raw_summary_sha256": "53430207dece2352aae5578ac399a4a19679f293757fd25bb7c8fa6ff48c72d7",
+      "raw_rows_sha256": "22609106470976b7f86ada5986ed4f52693b74525c5076748c371f090239d4fc"
+    },
+    {
+      "archive": "re-cloud-2.0.3.zip",
+      "sha256": "164118022ba5f1bc883212fe826e3e760c0871b2d5ad261896b8d484107cc9eb",
+      "parent": "FAIL",
+      "scope": "plain only",
+      "cohort": "48e4822e7c8e1624bafb02277fc316c2fdb77badf4d10a66ee83ef2790f2d5ab",
+      "plain": {
+        "fixture": {
+          "mode": "FIXED",
+          "art": "盛夏积云",
+          "seed": 13,
+          "preview": 96,
+          "res": 64,
+          "start": 1,
+          "count": 48,
+          "fps": 24,
+          "replay_prefix": 16,
+          "cold": "empty take, new worker",
+          "camera": {
+            "matrix": [
+              [
+                0.6859206557273865,
+                -0.32401347160339355,
+                0.6515582203865051,
+                7.358891487121582
+              ],
+              [
+                0.7276763319969177,
+                0.305420845746994,
+                -0.6141703724861145,
+                -6.925790786743164
+              ],
+              [
+                0.0,
+                0.8953956365585327,
+                0.44527140259742737,
+                4.958309173583984
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "lens": 50.0
+          },
+          "profiles_sha256": "81310adbbc21aee042ab61b8b87e44298b4d6b2385dd23b86e8440f0ab750db5"
+        },
+        "status": "PASS",
+        "version": [
+          2,
+          0,
+          3
+        ],
+        "adapter": "NVIDIA GeForce RTX 4060",
+        "blender": "5.3.1",
+        "ptx_sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+        "grids_sha256": "9c92c911530052ca5a3e776730692afd3fc590a0d8693093bb32e2e378b84ee9",
+        "grid_values_sha256": "b2ccc9ee36f6c8c2aae24016e07b3b797f40c90ead662c1e64c659d39b2db854"
+      },
+      "long_smoke": {
+        "fixture": {
+          "mode": "SCENE",
+          "art": "盛夏积云",
+          "seed": 13,
+          "preview": 96,
+          "res": 64,
+          "start": 100,
+          "count": 252,
+          "motion": [
+            [
+              100,
+              -6
+            ],
+            [
+              226,
+              6
+            ],
+            [
+              352,
+              -6
+            ]
+          ],
+          "fps": 24.0,
+          "camera": {
+            "matrix": [
+              [
+                0.6859206557273865,
+                -0.32401347160339355,
+                0.6515582203865051,
+                7.358891487121582
+              ],
+              [
+                0.7276763319969177,
+                0.305420845746994,
+                -0.6141703724861145,
+                -6.925790786743164
+              ],
+              [
+                0.0,
+                0.8953956365585327,
+                0.44527140259742737,
+                4.958309173583984
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "lens": 50.0
+          },
+          "profiles_sha256": "81310adbbc21aee042ab61b8b87e44298b4d6b2385dd23b86e8440f0ab750db5"
+        },
+        "recovery": {
+          "worker_exit_code": 1,
+          "preserved": 8,
+          "faults": {
+            "missing": [
+              1,
+              33,
+              130
+            ],
+            "short": [
+              31,
+              65,
+              251
+            ],
+            "same_size": [
+              32,
+              64,
+              252
+            ]
+          },
+          "untouched": 243,
+          "repaired": 9,
+          "rejected_bad_load": true,
+          "verified_load": 252,
+          "native_frames": [
+            100,
+            226,
+            351,
+            352
+          ],
+          "decoded_twice": 252
+        },
+        "status": "PASS",
+        "version": [
+          2,
+          0,
+          3
+        ],
+        "adapter": "NVIDIA GeForce RTX 4060",
+        "blender": "5.3.1",
+        "ptx_sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+        "grids_sha256": "bd820744370ab9cb0604bec2329fa934d66a15d62e206a175b7c240548b0f491",
+        "grid_values_sha256": "777cb3f8a7c5cb2f96e06029ae0a2c3182d56115ca9b67ce97b77e5a16123823"
+      },
+      "scripts": {
+        "run.py": "d2c9e1572f121c0118d22a4e263510871761c2c96c997e6fc68b67441af8aa3f",
+        "bench.py": "01242d8d68d46878a7b01c13ef6c6b1d844dc1f8de3e2efd14251fd9a7b4a5b9",
+        "worker_trace.py": "6c42d0a75ecf0786ca90c89e7cc42f30f8738de2ba98d7cff8107e35608d4eae"
+      },
+      "raw": "releases\\qa21\\T29-bake203",
+      "smoke": "releases\\qa21\\T29-smoke203",
+      "raw_summary_sha256": "ca2a7ee2cc853166fc0086576cab158b534012dec4764cd32a237a5d916a356d",
+      "raw_rows_sha256": "d0c33922f6c07bc576824547e956f4079825970d3d85697e480f8611726b865b"
+    }
+  ],
+  "scope": "Completed plain blocks only. No upgrade of interrupted or cancelled parent runs. Smoke recovery verified separately."
+}

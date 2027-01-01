@@ -1,0 +1,19 @@
+{
+  "before": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+  "after": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+  "changed": {
+    "aurelia_clouds/__init__.py": {
+      "before": "343a16c6c2881952f1dd3211f607a89e87da3af9e649678dde4e9973fe6f56a1",
+      "after": "8091cf9f92f49725a92973b4834fbe4af683d2edc239e529cd48383159248218"
+    },
+    "aurelia_clouds/handoff.py": {
+      "before": "4aca95c500a973ec20343d208682a63d11b92deb90bba3a9db98a77a1a2388b0",
+      "after": "eeb652048fbda79bf2218aab1b971a8b8118f550c9db82e76aad1204366c986c"
+    },
+    "aurelia_clouds/handoff_writer.py": {
+      "before": "7e93d1f3791fa3547a6e5e5c8e469c4562aa893ecf6731515c2a7c0d2b35e133",
+      "after": "6551a6d5d4b739520d1a6b3c9918ea1d49d29b94a01ed4fcb10618fc34f8a228"
+    }
+  },
+  "identical_entries": 63
+}

@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "blender": "5.2.2 LTS",
+  "sample": "sample",
+  "shots": [
+    {
+      "name": "01 晨光",
+      "project": "Shot_001.blend",
+      "count": 2,
+      "files": 7,
+      "frames": [
+        7,
+        9,
+        11
+      ],
+      "fps": 30,
+      "fps_base": 1.001,
+      "lens": 38.0,
+      "sheared_camera": false,
+      "without_addon": true,
+      "linked_libraries": 0
+    },
+    {
+      "name": "02 远景",
+      "project": "Shot_002.blend",
+      "count": 3,
+      "files": 7,
+      "frames": [
+        8,
+        9,
+        10
+      ],
+      "fps": 25,
+      "fps_base": 1.0,
+      "lens": 58.0,
+      "sheared_camera": true,
+      "without_addon": true,
+      "linked_libraries": 0
+    }
+  ],
+  "bytes": 5728956,
+  "copied": 6,
+  "reused": 2,
+  "interrupted_after": 2,
+  "unique_files": 8,
+  "shared_files": 6,
+  "saved_bytes": 355144,
+  "source_unchanged": true,
+  "outside_scene_excluded": true,
+  "interrupted_second_shot": true,
+  "same_name_slots_isolated": true,
+  "corrupted_partial_repaired": true,
+  "changed_plan_rejected": true,
+  "foreign_partial_protected": true,
+  "rejected": [
+    "empty_directory",
+    "existing_files",
+    "missing",
+    "same_size_damage",
+    "completed_batch",
+    "completed_as_partial",
+    "different_destination",
+    "unknown_status",
+    "locked_batch"
+  ],
+  "package": {
+    "archive": "re-cloud-1.9.0.zip",
+    "version": "1.9.0",
+    "sha256": "744c760fd332fa78ae016b6824627cfc70e4f0437a1e20327edf2861a8523774",
+    "files": 67
+  }
+}

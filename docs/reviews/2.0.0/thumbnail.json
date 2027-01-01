@@ -1,0 +1,28 @@
+{
+  "archive": {
+    "archive": "re-cloud-2.0.0.zip",
+    "version": "2.0.0",
+    "sha256": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245",
+    "files": 68
+  },
+  "auto": {
+    "test": "Ember-repeat",
+    "thumbnail_write_error": true,
+    "copy_saved": true,
+    "native_pass": true,
+    "script": "c068e802507448b50994b3f4bb5c32b6beda6c0042023d48958e1fd97fd75871"
+  },
+  "none": {
+    "test": "Ember-scratch",
+    "thumbnail_write_error": false,
+    "copy_saved": true,
+    "native_pass": true,
+    "script": "ac0ef2a0b96f0e20243554c54c875296ab6022c060bd1e2b7f1cf60966c583f4"
+  },
+  "pixels_changed": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

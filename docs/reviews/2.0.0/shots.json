@@ -1,0 +1,29 @@
+{
+  "archive": "re-cloud-2.0.0-shots.zip",
+  "sha256": "e82b30841852197e7f82e63d43fe474f830c8e133b5f49ae217e5f9526ea3c80",
+  "bytes": 3710918,
+  "package": {
+    "archive": "re-cloud-2.0.0.zip",
+    "version": "2.0.0",
+    "sha256": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245",
+    "files": 68
+  },
+  "source": "5.2.2 LTS",
+  "receiver": {
+    "files": 10,
+    "cache_bytes": 5728956
+  },
+  "files": {
+    "batch.json": "e084d667b028ee4ea93d2ba50d538934b92cff667dd6d31096420681fe519393",
+    "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00001.vdb": "9e2c8571a7a24c045fcee83be285ba430b55963ef371e16298f2c5636255265e",
+    "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00002.vdb": "92a2f8113e87c23e97d2c79bb118b3b2a0deb0899ce0798c07b313204dfc7afc",
+    "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00003.vdb": "42dcd7dfa0105586049701d31271de9d77feea47a4e3e70815d5bcc5b25e83e2",
+    "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00004.vdb": "63d46c89de44d5eec850800a59f676819d49f5bed21b8f47d792aa0639b109a9",
+    "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00005.vdb": "2ed264e102bd8aeecfabb6823da0f1139e804a0e2e9f7e15d8256aba3ddb3355",
+    "CloudBakes/Sequences/0001_c73bbf6f692380e36870/sequence.json": "0f7a62054b58ae6b7285626cf52e79be3271755201c1ce419fb7a86694c76a0a",
+    "CloudBakes/Stills/0000/Cloud_2fe70f1580ccc2a83a4a.vdb": "ce00282932f51ef053eaacf2da48e8b410dc65ae7d268dcb25680b3c118b651d",
+    "CloudBakes/Stills/0007/Cloud_605cc93d1310e00adab7.vdb": "a62f781429bdd3913d8daf88b0f0961cdee2994e9cc5d676c2ccecf895207a21",
+    "Shot_001.blend": "1aa606ef7aa8f82f7bd1eea5389237eaea460a322787926243e88d6211a1e1e4",
+    "Shot_002.blend": "fda7095b6488ca505a5ffc670b72b4bde82c30a31da6fabfd4824b6b1eaf75e1"
+  }
+}

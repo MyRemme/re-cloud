@@ -1,0 +1,78 @@
+{
+  "archive": "re-cloud-2.0.0.zip",
+  "version": "2.0.0",
+  "sha256": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245",
+  "builder_sha256": "93e73b3605265ff3a1cfa03070dd39879c8eca0e8d14e4a7e7f30acd18178af0",
+  "source_sha256": "24ab41ac094523fafd007d39745c9dfdacffdd4811fb63b491839b6b54003903",
+  "ptx": {
+    "compiler": "12.6.85",
+    "build_id": "CL-35059454",
+    "nvvm": "7.0.1",
+    "ptx_version": "8.5",
+    "target": "sm_75",
+    "address_size": 64,
+    "entries": [
+      "probe",
+      "puffs",
+      "weather_puffs",
+      "apply_mask",
+      "illuminate"
+    ],
+    "bytes": 575690,
+    "sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4"
+  },
+  "options": [
+    "--gpu-architecture=compute_75",
+    "--use_fast_math",
+    "--std=c++14"
+  ],
+  "historical": {
+    "version": "12.6.85",
+    "wheel": "nvidia_cuda_nvrtc_cu12-12.6.85-py3-none-win_amd64.whl",
+    "metadata": "https://pypi.org/pypi/nvidia-cuda-nvrtc-cu12/12.6.85/json",
+    "wheel_sha256": "a419e2c95e75b88b602f8bb66f82a6c5651e8475a509841c958486b1b71510bf",
+    "matches_package": true,
+    "check_exit_code": 0,
+    "bytes": 575690,
+    "sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+    "libraries": {
+      "nvrtc64_120_0.dll": "01700cdf0f7f566439260201a8b7ee57f914b56f639770f83feb0d1f2a078567",
+      "nvrtc-builtins64_126.dll": "49b2d9298a97425f32bd74767ed784d702c2831a132459e254b49144ecf23c02"
+    }
+  },
+  "default": {
+    "matches_package": false,
+    "check_exit_code": 1,
+    "bytes": 575690,
+    "sha256": "5fed84afd7907d6304cb43efe5641257e2fbcaec89e6c40fb95691b4f850ef42",
+    "libraries": {
+      "nvrtc64_120_0.dll": "0cc63349fedffeec1660b30955e8028b6e4e4c26cf1e41c56dc4569fd5eca82c",
+      "nvrtc-builtins64_129.dll": "c405226b0b394ed8bdc593bb1419b94a989f93248ed2873e8f2e0e27c1688ca1"
+    },
+    "output": {
+      "compiler": "12.9.86",
+      "build_id": "CL-36037853",
+      "nvvm": "7.0.1",
+      "ptx_version": "8.8",
+      "target": "sm_75",
+      "address_size": 64,
+      "entries": [
+        "probe",
+        "puffs",
+        "weather_puffs",
+        "apply_mask",
+        "illuminate"
+      ],
+      "bytes": 575690,
+      "sha256": "5fed84afd7907d6304cb43efe5641257e2fbcaec89e6c40fb95691b4f850ef42"
+    },
+    "differing_lines": 3,
+    "first_changed_lines": [
+      4,
+      5,
+      9
+    ]
+  },
+  "inputs_unchanged": true,
+  "status": "PASS"
+}

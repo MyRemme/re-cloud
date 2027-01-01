@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>透光与层次 · re-cloud 2.0.1</title>
+<style>
+*{box-sizing:border-box}body{background:#101419;color:#f3f1e9;margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1280px,95vw);margin:0 auto;padding:24px 0 36px}header,nav,.end,.modes,.data{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header,.end{justify-content:space-between}h1{font-size:clamp(20px,3vw,29px);margin:4px 0;font-weight:590}small,.note{color:#acb6bf}small{letter-spacing:.09em;font-size:12px}button,a{color:inherit}button{background:#1c222a;border:1px solid #343e48;border-radius:6px;font:inherit;cursor:pointer;padding:.45em 1em}button:hover{background:#323941}button:focus-visible,a:focus-visible,.canvas:focus-within{outline:2px solid #f4d7aa;outline-offset:2px}button[aria-pressed=true]{background:#f2dcc1;color:#211d1b;border-color:#f2dcc1}nav{margin:14px 0}nav button{display:flex;align-items:center;gap:.65em}nav button:before{content:"";width:1em;height:1em;border-radius:50%;background:var(--tint)}a{color:#e4caa9;text-underline-offset:4px}.stage{overflow:auto}.canvas{position:relative;isolation:isolate;aspect-ratio:16/9;margin:auto;--pos:50%;background:#262833;overflow:hidden}.canvas>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.canvas #old{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}.native .canvas{width:1280px;height:720px}#line{position:absolute;background:#fbf3e4;left:var(--pos);width:2px;height:100%;box-shadow:0 0 3px #1117;transform:translateX(-1px)}#line:after{content:"‹  ›";white-space:pre;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);background:#121a23c9;border:1px solid #fff9;border-radius:50%;width:44px;height:44px;text-align:center;font:24px/40px system-ui}.canvas input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}.hide #line{display:none}.modes button{font-size:13px;padding:.35em .9em}.end{padding:12px 0}.data{margin:9px 0 10px;border-block:1px solid #353b42}.data div{flex:1;min-width:145px;padding:14px 0}.data b{display:block;font-size:23px;font-weight:520;line-height:1.4;font-variant-numeric:tabular-nums}.note,.data span{font-size:13px;color:#adb5bf}.end a{margin-left:1em;font-size:14px}
+</style>
+<main>
+<header><div><small>RE-CLOUD　 /　2.0.1　 /　T27</small><h1>透光与层次</h1></div><div class="note">EEVEE　256 采样　1 px　64 步　1280 × 720</div></header>
+<nav aria-label="选择镜头"></nav>
+<div class="stage" id="stage"><div class="canvas" id="canvas">
+<img id="new" alt="增强图"><img id="old" alt="默认图"><span id="line"></span>
+<input type="range" min="0" max="100" value="50" aria-label="左侧默认图所占比例">
+</div></div>
+<div class="end"><div class="modes"><button data-at="100">默认</button><button data-at="50">分屏</button><button data-at="0">增强 80%</button><button id="size" aria-pressed="false">原尺寸</button></div>
+<div><a id="base">默认原图</a><a id="after">增强原图</a><a id="report">测量记录</a></div></div>
+<p class="note">左侧为默认，右侧为增强。拖动分界线或使用方向键。下列数值为增强图相对默认图的变化。</p>
+<div class="data" aria-live="polite"></div>
+<div id="caption"></div>
+<p class="note">亮边取原图选区亮度第 60–90 百分位的像素。局部细节按 3 与 15 像素平滑结果之差的均方根估算。中远景色差为两个固定区域平均 RGB 之间的距离。亮度用 8 位图像加权计算。<a href="../2.0.1.md">查看复验报告</a></p>
+</main>
+<script>
+const studies=[{"key": "Ember", "name": "熔金晚霞", "tint": "#edac78", "numbers": ["+2.59", "+4.1%", "+3.14", "-2.12", "0 px"], "comment": "对照右峰金边的细碎轮廓和左下近云的暖紫暗部。"}, {"key": "Azure", "name": "晴空映雪", "tint": "#a8d9fc", "numbers": ["+3.85", "+7.7%", "+1.67", "-0.91", "0 px"], "comment": "看左侧云塔的亮暗褶皱和右中景的背光轮廓。"}, {"key": "Lilac", "name": "紫暮余晖", "tint": "#caa4d9", "numbers": ["+3.60", "+5.1%", "+5.07", "-2.42", "0 px"], "comment": "看下沿透光亮冠和远处几排云之间的分界。"}, {"key": "Jade", "name": "雨后青岚", "tint": "#8acdc4", "numbers": ["+5.78", "+10.0%", "+0.41", "-3.34", "0 px"], "comment": "看右峰顶部和左侧亮隙。此景的中远雾层变化较小。"}]
+const q=s=>document.querySelector(s), canvas=q('#canvas'), range=q('input'), modes=document.querySelectorAll('[data-at]')
+function position(x){
+  range.value=x
+  canvas.style.setProperty('--pos',x+'%')
+  canvas.classList.toggle('hide',+x===0||+x===100)
+  range.setAttribute('aria-valuetext','默认 '+x+'%，增强 '+(100-x)+'%')
+  modes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.at==x))
+}
+function show(s){
+  for(const b of q('nav').children)b.setAttribute('aria-pressed',b.dataset.name===s.key)
+  q('#old').src=q('#base').href=s.key+'_default.png'
+  q('#new').src=q('#after').href=s.key+'_enhanced.png'
+  q('#old').alt=s.name+' 默认'
+  q('#new').alt=s.name+' 增强 80%'
+  q('#report').href=s.key+'.json'
+  q('#caption').textContent=s.comment
+  q('.data').replaceChildren()
+  s.numbers.forEach((v,i)=>{
+    let cell=document.createElement('div'), title=document.createElement('span'), number=document.createElement('b')
+    title.textContent=['亮边亮度','局部细节','中远景色差','暗部亮度','恢复偏差'][i]
+    number.textContent=v
+    cell.append(title,number)
+    q('.data').append(cell)
+  })
+}
+for(const s of studies){
+ const b=document.createElement('button')
+ b.textContent=s.name
+ b.dataset.name=s.key
+ b.style.setProperty('--tint',s.tint)
+ b.onclick=()=>show(s)
+ q('nav').append(b)
+}
+range.oninput=()=>position(range.value)
+for(const b of modes)b.onclick=()=>position(b.dataset.at)
+q('#size').onclick=()=>q('#size').setAttribute('aria-pressed',q('#stage').classList.toggle('native'))
+show(studies[0])
+position(50)
+</script>
+</html>

@@ -1,0 +1,173 @@
+{
+  "status": "REPRODUCED",
+  "baseline": true,
+  "package": {
+    "archive": "re-cloud-1.9.0.zip",
+    "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+    "version": "1.9.0",
+    "files": 68
+  },
+  "tests": {
+    "sequence": {
+      "status": "REPRODUCED",
+      "blender": "5.3.1",
+      "version": [
+        1,
+        9,
+        0
+      ],
+      "checks": {
+        "checked_frame": {
+          "attached": true,
+          "hits": 33,
+          "message": "已载入 33 帧 · 复用 33 帧 · 2.2 MiB"
+        },
+        "replaced_file": {
+          "attached": true,
+          "hits": 33,
+          "message": "已载入 33 帧 · 复用 33 帧 · 2.2 MiB"
+        },
+        "manifest": {
+          "attached": true,
+          "hits": 33,
+          "message": "已载入 33 帧 · 复用 33 帧 · 2.2 MiB"
+        },
+        "unchanged_hits": 33,
+        "changed_during_bake": {
+          "published": true,
+          "attached": true
+        }
+      }
+    },
+    "deform": {
+      "status": "REPRODUCED",
+      "baseline": true,
+      "blender": "5.3.1",
+      "version": [
+        1,
+        9,
+        0
+      ],
+      "stale_attached": true,
+      "edited_frame": 2,
+      "first_status": "已载入 3 帧 · 复用 0 帧 · 2.4 MiB",
+      "indexed_key": "881d77d1987a452f34a9",
+      "updated_key": "0788ff4e36ad7d4dd22b",
+      "preserved_frames": 3,
+      "unrelated_edits_allowed": true,
+      "playhead_preserved": true,
+      "corrected_take": true
+    },
+    "conflicts": {
+      "status": "PASS",
+      "blender": "5.3.1",
+      "version": [
+        1,
+        9,
+        0
+      ],
+      "baseline": true,
+      "handoff_sha256": "710b30cfa0c07f50f6ec24e2d4d99828d31948c4b1ad090bac55cc727295b918",
+      "cases": {
+        "static_conflict_AB_single": "wrongly_accepted",
+        "static_conflict_AB_batch": "wrongly_accepted",
+        "static_conflict_BA_single": "late_failure",
+        "static_conflict_BA_batch": "late_failure",
+        "static_compatible_AB_single": "shared",
+        "static_compatible_AB_batch": "shared",
+        "static_compatible_BA_single": "shared",
+        "static_compatible_BA_batch": "shared",
+        "mixed_conflict_AB_single": "wrongly_accepted",
+        "mixed_conflict_AB_batch": "wrongly_accepted",
+        "mixed_conflict_BA_single": "wrongly_accepted",
+        "mixed_conflict_BA_batch": "wrongly_accepted",
+        "mixed_compatible_AB_single": "shared",
+        "mixed_compatible_AB_batch": "shared",
+        "mixed_compatible_BA_single": "shared",
+        "mixed_compatible_BA_batch": "shared",
+        "split_conflict_AB_batch": "rejected",
+        "split_conflict_BA_batch": "rejected",
+        "split_compatible_AB_batch": "rejected",
+        "split_compatible_BA_batch": "rejected"
+      },
+      "source_unchanged": true,
+      "reproduced": true,
+      "conflicts_blocked": false
+    },
+    "layers": {
+      "status": "REPRODUCED",
+      "blender": "5.3.1",
+      "version": [
+        1,
+        9,
+        0
+      ],
+      "checks": {
+        "replace_after_read": true,
+        "groups_after_generate": 1,
+        "first_layer_retained": false,
+        "native_references": true,
+        "vdb_unchanged": true
+      },
+      "bake": "local OpenVDB fixture"
+    },
+    "sync": {
+      "status": "REPRODUCED",
+      "blender": "5.3.1",
+      "version": [
+        1,
+        9,
+        0
+      ],
+      "checks": {
+        "seed_changed_on_error": [
+          true,
+          true
+        ],
+        "curves_replaced_on_error": [
+          true,
+          true
+        ]
+      }
+    },
+    "preview": {
+      "status": "PASS",
+      "baseline": true,
+      "blender": "5.3.1",
+      "version": [
+        1,
+        9,
+        0
+      ],
+      "worker": "scripted",
+      "checks": {
+        "volume": {
+          "stale_attached": true,
+          "resumed_on_seed_edit": true
+        },
+        "path": {
+          "stale_attached": true,
+          "resumed_on_seed_edit": true
+        },
+        "provisional": {
+          "stale_attached": true,
+          "resumed_on_seed_edit": true
+        },
+        "unrelated": {
+          "camera_edit": true,
+          "renamed": true,
+          "shared_repaint": true
+        }
+      }
+    }
+  },
+  "seconds": {
+    "sequence": 10.695,
+    "deform": 8.866,
+    "conflicts": 29.092,
+    "layers": 1.722,
+    "sync": 1.332,
+    "preview": 2.205
+  },
+  "blender": "5.3.1"
+}

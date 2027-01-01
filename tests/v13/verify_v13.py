@@ -1134,11 +1134,13 @@ def test_d2_cache_manager_safety():
     active_prev_file = Path(bpy.path.abspath(ob_prev.data.filepath))
     assert active_prev_file.name.startswith("Preview_")
 
-    # Unreferenced previews + Assets/ file that MUST never be touched
-    stale1 = cdir / "Preview_stale_0001.vdb"
-    stale2 = cdir / "Preview_stale_0002.vdb"
-    stale1.write_bytes(b"0" * 4096)
-    stale2.write_bytes(b"0" * 8192)
+    # Force-refresh variants of a real preview retain the original grid recipes.
+    stale1 = cdir / f"Preview_{ob_prev.ac_cloud.key}_abcd0123.vdb"
+    stale2 = cdir / f"Preview_{ob_prev.ac_cloud.key}_abcd4567.vdb"
+    for stale in (stale1, stale2):
+        shutil.copyfile(active_prev_file, stale)
+    external = cdir / "Preview_stale_0001.vdb"
+    external.write_bytes(b"0" * 4096)
     assets_dir = cdir / "Assets"
     assets_dir.mkdir(exist_ok=True)
     asset_vdb = assets_dir / "Preview_exported_asset.vdb"
@@ -1158,6 +1160,8 @@ def test_d2_cache_manager_safety():
     worker_stopped_on_clean = a.live.preview.proc is None
     assert worker_stopped_on_clean, "CACHE_CLEAN did not stop active preview worker (#30 P1 #5)!"
     assert not stale1.exists() and not stale2.exists(), "Stale unreferenced previews were NOT deleted!"
+    if a.bl_info["version"] >= (1, 6, 2):
+        assert external.is_file(), "Unknown preview was deleted!"
     assert baked_file.is_file(), "Baked Cloud_*.vdb was erroneously deleted!"
     assert active_prev_file.is_file(), "Active scene Preview_*.vdb was erroneously deleted!"
     assert asset_vdb.is_file(), "Assets/ VDB was erroneously deleted!"

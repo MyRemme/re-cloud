@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "blender": "5.3.1",
+  "cuda_count": 1,
+  "physical": [
+    {
+      "index": 0,
+      "model": "NVIDIA GeForce RTX 4060",
+      "panel": "GPU 0 · 显存 2.1 / 8.0 GiB",
+      "sync": [
+        0,
+        0
+      ],
+      "preview_still_frames": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cached_preview": true,
+      "verified_frames": 3
+    }
+  ],
+  "missing": {
+    "index": 1,
+    "sync_rejected": true,
+    "live_rejected": true,
+    "still_rejected": true,
+    "sequence_rejected": true
+  },
+  "simulated": {
+    "reversed_nvml": true,
+    "pci_error": true,
+    "invalid_rejected": true,
+    "retained": [
+      41,
+      41,
+      41
+    ],
+    "released": [
+      41,
+      41,
+      41
+    ]
+  },
+  "switches": {
+    "process_indices": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "stale_attached": false,
+    "round_trip_discarded": true,
+    "same_index_preserved": true
+  },
+  "archive_sha256": "fde02e2e69b078041c213c744fbf2d21f8d345c7c750b939a566efb996f61bac"
+}

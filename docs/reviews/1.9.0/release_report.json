@@ -1,0 +1,382 @@
+{
+  "archive": "re-cloud-1.9.0.zip",
+  "version": "1.9.0",
+  "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+  "files": 68,
+  "tests": {
+    "install": {
+      "1.4.0": {
+        "archive": "re-cloud-1.9.0.zip",
+        "version": "1.9.0",
+        "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+        "files": 68,
+        "blender": "5.3.1",
+        "previous": "1.4.0",
+        "module": "scripts/addons/aurelia_clouds/__init__.py",
+        "runtime_version": [
+          1,
+          9,
+          0
+        ],
+        "icons": 42,
+        "legacy_frames": 5,
+        "upgraded_frames": 5,
+        "style": "AZURE",
+        "mix": 0.625,
+        "reopened": true,
+        "hits": 5,
+        "status": "PASS"
+      },
+      "1.5.0": {
+        "archive": "re-cloud-1.9.0.zip",
+        "version": "1.9.0",
+        "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+        "files": 68,
+        "blender": "5.3.1",
+        "previous": "1.5.0",
+        "module": "scripts/addons/aurelia_clouds/__init__.py",
+        "runtime_version": [
+          1,
+          9,
+          0
+        ],
+        "icons": 42,
+        "legacy_frames": 5,
+        "upgraded_frames": 5,
+        "style": "AZURE",
+        "mix": 0.625,
+        "reopened": true,
+        "hits": 5,
+        "status": "PASS"
+      },
+      "1.6.1": {
+        "archive": "re-cloud-1.9.0.zip",
+        "version": "1.9.0",
+        "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+        "files": 68,
+        "blender": "5.3.1",
+        "previous": "1.6.1",
+        "module": "scripts/addons/aurelia_clouds/__init__.py",
+        "runtime_version": [
+          1,
+          9,
+          0
+        ],
+        "icons": 42,
+        "legacy_frames": 5,
+        "upgraded_frames": 5,
+        "style": "AZURE",
+        "mix": 0.625,
+        "reopened": true,
+        "hits": 5,
+        "status": "PASS"
+      },
+      "1.6.3": {
+        "archive": "re-cloud-1.9.0.zip",
+        "version": "1.9.0",
+        "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+        "files": 68,
+        "blender": "5.3.1",
+        "previous": "1.6.3",
+        "module": "scripts/addons/aurelia_clouds/__init__.py",
+        "runtime_version": [
+          1,
+          9,
+          0
+        ],
+        "icons": 42,
+        "legacy_frames": 5,
+        "upgraded_frames": 5,
+        "style": "AZURE",
+        "mix": 0.625,
+        "reopened": true,
+        "hits": 5,
+        "status": "PASS"
+      },
+      "1.7.0": {
+        "archive": "re-cloud-1.9.0.zip",
+        "version": "1.9.0",
+        "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+        "files": 68,
+        "blender": "5.3.1",
+        "previous": "1.7.0",
+        "module": "scripts/addons/aurelia_clouds/__init__.py",
+        "runtime_version": [
+          1,
+          9,
+          0
+        ],
+        "icons": 42,
+        "legacy_frames": 5,
+        "upgraded_frames": 5,
+        "style": "AZURE",
+        "mix": 0.625,
+        "reopened": true,
+        "hits": 5,
+        "status": "PASS"
+      },
+      "1.8.1": {
+        "archive": "re-cloud-1.9.0.zip",
+        "version": "1.9.0",
+        "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+        "files": 68,
+        "blender": "5.3.1",
+        "previous": "1.8.1",
+        "module": "scripts/addons/aurelia_clouds/__init__.py",
+        "runtime_version": [
+          1,
+          9,
+          0
+        ],
+        "icons": 42,
+        "legacy_frames": 5,
+        "upgraded_frames": 5,
+        "style": "AZURE",
+        "mix": 0.625,
+        "reopened": true,
+        "hits": 5,
+        "status": "PASS"
+      }
+    },
+    "v16/cache_report": {
+      "status": "PASS",
+      "preserved": 10,
+      "removed": 2,
+      "after_confirmation": 1
+    },
+    "v16/cloudsea_scope_report": {
+      "status": "PASS",
+      "blender": "5.3.1",
+      "checks": {
+        "SEA_CLEAR_shared_layer": {
+          "shared_clouds": 4
+        },
+        "SEA_CLEAR_instance": {
+          "shared_clouds": 4
+        },
+        "SEA_CLEAR_user_contents_and_other_links": true,
+        "SEA_CLEAR_scene_terrain_reference_and_controller": true,
+        "SEA_GENERATE_shared_layer": {
+          "shared_clouds": 4
+        },
+        "SEA_GENERATE_instance": {
+          "shared_clouds": 4
+        },
+        "SEA_GENERATE_user_contents_and_other_links": true,
+        "SEA_GENERATE_scene_terrain_reference_and_controller": true,
+        "shared_ancestor_rejected_before_bake": {
+          "shared_clouds": 4
+        },
+        "shared_user_contents_preserved": true,
+        "shared_terrain_reference_prevents_detach": true,
+        "independent_layers_and_failed_replacement_rollback": true
+      }
+    },
+    "v16/look_report": [
+      "legacy_default_and_empty_scene",
+      "four_styles_preserve_original_ramp_density_and_user_links",
+      "full_fast_partial_mix_and_bypass",
+      "contrast_extremes_and_12_reversible_cycles_no_bake",
+      "name_collision_and_damaged_node_recovery",
+      "duplicate_grade_and_air_block_disable_mix_zero_physical_and_rebake",
+      "missing_grade_skipped_in_batch_and_recoverable_when_active",
+      "physical_exclusion_and_hybrid_mix",
+      "clipboard_lock_and_new_cloud_inheritance",
+      "live_repaint_without_density_request",
+      "sixteen_instances_one_volume_one_material",
+      "subset_isolated_once_lock_and_unselected_protected",
+      "shared_material_per_signature_and_physical_skip",
+      "object_material_slot_remains_local",
+      "single_instance_does_not_recolor_neighbors",
+      "five_frame_sequence_and_live_material_reuse",
+      "cloud_sea_inheritance_and_shared_prototypes",
+      "cloud_sea_rollback",
+      "failed_replacement_preserves_layer_and_removes_orphans",
+      "reload"
+    ],
+    "v16/sun_queue_report": {
+      "status": "PASS",
+      "blender": "5.3.1",
+      "checks": {
+        "shared_sun": {
+          "updated": 2
+        },
+        "broken_follower_recovered": true,
+        "coalesced_rotations": {
+          "changes": 14,
+          "final_level": 256
+        },
+        "switch_while_busy": true,
+        "deleted_inflight_target": true,
+        "single_cloud_fast_relight": {
+          "minimum_level": 256
+        },
+        "non_follower_and_native_sequence_untouched": {
+          "frames": 3
+        }
+      }
+    },
+    "v16/take_recovery_report": {
+      "FIXED": {
+        "load_hits": 5,
+        "resumed_hits": 3,
+        "missing_manifest_rejected": true,
+        "after_failure_hits": 5
+      },
+      "SCENE": {
+        "load_hits": 5,
+        "resumed_hits": 5,
+        "missing_manifest_rejected": true,
+        "legacy_sample_damage_rejected": true,
+        "after_failure_hits": 5
+      },
+      "DEFORM": {
+        "load_hits": 5,
+        "resumed_hits": 5,
+        "missing_manifest_rejected": true,
+        "legacy_sample_damage_rejected": true,
+        "after_failure_hits": 5
+      },
+      "status": "PASS"
+    },
+    "v16/animation_edits_report": {
+      "status": "PASS",
+      "last_density": "输入动画、设置或目录已变更，已保留序列，未替换当前云，请重新采样或烘焙",
+      "last_region": "输入动画、设置或目录已变更，已保留序列，未替换当前云，请重新采样或烘焙",
+      "limits_modifier": true,
+      "late_sun": true,
+      "guard_ms": 2.377,
+      "scrub_untouched": true,
+      "disabled_region_unchanged": true,
+      "sliced_recheck_frames": 33
+    },
+    "v16/driver_report": {
+      "status": "PASS",
+      "lifecycle": 9,
+      "failed_bakes": 2,
+      "cloud_sea": {
+        "close_failure": true,
+        "original_error_preserved": true,
+        "cached_retry": true
+      },
+      "previews": 2,
+      "fields": {
+        "density": "3b96d57fd8c3ed265ec805d72a52a8b2cd576b7eef8e0308b59deabceb33fc6a",
+        "sunlight": "806b18eae9ba71c20381b446b2ef3298ca033a8a94c761609ba0019b5aa92b0b"
+      },
+      "matches_v14": true
+    },
+    "v15/fixes_report": [
+      "damaged_curve_panel_recovery",
+      "manual_sun_live_disabled",
+      "still_changed_folder",
+      "still_changed_sun",
+      "sequence_repaint",
+      "reject_broken_manifest",
+      "reject_wrong_count",
+      "repair_swapped_frame",
+      "repair_same_size_corruption",
+      "repair_missing_frame",
+      "legacy_load_and_verify",
+      "sequence_changed_folder",
+      "force_new_take",
+      "resume_forced_take",
+      "sequence_storage_and_cleanup",
+      "shared_volume_material_isolation",
+      "mismatched_export_rejected",
+      "volume_replaced",
+      "deleted_object_cleanup",
+      "protect_numbered_previews"
+    ],
+    "v15/sampling_report": {
+      "cancel_sampling": true,
+      "resume_sampled": 4,
+      "sampled_matches_direct_fields": 8,
+      "sampled_loading": true,
+      "one_changed_key_preserves_old_take": 7,
+      "changed_during_bake": true,
+      "scrub_during_bake": true,
+      "restore_after_sampling_error": true,
+      "shape_keys_translation_modifiers": 5,
+      "deformed_cache_reuse": true,
+      "animated_boolean": true,
+      "missing_source": true
+    },
+    "v15/long_report": {
+      "unicode_live_still": true,
+      "cancel_hits": 21,
+      "frames": 252,
+      "untouched": 243,
+      "repaired": 9,
+      "verified": 252,
+      "late_deletion": true,
+      "after_worker_exit": true,
+      "status": "PASS"
+    },
+    "v15/ui_report": {
+      "status": "PASS",
+      "modes": 3,
+      "frames": 5,
+      "headless": true
+    },
+    "v14/animation_report": {
+      "count": 250,
+      "resumed": 9,
+      "time": 6.511,
+      "pool_hits": 1440,
+      "bytes": 44226029,
+      "playback": [
+        "Cloud_00001.vdb",
+        "Cloud_00002.vdb",
+        "Cloud_00124.vdb",
+        "Cloud_00250.vdb",
+        "Cloud_00001.vdb"
+      ],
+      "status": "PASS"
+    },
+    "v14/features_report": {
+      "art": 10,
+      "motions": 6,
+      "profiles": 6,
+      "graph": true,
+      "密度": 0.24091,
+      "侵蚀": 0.013762,
+      "风场": 0.1469,
+      "消散": 0.538309,
+      "排斥": 0.550346,
+      "细节": 0.021653,
+      "wind_controller": true,
+      "locks_clipboard": true,
+      "batch": true,
+      "live_scrub": true,
+      "mesh_graph_background": true,
+      "cancel_still": true,
+      "path_layer_local_motion": true,
+      "layer_recall": true,
+      "terrain_area": true,
+      "frustum_hits": 11
+    },
+    "v16/regr_v12_report": {
+      "addon_version": [
+        1,
+        9,
+        0
+      ],
+      "passed": 17,
+      "failed": 0,
+      "total": 17
+    },
+    "v16/verify_v13_report": {
+      "addon_version": [
+        1,
+        9,
+        0
+      ],
+      "passed": 12,
+      "failed": 0,
+      "total": 12
+    }
+  },
+  "status": "PASS",
+  "seconds": 305.49
+}

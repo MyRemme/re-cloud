@@ -1,0 +1,123 @@
+{
+  "T21a-old-sliced": {
+    "status": "REPRODUCED",
+    "blender": "5.3.1",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "contents_sha256": "84bc24709bae69fda3b5d683bc2ee8fb88ba280e07ddc7ab71793216338c0480",
+    "baseline": true,
+    "deform": {
+      "edited_frame": 2,
+      "changed_frames": [
+        2
+      ],
+      "processed_at_edit": 33,
+      "rechecked_at_edit": 11,
+      "stale_attached": true,
+      "first_status": "已载入 33 帧 · 复用 0 帧 · 26.6 MiB",
+      "indexed_key": "e0030320b9cef1f7f3ad",
+      "edited_key": "4a1f09b11440a60d89f5",
+      "corrected_take": true,
+      "original_take_unchanged": true,
+      "playhead_preserved": true,
+      "gain_edit_allowed": true
+    },
+    "scene": {
+      "edited_frame": 5,
+      "changed_frames": [
+        5
+      ],
+      "processed_at_edit": 2,
+      "rechecked_at_edit": 0,
+      "stale_attached": true,
+      "first_status": "已载入 5 帧 · 复用 0 帧 · 0.4 MiB",
+      "indexed_key": "00e1cc7734eb4faad858",
+      "edited_key": "61acfeceaa17532d0f05",
+      "corrected_take": true,
+      "original_take_unchanged": true,
+      "playhead_preserved": true,
+      "gain_edit_allowed": true
+    }
+  },
+  "T22a-old-receipt": {
+    "status": "REPRODUCED",
+    "blender": "5.3.1",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "checks": {
+      "single_reader": 4,
+      "single_copy": "wrong_key",
+      "single_write": "changed_source",
+      "single_protected": true,
+      "batch_reader": 5,
+      "batch_copy": "wrong_key",
+      "batch_write": "changed_source",
+      "batch_protected": true
+    },
+    "sha256": {
+      "aurelia_clouds.handoff": "b418eab39f68e9b47959bcdf9e36a75727bbae3473de4c153b79f665f782b579",
+      "aurelia_clouds.batch": "9bbe8af76dea2d9c6ed5633d1db472c944ea130c74b308a292f614a354cb8f90",
+      "verify_handoff": "822fc6ec54a5e90d03bfeac6cc432e18e42efa16deb0df796e16a6f95e4c6dd1"
+    }
+  },
+  "T23a-raw": {
+    "status": "REPRODUCED",
+    "blender": "5.3.1",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "checks": {
+      "raw_snapshot": {
+        "sea_scale_min": 2.0,
+        "sea_scale_max": 1.0,
+        "sea_lod_near": 150.0,
+        "sea_lod_mid": 100.0
+      },
+      "scale_read_rejected": true,
+      "lod_read_rejected": true,
+      "vdb_unchanged": true
+    },
+    "bake": "local OpenVDB fixture"
+  },
+  "T25a-probe": {
+    "assertion": "AssertionError: Moving the playhead released the hold"
+  },
+  "T25e-probe-sea": {
+    "assertion": "AssertionError: sea"
+  },
+  "T25e-probe-scene": {
+    "assertion": "AssertionError: scene"
+  },
+  "T24d-probe": {
+    "status": "REPRODUCED",
+    "blender": "5.3.1",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "checks": {
+      "cross_palette": "Peak_0 gold -> Summit_1 high",
+      "same_palette": "Crown_0 high -> Summit_1 high",
+      "artist_ramp_preserved": true,
+      "hybrid_albedo": true,
+      "isolated_instance": true,
+      "light_lock": true,
+      "shape_lock": true,
+      "model_dimensions": true,
+      "edited_dimensions": true,
+      "volume_bindings_preserved": true,
+      "stale_after_unlock": true,
+      "paste_no_look": "Peak_0 gold -> Aurora_0 leeward"
+    },
+    "unlock": "probe"
+  }
+}

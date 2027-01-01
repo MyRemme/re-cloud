@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "archive": "re-cloud-2.0.0.zip",
+  "version": "2.0.0",
+  "sha256": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245",
+  "files": 68,
+  "scripts": 125,
+  "profiles": 42,
+  "tests": 19,
+  "builds": 2,
+  "environment": {
+    "python": "3.14.7",
+    "zlib": "1.3.1.zlib-ng",
+    "zlib_ng": "2.2.4"
+  }
+}

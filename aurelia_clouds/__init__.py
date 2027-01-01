@@ -1,13 +1,13 @@
 bl_info = {
     "name": "re-cloud · 天光云影",
     "author": "Aurelia",
-    "version": (1, 6, 1),
+    "version": (2, 0, 3),
     "blender": (5, 2, 0),
     "location": "3D View > Sidebar > re-cloud",
     "description": "CUDA 动态云、天光着色、分层云海和 OpenVDB 序列（Windows / NVIDIA）",
     "category": "Object",
 }
-from . import flow,weather,take,sampling,sequence,distribution,atmosphere
+from . import flow,weather,take,sampling,sequence,distribution,atmosphere,versions,handoff,batch,art_recipe
 if 'bpy' in locals():
     import importlib
     if 'live' in locals():
@@ -23,7 +23,7 @@ if 'bpy' in locals():
             _prev_utils.remove(_previews)
         except Exception:
             pass
-    for _mod in (flow,distribution,device, shape, geometry, E, presets, cache_mgr, atmosphere, material, cloudsea, live,weather,take,sampling,sequence):
+    for _mod in (flow,distribution,device, shape, geometry, E, presets, cache_mgr, atmosphere, material, cloudsea, live,weather,take,sampling,sequence,versions,handoff,batch,art_recipe):
         importlib.reload(_mod)
 else:
     import bpy
@@ -288,8 +288,9 @@ def repaint(ob):
     if ob.library or ob.data.library:raise ValueError('请先本地化云对象')
     if not mat or not mat.node_tree or not mat.node_tree.nodes.get('AC Color'):
         raise ValueError('找不到原有云体色带')
+    atmosphere.validate_material(mat,p)
     if ob.data.users>1 and ob.material_slots[ob.active_material_index].link=='DATA':
-        ob.data=ob.data.copy()
+        live.preview.isolate(ob, ob.data.copy())
     if mat.users>1 or mat.library:mat=mat.copy();ob.active_material=mat
     if getattr(p,'light_mode','BAKED')!='BAKED' and not mat.node_tree.nodes.get('AC ModeMix'):
         name=mat.name
@@ -307,11 +308,14 @@ def generate(context,ob,draft):
         context.view_layer.update()
         live.preview._sync_sun(ob,sc.ac_sun)
     recipe=E.plan(p,controls(ob),draft,geometry.packet(p),weather.capture(p,ob,sc))
-    path,hit=E.bake(recipe,folder(sc),draft,sc.ac_cloud.force)
+    path,hit=E.bake(recipe,folder(sc),draft,sc.ac_cloud.force,device_index=sc.ac_device_index)
     assign_volume(context,ob,draft,path,recipe[0]['dims'],recipe[2])
     return ('复用缓存' if hit else ('预览完成' if draft else '烘焙完成'))+'  '+cloud(context).ac_cloud.label
 def assign_volume(context,ob,draft,path,dims,key,automatic=False,provisional=False):
     sc=context.scene;p=ob.ac_cloud if ob else sc.ac_cloud
+    mat=ob.active_material if ob else None
+    if mat and mat.node_tree and mat.node_tree.nodes.get('AC Color'):
+        atmosphere.validate_material(mat,p)
     size=path.stat().st_size
     tag=geometry.title(p)
     volume=bpy.data.volumes.new(('轮廓 · ' if p.outline else 'VDB · ')+tag)
@@ -345,7 +349,6 @@ def assign_volume(context,ob,draft,path,dims,key,automatic=False,provisional=Fal
         # Keep user labels intact when switching profiles.
         if not p.outline and old.name.startswith('VDB · ') and ob.name=='云 · '+old.name[6:].split('.')[0]:
             ob.name='云 · '+p.profile
-        mat=ob.active_material
         replaced_mat=None;replaced_name=None
         if mat and mat.node_tree and mat.node_tree.nodes.get('AC Color'):
             if mat.users>1 or old.users>1 or mat.library:mat=mat.copy()
@@ -357,6 +360,12 @@ def assign_volume(context,ob,draft,path,dims,key,automatic=False,provisional=Fal
         elif not mat:mat=material.make(p)
         volume.materials.append(mat)
         ob.data=volume
+        # A material override from a shared cloud survives the data swap.
+        # The new volume has its own refreshed slot, so retire the override.
+        slot=ob.material_slots[0]
+        if slot.link=='OBJECT':
+            slot.material=None
+            slot.link='DATA'
         if not old.users and not old.library:bpy.data.volumes.remove(old)
         if replaced_mat is not None:
             if not replaced_mat.users and not replaced_mat.library:
@@ -563,13 +572,17 @@ def _format_cache_summary(stats):
     if stats['sequence_count']:
         lines.append(f"序列 {stats['sequence_count']} 组 / {stats['sequence_frames']} 帧 · {cache_mgr.format_bytes(stats['sequence_bytes'])}")
     lines.append(f"可清理预览 {stats['unreferenced_preview_count']} · {cache_mgr.format_bytes(stats['unreferenced_preview_bytes'])}")
+    if stats['unknown_preview_count']:
+        lines.append(f"保留 {stats['unknown_preview_count']} 个未确认归属的文件")
     if stats['incomplete_scan']:lines.append('部分目录不可读，统计可能不完整')
     return '\n'.join(lines)
 
-def run(context,action):
+def run(context,action,*,confirmed=None):
     sc=context.scene;ob=cloud(context)
     p=ob.ac_cloud if ob else sc.ac_cloud
     if sequence.job.active and action!='SEQ_CANCEL':raise ValueError('请先结束序列任务')
+    if action.startswith('BATCH_'):return batch.action(context,action)
+    if action in ('HANDOFF_CHECK','HANDOFF_COPY'):return handoff.action(context,action)
     if action.startswith('LOOK_'):return atmosphere.action(context,ob,p,action)
     if action.startswith(('FX_','ART_','SEQ_')):
         if action!='SEQ_CANCEL' and ob and (ob.library or ob.data.library):raise ValueError('请先本地化云对象')
@@ -595,7 +608,7 @@ def run(context,action):
         if context.area and context.area.type=='VIEW_3D':
             context.space_data.shading.type='RENDERED'
         return 'Cycles' if action=='CYCLES' else 'EEVEE · 体积分辨率 1:'+sc.eevee.volumetric_tile_size
-    if action=='BAKE':live.preview.stop()
+    if action=='BAKE':live.preview.release(sc, ob)
     elif action in ('PREVIEW','NEW','FROM','RESET'):live.preview.invalidate()
     if action=='MODEL':
         live.preview.invalidate()
@@ -635,13 +648,12 @@ def run(context,action):
         sc.ac_cache_summary=_format_cache_summary(stats)
         return sc.ac_cache_summary
     if action=='CACHE_CLEAN':
-        live.preview.invalidate()
-        live.preview.stop()
-        res=cache_mgr.clean_unused_previews(folder(sc),bpy.data)
+        live.preview.release(sc)
+        res=cache_mgr.clean_unused_previews(folder(sc),bpy.data,confirmed=confirmed)
         stats=cache_mgr.scan_cache(folder(sc),bpy.data)
         sc.ac_cache_summary=_format_cache_summary(stats)
         msg=f"已清理 {res['deleted']} 个预览，释放 {cache_mgr.format_bytes(res['freed_bytes'])}"
-        if res['skipped']:msg+=f"（跳过 {res['skipped']} 个占用文件）"
+        if res['skipped']:msg+=f"（跳过 {res['skipped']} 个已变更、被引用或无法删除的文件）"
         return msg
     if action in ('FOLDER','CACHE_OPEN'):
         path=folder(sc);path.mkdir(exist_ok=True,parents=True)
@@ -651,12 +663,13 @@ def run(context,action):
         name=cloudsea.apply_weather_defaults(sc.ac_cloud,sc.ac_cloud.sea_weather)
         return '已应用天气默认参数 · '+name
     if action=='SEA_GENERATE':
-        live.preview.stop()
+        live.preview.release(sc)
         info=cloudsea.generate_cloud_sea(context,sc.ac_cloud,folder(sc))
         return f"已生成{info['weather']} · {info['total']} 朵 (近{info['near']}/中{info['mid']}/远{info['far']}，{info['unique_bakes']} 组VDB)"
     if action=='SEA_CLEAR':
+        layers=sum(1 for c in sc.collection.children_recursive if c.get('ac_cloud_sea') and not c.library)
         removed=cloudsea.clear_cloud_sea(context)
-        return f'已清空云海（移除 {removed} 个对象）' if removed else '当前场景没有云海对象'
+        return f'当前场景已清理 {layers} 层云海，删除 {removed} 个独占对象' if layers else '当前场景没有可清理的云海'
     if action=='NEW':
         if ob:
             weather.clear_graph(sc.ac_cloud)
@@ -767,16 +780,36 @@ class AC_OT_action(bpy.types.Operator):
     def invoke(self,context,event):
         if self.action=='SEA_CLEAR':return context.window_manager.invoke_confirm(self,event,title='清空全部云海图层？')
         if self.action=='CACHE_CLEAN':
-            return context.window_manager.invoke_confirm(self,event,title='清理未引用的预览？',
-                message='仅检查当前工程。其他工程共用此目录时请先备份。序列与正式烘焙会保留。')
+            try:
+                self.cache_root=folder(context.scene)
+                self.confirmed={}
+                stats=cache_mgr.scan_cache(self.cache_root,bpy.data,candidates=self.confirmed)
+            except (OSError,ValueError) as exc:
+                self.report({'ERROR'},str(exc))
+                return {'CANCELLED'}
+            context.scene.ac_cache_summary=_format_cache_summary(stats)
+            if not self.confirmed:
+                self.report({'INFO'},'没有可清理的插件预览')
+                return {'CANCELLED'}
+            self.cache_size=cache_mgr.format_bytes(stats['unreferenced_preview_bytes'])
+            return context.window_manager.invoke_props_dialog(self,width=480,
+                title='清理未引用的插件预览？',confirm_text='清理预览')
         if self.action=='RESET':
             return context.window_manager.invoke_confirm(self,event,title='恢复预设轮廓？',message='会移除这朵云的控制球和手动造型。')
         return self.execute(context)
+    def draw(self,context):
+        if self.action=='CACHE_CLEAN' and hasattr(self,'confirmed'):
+            self.layout.label(text=f'将删除 {len(self.confirmed)} 个预览，共 {self.cache_size}')
+            path=str(self.cache_root)
+            for i in range(0,len(path),36):
+                self.layout.label(text=path[i:i+36])
+            self.layout.label(text='仅检查当前工程。共用此目录时请先确认其他工程没有引用。')
+            self.layout.label(text='保留正式烘焙、序列目录与无法确认归属的文件。')
     def execute(self,context):
         t=time.perf_counter()
         try:
             if context.window:context.window.cursor_modal_set('WAIT')
-            result=run(context,self.action)
+            result=run(context,self.action,confirmed=getattr(self,'confirmed',None))
             self.report({'INFO'},result+'  %.2f s'%(time.perf_counter()-t))
             return {'FINISHED'}
         except Exception as e:
@@ -807,6 +840,25 @@ def cloud_status(sc,ob):
     if p.painted!=paint_signature(p):return '请点击更新配色','INFO'
     return ('预览  ' if p.stage=='PREVIEW' else '已烘焙  ')+p.label,'NONE'
 
+class AC_MT_devices(bpy.types.Menu):
+    bl_idname = 'AC_MT_devices'
+    bl_label = '选择造云设备'
+
+    def draw(self, context):
+        index = context.scene.ac_device_index
+        try:
+            names = device.adapters()
+        except (OSError, AttributeError, RuntimeError):
+            names = []
+        if not names:
+            self.layout.label(text='未找到 CUDA 设备',icon='ERROR')
+        for i, name in enumerate(names or ['默认设备']):
+            op = self.layout.operator('wm.context_set_int', text=f'{i} · {name}',
+                                      icon='CHECKMARK' if i == index else 'NONE')
+            op.data_path = 'scene.ac_device_index'
+            op.value = i
+
+
 class AC_PT_main(bpy.types.Panel):
     bl_label=bl_info['name']
     bl_idname='AC_PT_main'
@@ -818,11 +870,13 @@ class AC_PT_main(bpy.types.Panel):
     def draw(self,context):
         lay=self.layout
         sc=context.scene;ob=cloud(context);p=ob.ac_cloud if ob else sc.ac_cloud
-        lay.label(text=device.monitor.sample(),icon='MEMORY')
+        lay.label(text=device.monitor.sample(sc.ac_device_index),icon='MEMORY')
         if sequence.job.active:
             lay.progress(factor=sequence.job.fraction,type='BAR',text=sequence.job.status)
             btn(lay,'SEQ_CANCEL','取消校验' if sequence.job.loading else '取消烘焙 · 保留已完成帧','CANCEL')
             return
+        model = device.monitor.name.removeprefix('NVIDIA ').removeprefix('GeForce ')
+        lay.menu('AC_MT_devices',text=f"CUDA {sc.ac_device_index} · {model or '选择造云设备'}")
         ee=sc.render.engine=='BLENDER_EEVEE'
         row=lay.row(align=True)
         btn(row,'EEVEE','EEVEE',active=ee)
@@ -983,6 +1037,8 @@ class AC_PT_main(bpy.types.Panel):
             btn(row,'CACHE_CLEAN','清理预览缓存','TRASH')
             btn(row,'CACHE_OPEN','','FILE_FOLDER')
 
+        handoff.draw(lay,sc,btn)
+        batch.draw(lay,sc,btn)
         # Bottom collapsible Cloud Sea Generator (always available even with no cloud selected).
         sp=sc.ac_cloud
         sea_box=lay.box()
@@ -1006,11 +1062,13 @@ class AC_PT_main(bpy.types.Panel):
             btn(row,'SEA_GENERATE','生成云海','OUTLINER_OB_VOLUME')
             btn(row,'SEA_CLEAR','清空全部层','TRASH')
 
-classes=(weather.AC_Region,AC_BoolItem,AC_Settings,AC_OT_action,AC_PT_main)
+classes=(weather.AC_Region,AC_BoolItem,AC_Settings,AC_OT_action,AC_MT_devices,AC_PT_main,*art_recipe.classes)
 def register():
     load_icons()
     for c in classes:bpy.utils.register_class(c)
     bpy.types.Scene.ac_cloud=Pointer(type=AC_Settings)
+    bpy.types.Scene.ac_device_index=Int(name='CUDA 设备索引',min=0,default=0,options=set(),
+        description='用于本场景的云预览与烘焙。0 为第一块 CUDA 设备，不更改渲染设备',update=live.device_changed)
     bpy.types.Object.ac_cloud=Pointer(type=AC_Settings)
     bpy.types.Scene.ac_sun=Pointer(name='太阳灯',type=bpy.types.Object,poll=sun_filter)
     bpy.types.Scene.ac_live=Bool(name='实时预览',description='编辑选中云或控制球后，短暂停顿即自动更新。高精度烘焙仍需手动执行',default=True)
@@ -1025,6 +1083,9 @@ def register():
     bpy.types.Scene.ac_look_selection=Bool(name='预设与开关作用于选中云',default=False,
         description='点击天光预设或开关时一并处理所选云，跳过锁定光照的目标。滑块仅调整当前云')
     bpy.types.Scene.ac_cache_summary=String(name='缓存摘要',default='')
+    bpy.types.Scene.ac_handoff_folder=String(name='交接目标上级目录',subtype='DIR_PATH',options={'SKIP_SAVE','PATH_SUPPORTS_BLEND_RELATIVE'})
+    bpy.types.Scene.ac_handoff_summary=String(name='交接检查',options={'SKIP_SAVE'})
+    batch.register()
     live.register()
     sequence.register()
 def unregister():
@@ -1032,6 +1093,9 @@ def unregister():
     sequence.unregister()
     device.monitor.close()
     live.unregister()
+    del bpy.types.Scene.ac_device_index
+    batch.unregister()
+    del bpy.types.Scene.ac_handoff_folder,bpy.types.Scene.ac_handoff_summary
     del bpy.types.Scene.ac_look_selection
     del bpy.types.Scene.ac_open_bool,bpy.types.Scene.ac_open_cache,bpy.types.Scene.ac_open_sea,bpy.types.Scene.ac_cache_summary
     del bpy.types.Scene.ac_adaptive,bpy.types.Scene.ac_refine,bpy.types.Scene.ac_hide_source

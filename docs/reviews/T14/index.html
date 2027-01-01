@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>T14　共享太阳灯优化复测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f7;color:#16334b;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1120px,94vw);margin:2em auto 5em}header{padding:2.4em;background:#102c44;color:white;border-radius:16px}
+header p{margin:.4em auto 0;color:#c0d6e6}h1{font-size:clamp(22px,3vw,36px);letter-spacing:.04em;line-height:1.35;margin:.4em 0}
+h2{font-size:21px;margin:1.4em 0 .4em}header small{color:#8ce2d4;letter-spacing:.12em}
+nav{margin:1.3em 0;display:flex;flex-wrap:wrap;gap:1em}a{color:#036672;text-underline-offset:.25em}
+.note{font-size:14px;color:#455f72}section{background:white;border-radius:14px;padding:1em 1.6em;margin:1em 0}
+section h2{margin-top:0}table{font-variant-numeric:tabular-nums;font-size:15px;width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:12px 9px;text-align:right;border-bottom:1px solid #dfebed}th:first-child,td:first-child{text-align:left}
+thead{color:#4a677a;font-size:14px}.bar{width:28%}.track{height:14px;background:#f1f5f7;border-radius:3px;overflow:hidden}
+.track i{display:block;background:#aad6e2;height:100%;position:relative}.track b{display:block;background:#0b7c83;height:100%}
+.key{display:inline-block;width:18px;height:10px;margin:0 4px 0 16px}.wrap{overflow-x:auto}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+figure{margin:0}figcaption{font-size:14px;margin-bottom:8px;color:#455f72}img{width:100%;border-radius:7px;display:block}
+summary{cursor:pointer;font-weight:600;padding-bottom:12px}details+details{margin-top:12px;border-top:1px solid #dfebed;padding-top:12px}
+.report>input{accent-color:#0b7c83}.report>label{cursor:pointer;padding:5px 18px 5px 3px}
+#hit:checked~.cold,#cold:checked~.hit{display:none}.positive{color:#0b7762}code{overflow-wrap:anywhere;font-size:12px}
+@media(max-width:740px){main{margin-top:1em}header,section{padding:1em}.bar{display:none}.gallery{grid-template-columns:1fr}td,th{padding:8px 5px}}
+</style><main><header><small>RE-CLOUD　/　1.8.0　·　160 次计时</small>
+<h1>T14　共享太阳灯优化复测</h1><p>Blender 5.3.1　·　NVIDIA GeForce RTX 4060　·　驱动 617.14</p>
+<p>预热一组后，各场景用相同输入测量 20 组冷启动和命中缓存。</p></header>
+<nav><a href="summary.json">汇总与配置</a><a href="trials.csv">逐轮耗时 CSV</a><a href="memory.csv.gz">显存原始采样</a>
+<a href="proof.json">图像与机位</a><a href="comparison.json">同机对照</a><a href="blocks.json">交叉复测</a><a href="blocks.csv">交替测量 CSV</a></nav>
+<section class="report"><h2>从操作到可读取新网格</h2>
+<input type="radio" name="mode" id="cold" checked><label for="cold">冷启动</label>
+<input type="radio" name="mode" id="hit"><label for="hit">命中缓存</label>
+<span class="note">用时单位为毫秒 <i class="key" style="background:#0b7c83"></i>中位数
+<i class="key" style="background:#aad6e2"></i>P95</span>
+<div class="cold wrap"><table><thead><tr><th>场景</th><th>首次中位</th><th>首次 P95</th>
+<th class="bar">稳定用时</th><th>稳定中位</th><th>稳定 P95</th><th>稳定 P95 变化</th><th>复用</th><th>整卡峰值</th>
+</tr></thead><tbody><tr><th>单朵云</th>
+<td>469.0</td><td>470.7</td>
+<td class="bar"><div class="track"><i style="width:15.357%"><b style="width:99.642%"></b></i></div></td>
+<td>469.0</td><td><strong>470.7</strong></td><td class="positive">-23.8%</td>
+<td>0 / 1</td><td>2,279</td></tr><tr><th>16 实例</th>
+<td>592.2</td><td>724.8</td>
+<td class="bar"><div class="track"><i style="width:55.653%"><b style="width:90.317%"></b></i></div></td>
+<td>1,540.4</td><td><strong>1,705.6</strong></td><td class="positive">-52.4%</td>
+<td>15 / 16</td><td>3,560</td></tr><tr><th>30 朵云海</th>
+<td>820.9</td><td>871.9</td>
+<td class="bar"><div class="track"><i style="width:100.000%"><b style="width:89.384%"></b></i></div></td>
+<td>2,739.4</td><td><strong>3,064.7</strong></td><td class="positive">-52.4%</td>
+<td>0 / 30</td><td>4,923</td></tr><tr><th>48 帧序列</th>
+<td>1,774.4</td><td>1,882.3</td>
+<td class="bar"><div class="track"><i style="width:61.417%"><b style="width:94.270%"></b></i></div></td>
+<td>1,774.4</td><td><strong>1,882.3</strong></td><td class="positive">-9.5%</td>
+<td>0 / 48</td><td>2,280</td></tr></tbody></table></div><div class="hit wrap"><table><thead><tr><th>场景</th><th>首次中位</th><th>首次 P95</th>
+<th class="bar">稳定用时</th><th>稳定中位</th><th>稳定 P95</th><th>稳定 P95 变化</th><th>复用</th><th>整卡峰值</th>
+</tr></thead><tbody><tr><th>单朵云</th>
+<td>43.3</td><td>43.9</td>
+<td class="bar"><div class="track"><i style="width:2.141%"><b style="width:98.582%"></b></i></div></td>
+<td>43.3</td><td><strong>43.9</strong></td><td class="positive">-4.3%</td>
+<td>1 / 1</td><td>2,279</td></tr><tr><th>16 实例</th>
+<td>278.3</td><td>291.4</td>
+<td class="bar"><div class="track"><i style="width:44.777%"><b style="width:97.041%"></b></i></div></td>
+<td>891.3</td><td><strong>918.5</strong></td><td class="positive">-58.7%</td>
+<td>16 / 16</td><td>3,560</td></tr><tr><th>30 朵云海</th>
+<td>511.5</td><td>529.7</td>
+<td class="bar"><div class="track"><i style="width:100.000%"><b style="width:79.821%"></b></i></div></td>
+<td>1,637.4</td><td><strong>2,051.3</strong></td><td class="positive">-52.0%</td>
+<td>30 / 30</td><td>4,923</td></tr><tr><th>48 帧序列</th>
+<td>236.2</td><td>242.2</td>
+<td class="bar"><div class="track"><i style="width:11.806%"><b style="width:97.551%"></b></i></div></td>
+<td>236.2</td><td><strong>242.2</strong></td><td class="positive">-39.5%</td>
+<td>48 / 48</td><td>2,196</td></tr></tbody></table></div>
+<p class="note">三种静态场景统一使用 160 体素，转动太阳灯后按插件返回的间隔轮询。首次指第一朵新云已挂接并刷新依赖图，稳定指所有目标已更新。48 帧序列使用 64 体素，完成后一次挂接。视口绘制与成图耗时另计。</p>
+<p class="note">复用列表示预览请求中的缓存命中数或序列的复用帧数。共享实例首次计算后，同轮其余请求也可以命中。
+显存单位为 MiB，按 20 毫秒间隔记录每轮计时窗口中整卡最高读数，包含背景应用，短暂峰值可能漏采。</p></section>
+<section><h2>原生画面对照</h2><p class="note">可展开各组并点击图片查看原图。Cycles CPU · 640 × 360 · 8 采样 · 种子 13。这些图只用于比较计时样本。</p>
+<details open><summary>单朵云　冷启动与命中图的 RGB 一致</summary><div class="gallery"><figure><figcaption>转灯前</figcaption><a href="single_initial.png" target="_blank"><img alt="单朵云 转灯前" src="single_initial.png" width="640"></a></figure><figure><figcaption>转灯后 · 冷启动</figcaption><a href="single_cold.png" target="_blank"><img alt="单朵云 转灯后 · 冷启动" src="single_cold.png" width="640"></a></figure><figure><figcaption>转灯后 · 命中缓存</figcaption><a href="single_hit.png" target="_blank"><img alt="单朵云 转灯后 · 命中缓存" src="single_hit.png" width="640"></a></figure></div></details><details open><summary>16 实例　冷启动与命中图的 RGB 一致</summary><div class="gallery"><figure><figcaption>转灯前</figcaption><a href="instances16_initial.png" target="_blank"><img alt="16 实例 转灯前" src="instances16_initial.png" width="640"></a></figure><figure><figcaption>转灯后 · 冷启动</figcaption><a href="instances16_cold.png" target="_blank"><img alt="16 实例 转灯后 · 冷启动" src="instances16_cold.png" width="640"></a></figure><figure><figcaption>转灯后 · 命中缓存</figcaption><a href="instances16_hit.png" target="_blank"><img alt="16 实例 转灯后 · 命中缓存" src="instances16_hit.png" width="640"></a></figure></div></details><details open><summary>30 朵云海　冷启动与命中图的 RGB 一致</summary><div class="gallery"><figure><figcaption>转灯前</figcaption><a href="sea30_initial.png" target="_blank"><img alt="30 朵云海 转灯前" src="sea30_initial.png" width="640"></a></figure><figure><figcaption>转灯后 · 冷启动</figcaption><a href="sea30_cold.png" target="_blank"><img alt="30 朵云海 转灯后 · 冷启动" src="sea30_cold.png" width="640"></a></figure><figure><figcaption>转灯后 · 命中缓存</figcaption><a href="sea30_hit.png" target="_blank"><img alt="30 朵云海 转灯后 · 命中缓存" src="sea30_hit.png" width="640"></a></figure></div></details><details open><summary>48 帧序列　三个帧位</summary><div class="gallery"><figure><figcaption>第 1 帧</figcaption><a href="sequence48_1.png" target="_blank"><img alt="48 帧序列 第 1 帧" src="sequence48_1.png" width="640"></a></figure><figure><figcaption>第 24 帧</figcaption><a href="sequence48_24.png" target="_blank"><img alt="48 帧序列 第 24 帧" src="sequence48_24.png" width="640"></a></figure><figure><figcaption>第 48 帧</figcaption><a href="sequence48_48.png" target="_blank"><img alt="48 帧序列 第 48 帧" src="sequence48_48.png" width="640"></a></figure></div></details></section><section><h2>16 实例 · 实体视口复验</h2>
+<p>独立窗口单次观察，首个与全部更新后的绘制时间分别为 803.4 和 1,928.8 毫秒。
+<a href="window.json">事件与网格记录</a>。此项单独计时，不计入表中分位数。</p>
+<a href="viewport.png"><img src="viewport.png" alt="实体视口中 16 朵体积云"></a></section><p class="note">re-cloud-1.8.0.zip　SHA-256 <code>f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8</code></p></main></html>

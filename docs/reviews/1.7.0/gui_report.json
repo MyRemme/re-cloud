@@ -1,0 +1,97 @@
+{
+  "archive": "re-cloud-1.7.0.zip",
+  "version": "1.7.0",
+  "sha256": "e9703961c97c6c99a22a9c3dee646e514679e78883709ce4b4ca87a3566d8155",
+  "files": 66,
+  "blender": "5.3.1",
+  "status": "PASS",
+  "runtime_version": [
+    1,
+    7,
+    0
+  ],
+  "actions": [
+    "NEW",
+    "ART_盛夏积云",
+    "SEQ_START",
+    "SEQ_START",
+    "SEQ_VERSIONS",
+    "SEQ_VERSION_d10afcecaeea6f87c943",
+    "SEQ_VERSIONS",
+    "HANDOFF_CHECK",
+    "HANDOFF_COPY"
+  ],
+  "jobs": [
+    {
+      "action": "SEQ_START",
+      "name": "d10afcecaeea6f87c943",
+      "frames": 5,
+      "hits": 0,
+      "status": "已载入 5 帧 · 复用 0 帧 · 0.4 MiB",
+      "timer": true
+    },
+    {
+      "action": "SEQ_START",
+      "name": "d10afcecaeea6f87c943_7c45f129",
+      "frames": 5,
+      "hits": 0,
+      "status": "已载入 5 帧 · 复用 0 帧 · 0.4 MiB",
+      "timer": true
+    },
+    {
+      "action": "SEQ_VERSION_d10afcecaeea6f87c943",
+      "name": "d10afcecaeea6f87c943",
+      "frames": 5,
+      "hits": 5,
+      "status": "已载入 5 帧 · 复用 5 帧 · 0.4 MiB",
+      "timer": true
+    }
+  ],
+  "current_versions": [
+    "d10afcecaeea6f87c943_7c45f129",
+    "d10afcecaeea6f87c943"
+  ],
+  "test_expanded": true,
+  "draw_calls": 4,
+  "panel": "re-cloud",
+  "resolution": 64,
+  "sample": "FIXED",
+  "art": "盛夏积云",
+  "cache": "验收缓存",
+  "shading": "SOLID",
+  "check": [
+    "1 朵云 · 6 个文件 · 361.5 KB",
+    "外部文件 6 · 缺失 0",
+    "releases\\qa17\\ui\\run-57e19691\\tmpvjmc2ja6\\验收缓存\\Sequences\\d10afcecaeea6f87c943"
+  ],
+  "ui_actions": [
+    "SEQ_VERSIONS",
+    "SEQ_VERSION_d10afcecaeea6f87c943",
+    "SEQ_VERSION_d10afcecaeea6f87c943_7c45f129",
+    "HANDOFF_CHECK",
+    "HANDOFF_COPY"
+  ],
+  "screenshot_sha256": "bb556ce542959d03ce4927b26d0142a1cb230ce563a00adf71ccee6632833c50",
+  "handoff": "sample",
+  "exported": "re-cloud-20270101-123756",
+  "source_sha256": {
+    "Cloud_00001.vdb": "fa11ecbdd9595f91b1b4245bc2300928027e49f749f14f18a3c8ba5a1a918f25",
+    "Cloud_00002.vdb": "069ae15b5de6745b02873595a5027e50acdccc18f2dbcd4f1967275d7de4d01e",
+    "Cloud_00003.vdb": "b642fd3acd64fcaf64f51a29fb610026137b73791bcedfab24f474b8b05fae47",
+    "Cloud_00004.vdb": "d751600257e5906b3fc6b511aebd4186b628f06cd3aa545e26f424d011c2e46d",
+    "Cloud_00005.vdb": "c2f30de32abc9bd4976e1feb9b718e8ad152f81cd5f235cb69146f6703832731",
+    "sequence.json": "16db72720c8ae0815638887e5b015c42973e6a5b672690ed6246a430c63e63ae"
+  },
+  "source_unchanged": true,
+  "native": {
+    "frames": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "without_addon": true,
+    "relative_path": "//CloudBakes\\Sequences\\0000_d10afcecaeea6f87c943\\Cloud_00001.vdb"
+  }
+}

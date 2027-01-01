@@ -1,0 +1,339 @@
+{
+  "archive": "re-cloud-1.6.3.zip",
+  "version": "1.6.3",
+  "sha256": "6c19c1d29db04adf3d0f68fdad5a1cc2938278b6673395e09eaf10cfedfacfe9",
+  "files": 63,
+  "studies": {
+    "Ember": {
+      "rebuilt_reference": {
+        "before": {
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        }
+      },
+      "matching_vdb_names": true,
+      "byte_identical_to_old_vdb": false,
+      "current_vdb_unchanged": true,
+      "locked_shot": true,
+      "box_xyxy": [
+        520,
+        375,
+        720,
+        520
+      ],
+      "diagonal_rms_8bit": {
+        "s128_t1_d64": 1.06311,
+        "s16_t2_d64": 2.23989,
+        "s256_t1_d64": 1.04871,
+        "showcase_s256_t1_d64": 1.04871
+      },
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 256,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "1"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Ember_EEVEE_before.png",
+          "sha256": "390d90964bfbd529e74d1ed5942be1f8f4ca6c200cf17b0e25ee2cc9632c422f",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "repeat": {
+          "image": "Ember_EEVEE_repeat.png",
+          "sha256": "6dffaf88be6818a5f7031a973e0dff408353a91a2b39fad711281cd41b2f549e",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "image": "Ember_EEVEE_after.png",
+          "sha256": "31c4707e4b44e39d7ccacc7c6b40b81fb9af403d12ab6ada644b3470c80581df",
+          "pixels_changed": 531151,
+          "max_8bit": 123,
+          "mean_8bit": 22.5850734
+        },
+        "fast": {
+          "image": "Ember_EEVEE_fast.png",
+          "sha256": "09c5ad045f1bbb2975b7c943ac9786ce3c905d0f46b4af6f1def21b27ec36a97",
+          "pixels_changed": 532152,
+          "max_8bit": 75,
+          "mean_8bit": 20.6654673
+        },
+        "restored": {
+          "image": "Ember_EEVEE_restored.png",
+          "sha256": "3f28751503b8b437bed35dbc956415083ff7ecf0a7bc16bf2a17a962403d1875",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        }
+      }
+    },
+    "Azure": {
+      "rebuilt_reference": {
+        "before": {
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        }
+      },
+      "matching_vdb_names": true,
+      "byte_identical_to_old_vdb": false,
+      "current_vdb_unchanged": true,
+      "locked_shot": true,
+      "box_xyxy": [
+        20,
+        480,
+        220,
+        660
+      ],
+      "diagonal_rms_8bit": {
+        "s128_t1_d64": 1.82061,
+        "s16_t2_d64": 2.69574,
+        "s64_t1_d64": 1.97539,
+        "s64_t2_d64": 1.22833,
+        "showcase_s256_t1_d64": 1.79196
+      },
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 256,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "1"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Azure_EEVEE_before.png",
+          "sha256": "7730b4f4087938a9e5f7d01eb64c51dff5a3db805dceb18168a2196a2a350b75",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "repeat": {
+          "image": "Azure_EEVEE_repeat.png",
+          "sha256": "3fe54ec85035d0181b2eebb327875f7e6361ee894de2bc2ff6d5b3dcf7ed0d7d",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "image": "Azure_EEVEE_after.png",
+          "sha256": "b28c2cf2b6db450b485619b10394b74164f1067e84ac6fae2ec6fb47c178c67c",
+          "pixels_changed": 514303,
+          "max_8bit": 141,
+          "mean_8bit": 18.1170313
+        },
+        "fast": {
+          "image": "Azure_EEVEE_fast.png",
+          "sha256": "f2f183f513cabd756ff5b7db5862c8443173c3e7f9c424d9528e776119b4ee0b",
+          "pixels_changed": 512179,
+          "max_8bit": 74,
+          "mean_8bit": 12.6927499
+        },
+        "restored": {
+          "image": "Azure_EEVEE_restored.png",
+          "sha256": "92ef0ca94442f0763cb3cac5de177a676bb5ab5df3dae156bce9c2cee0485e6b",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        }
+      }
+    },
+    "Lilac": {
+      "rebuilt_reference": {
+        "before": {
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        }
+      },
+      "matching_vdb_names": true,
+      "byte_identical_to_old_vdb": false,
+      "current_vdb_unchanged": true,
+      "locked_shot": true,
+      "box_xyxy": [
+        640,
+        550,
+        880,
+        650
+      ],
+      "diagonal_rms_8bit": {
+        "s16_t2_d64": 2.56088,
+        "showcase_s256_t1_d64": 1.64784
+      },
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 256,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "1"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Lilac_EEVEE_before.png",
+          "sha256": "c2790ac6331e528e27fed623f30dee39ce723e954bada84edabeb45fe5a8a6ad",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "repeat": {
+          "image": "Lilac_EEVEE_repeat.png",
+          "sha256": "309a8db761707dab20915061106ff048bbef263f25f5cbcc2e24626e4eb42f8c",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "image": "Lilac_EEVEE_after.png",
+          "sha256": "c33fab6c78860fc00e8bc23551d2bf048f8c8e7ed364f07f3e17970bd86e35dc",
+          "pixels_changed": 593154,
+          "max_8bit": 86,
+          "mean_8bit": 25.2566848
+        },
+        "fast": {
+          "image": "Lilac_EEVEE_fast.png",
+          "sha256": "1ca8ea47055f043906d0ecfeb234b23ace9055266b4c4d56331aeeb0b0fecf83",
+          "pixels_changed": 592883,
+          "max_8bit": 82,
+          "mean_8bit": 28.2827347
+        },
+        "restored": {
+          "image": "Lilac_EEVEE_restored.png",
+          "sha256": "9fe51c0942ac45372056cc5aeac90b103053f128e709bde4ea38239bb8558778",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        }
+      }
+    },
+    "Jade": {
+      "rebuilt_reference": {
+        "before": {
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        }
+      },
+      "matching_vdb_names": true,
+      "byte_identical_to_old_vdb": false,
+      "current_vdb_unchanged": true,
+      "locked_shot": true,
+      "box_xyxy": [
+        770,
+        535,
+        1010,
+        675
+      ],
+      "diagonal_rms_8bit": {
+        "s16_t2_d64": 1.72242,
+        "showcase_s256_t1_d64": 0.58874
+      },
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 256,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "1"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Jade_EEVEE_before.png",
+          "sha256": "300593a66fb654e3f2bb25dbc0c20860393941f1c9030b8f2fac84a09657bd33",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "repeat": {
+          "image": "Jade_EEVEE_repeat.png",
+          "sha256": "fe6adb955abec03b9a4cc482ddb7d25548db928594dc97d19009a85b593cbc63",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        },
+        "after": {
+          "image": "Jade_EEVEE_after.png",
+          "sha256": "a6757daad2816dd9fc39c3886798f40367e6f95dfb984eace8b3df92f0cbb314",
+          "pixels_changed": 619182,
+          "max_8bit": 142,
+          "mean_8bit": 15.377117
+        },
+        "fast": {
+          "image": "Jade_EEVEE_fast.png",
+          "sha256": "348264b42cf1d9df45799449e06da798830d70c4db312d0ce3fe44874fc041e6",
+          "pixels_changed": 619626,
+          "max_8bit": 56,
+          "mean_8bit": 14.5908163
+        },
+        "restored": {
+          "image": "Jade_EEVEE_restored.png",
+          "sha256": "e4e46a95e8963d95bbaed28ced64359ac62b68714b996e7ad8a4f944a25c9b8c",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0
+        }
+      }
+    }
+  },
+  "status": "PASS",
+  "note": "The rebuilt VDB containers differ from the older set. Matched 16-sample before/after renders are identical in RGB. VDB SHA-256s are constant across this rerun. Diagonal band RMS includes natural detail and is supplementary to visual review."
+}

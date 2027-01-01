@@ -210,15 +210,19 @@ def run(tmp):
 
     previews=tmp/'cache'
     previews.mkdir()
-    first=previews/'Preview_shot_0001.vdb'
-    second=previews/'Preview_shot_0002.vdb'
-    stale=previews/'Preview_free.vdb'
-    for file in (first,second,stale):file.touch()
+    sample=next(tmp.glob('Preview_*.vdb'))
+    first=previews/(sample.stem+'_00000001.vdb')
+    second=previews/(sample.stem+'_00000002.vdb')
+    stale=previews/sample.name
+    for file in (first,second,stale):shutil.copyfile(sample,file)
+    unknown=previews/'Preview_free.vdb'
+    if a.bl_info['version']>=(1,6,2):unknown.touch()
     blend=SimpleNamespace(volumes=[SimpleNamespace(filepath='//cache/'+first.name,is_sequence=True)],
                           filepath=str(tmp/'example.blend'))
     assert a.cache_mgr.scan_cache(previews,blend)['unreferenced_preview_count']==1
     assert a.cache_mgr.clean_unused_previews(previews,blend)['deleted']==1
     assert first.exists() and second.exists() and not stale.exists()
+    if a.bl_info['version']>=(1,6,2):assert unknown.exists()
     passed('protect_numbered_previews')
 
 a.register()

@@ -1,4 +1,5 @@
 """Artist controls. Only plain Python values cross the worker boundary."""
+from contextlib import ExitStack
 import math, random, json
 import bpy
 from bpy.props import (FloatProperty as F, FloatVectorProperty as Vec, IntProperty as I,
@@ -72,6 +73,7 @@ def properties(table,profiles):
         resume=B(name='校验并跳过已有帧',default=True),
         art=Enum(name='艺术配方',items=items(ART)),category=Enum(name='分类',items=items(('全部','收藏','积云','云海','云带'))),
         query=S(name='搜索'),favorites=S(),clipboard=S(options={'SKIP_SAVE'}),
+        held_palette=S(options={'HIDDEN'}),
         lock_shape=B(name='锁定造型'),lock_noise=B(name='锁定噪声'),lock_light=B(name='锁定光照'),lock_wind=B(name='锁定动态'),
         sea_distribution=Enum(name='分布',items=items(('自由','曲线','地表','区域'))),sea_path=obj('引导对象'),
         sea_spread=F(name='路径散布',default=3,min=0,max=200),sea_layer=I(name='图层',min=1,max=32,default=1),
@@ -209,14 +211,144 @@ def paste(p,values):
             if k in values and not (k in ('profile','width','depth','height') and (p.outline or p.edited)):
                 setattr(p,k,values[k])
 
+def _value(p, key):
+    value = getattr(p, key)
+    return tuple(value) if getattr(p.bl_rna.properties[key], 'is_array', False) else value
+
+
+def _release_stage(owner):
+    clear_graph(owner.ac_cloud)
+    bpy.data.objects.remove(owner, do_unlink=False)
+
+
+def _stage_shader(tx, prepared, ob, candidate):
+    from . import atmosphere, material, paint_signature
+    if not ob or candidate.lock_light:
+        return None
+    mat = ob.active_material
+    enabled = bool(atmosphere.signature(candidate))
+    nodes = atmosphere._validate(ob, enabled, allow_recovery=False)
+    if bool(nodes) != bool(mat.get(atmosphere.MARKER)):
+        raise ValueError('天光云影标记与材质节点不一致')
+    if candidate.light_mode != 'BAKED' and not mat.node_tree.nodes.get('AC ModeMix'):
+        raise ValueError('请先更新旧云的混合光照材质')
+    token = paint_signature(candidate)
+    palette = material._resolve_palette(candidate)
+    applied = ob.ac_cloud.held_palette or material._resolve_palette(ob.ac_cloud)
+    changed_palette = palette != applied
+    if candidate.painted == token and not changed_palette and enabled == bool(nodes):
+        return None
+    # Keep user wiring, including the original color input underneath a look.
+    # Share copies only when the same original shader needs the same edits.
+    key = (mat, token, palette, candidate.painted, changed_palette)
+    if key not in prepared:
+        local = mat.copy()
+        tx.callback(bpy.data.materials.remove, local)
+        if changed_palette:
+            material.paint(local, candidate)
+        else:
+            material.refresh(local, candidate)
+        local['ac_recipe_copy'] = True
+        prepared[key] = local
+    candidate.painted = token
+    return prepared[key]
+
+
+def _prepare(stage, tx, prepared, ob, p, data, art):
+    # Use the real RNA field types, precision and range checks, without
+    # disturbing the target or releasing its original curve datablock.
+    owner = bpy.data.objects.new('.re-cloud staging', None)
+    stage.callback(_release_stage, owner)
+    candidate = owner.ac_cloud
+    groups = group_fields()
+    keys = []
+    for group, fields in groups.items():
+        locked = getattr(p, 'lock_'+group)
+        setattr(candidate, 'lock_'+group, locked)
+        for k in fields:
+            setattr(candidate, k, _value(p, k))
+        if not locked:
+            keys.extend(fields)
+    candidate.outline, candidate.edited = p.outline, p.edited
+    candidate.painted = p.painted
+    if art:
+        candidate.art = art
+        apply_art(candidate)
+        keys.append('art')
+    else:
+        paste(candidate, data)
+    if not candidate.lock_wind:
+        keys.append('curve_tree')
+    # A locked light can retain the original AUTO shader while its profile
+    # changes. Remember the applied palette until the first unlocked sync.
+    if ob and (p.held_palette or (candidate.lock_light and p.palette == 'AUTO')):
+        from .material import _resolve_palette
+        applied = p.held_palette or _resolve_palette(p)
+        if candidate.lock_light and applied != _resolve_palette(candidate):
+            candidate.held_palette = applied
+        keys.append('held_palette')
+    shader = _stage_shader(tx, prepared, ob, candidate)
+    if shader:
+        keys.append('painted')
+    return ob, p, {k: _value(candidate, k) for k in keys}, shader
+
+
+def _commit(tx, ob, p, values, shader):
+    for key, value in values.items():
+        old = _value(p, key)
+        if old == value:
+            continue
+        if p.is_property_set(key):
+            tx.callback(setattr, p, key, old)
+        else:
+            tx.callback(p.property_unset, key)
+        setattr(p, key, value)
+    if shader:
+        slot = ob.material_slots[ob.active_material_index]
+        if slot.link == 'DATA' and ob.data.users > 1:
+            tx.callback(setattr, slot, 'link', 'DATA')
+            slot.link = 'OBJECT'
+        tx.callback(setattr, slot, 'material', slot.material)
+        slot.material = shader
+        tx.callback(setattr, ob, 'visible_shadow', ob.visible_shadow)
+        ob.visible_shadow = p.light_mode != 'BAKED'
+
+
+def _apply_targets(ctx, targets, *, data=None, art=None):
+    prepared, plans = {}, []
+    old_trees, old_materials = set(), set()
+    with ExitStack() as stage, ExitStack() as tx:
+        for ob in targets:
+            owner = ob or ctx.scene
+            if owner.library or (ob and ob.data.library):
+                raise ValueError('请先本地化云对象或场景')
+            p = owner.ac_cloud
+            try:
+                plan = _prepare(stage, tx, prepared, ob, p, data, art)
+            except (ValueError, TypeError, RuntimeError) as exc:
+                raise ValueError(f'「{owner.name}」无法应用配方 · {exc}') from exc
+            plans.append(plan)
+            if p.curve_tree and not p.lock_wind:
+                old_trees.add(p.curve_tree)
+            if plan[3] and ob.active_material.get('ac_recipe_copy'):
+                old_materials.add(ob.active_material)
+        for plan in plans:
+            _commit(tx, *plan)
+        tx.pop_all()
+    # No earlier removal is safe. A later target can still fail to bind.
+    for tree in old_trees:
+        if not tree.users and not tree.library and tree.get('ac_height_curves'):
+            bpy.data.node_groups.remove(tree, do_unlink=False)
+    for mat in old_materials:
+        if not mat.users and not mat.library:
+            bpy.data.materials.remove(mat, do_unlink=False)
+
+
 def action(ctx,ob,p,code):
-    from . import repaint
     sc=ctx.scene
     sp=sc.ac_cloud
     if code.startswith('ART_'):
-        p.art=code[4:]
-        apply_art(p)
-        if ob:repaint(ob)
+        _apply_targets(ctx, [ob], art=code[4:])
         return p.art
     if code=='FX_FAV':
         fav=set(sp.favorites.split('|'))-{''}
@@ -233,9 +365,7 @@ def action(ctx,ob,p,code):
         targets=[o for o in ctx.selected_objects if o!=ob and o.type=='VOLUME' and o.ac_cloud.is_cloud
                  and not o.library and not o.data.library and not o.data.is_sequence] if batch else [ob]
         if not targets:raise ValueError('请加选要同步的静态云')
-        for dst in targets:
-            paste(dst.ac_cloud if dst else p,data)
-            if dst:repaint(dst)
+        _apply_targets(ctx, targets, data=data)
         return f'已同步 {len(targets)} 组参数，选中后刷新体积'
     if code=='FX_DICE':
         if not p.lock_shape:
@@ -400,6 +530,8 @@ def draw_weather(lay,p,ob,btn):
             btn(row,'SEQ_START','烘焙序列','RENDER_ANIMATION')
             btn(row,'SEQ_LOAD','校验载入','IMPORT')
             if ob.data.is_sequence:btn(box,'PREVIEW','返回单帧编辑')
+            from . import versions
+            versions.draw(box,ob,btn)
         if sequence.job.status:box.label(text=sequence.job.status)
 
 def draw_sea(box,p,btn):

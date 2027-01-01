@@ -1,0 +1,212 @@
+{
+  "status": "PASS",
+  "package": {
+    "archive": "re-cloud-1.9.0.zip",
+    "version": "1.9.0",
+    "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+    "files": 68
+  },
+  "tests": {
+    "batch": {
+      "status": "PASS",
+      "blender": "5.3.1",
+      "sample": "sample",
+      "shots": [
+        {
+          "name": "01 晨光",
+          "project": "Shot_001.blend",
+          "count": 2,
+          "files": 7,
+          "frames": [
+            7,
+            9,
+            11
+          ],
+          "fps": 30,
+          "fps_base": 1.001,
+          "lens": 38.0,
+          "sheared_camera": false,
+          "without_addon": true,
+          "linked_libraries": 0
+        },
+        {
+          "name": "02 远景",
+          "project": "Shot_002.blend",
+          "count": 3,
+          "files": 7,
+          "frames": [
+            8,
+            9,
+            10
+          ],
+          "fps": 25,
+          "fps_base": 1.0,
+          "lens": 58.0,
+          "sheared_camera": true,
+          "without_addon": true,
+          "linked_libraries": 0
+        }
+      ],
+      "bytes": 5728956,
+      "copied": 6,
+      "reused": 2,
+      "interrupted_after": 2,
+      "unique_files": 8,
+      "shared_files": 6,
+      "saved_bytes": 355144,
+      "source_unchanged": true,
+      "outside_scene_excluded": true,
+      "interrupted_second_shot": true,
+      "same_name_slots_isolated": true,
+      "corrupted_partial_repaired": true,
+      "changed_plan_rejected": true,
+      "foreign_partial_protected": true,
+      "rejected": [
+        "empty_directory",
+        "existing_files",
+        "missing",
+        "same_size_damage",
+        "completed_batch",
+        "completed_as_partial",
+        "different_destination",
+        "unknown_status",
+        "locked_batch"
+      ],
+      "package": {
+        "archive": "re-cloud-1.9.0.zip",
+        "version": "1.9.0",
+        "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+        "files": 68
+      }
+    },
+    "device": {
+      "status": "PASS",
+      "blender": "5.3.1",
+      "cuda_count": 1,
+      "physical": [
+        {
+          "index": 0,
+          "model": "NVIDIA GeForce RTX 4060",
+          "panel": "GPU 0 · 显存 1.6 / 8.0 GiB",
+          "sync": [
+            0,
+            0
+          ],
+          "preview_still_frames": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cached_preview": true,
+          "verified_frames": 3
+        }
+      ],
+      "missing": {
+        "index": 1,
+        "sync_rejected": true,
+        "live_rejected": true,
+        "still_rejected": true,
+        "sequence_rejected": true
+      },
+      "simulated": {
+        "reversed_nvml": true,
+        "pci_error": true,
+        "invalid_rejected": true,
+        "retained": [
+          41,
+          41,
+          41
+        ],
+        "released": [
+          41,
+          41,
+          41
+        ]
+      },
+      "switches": {
+        "process_indices": [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "stale_attached": false,
+        "round_trip_discarded": true,
+        "same_index_preserved": true
+      }
+    },
+    "recipe": {
+      "status": "PASS",
+      "blender": "5.3.1",
+      "legacy_sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+      "version": [
+        1,
+        9,
+        0
+      ],
+      "look_fields": 11,
+      "layer_fields": 24,
+      "legacy_unchanged": true,
+      "locks": true,
+      "shared_isolation": true,
+      "grid_refresh": true,
+      "marker_check": true,
+      "rollback": true,
+      "round_trip": true,
+      "undo": "UNDO operator flag checked. Real undo/redo requires the GUI trial.",
+      "archive_sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b"
+    },
+    "undo": {
+      "archive": "re-cloud-1.9.0.zip",
+      "version": "1.9.0",
+      "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+      "files": 68,
+      "blender": "5.3.1",
+      "status": "PASS",
+      "trials": {
+        "LOOK": {
+          "file": "光色.json",
+          "sha256": "16a6d6775a1dd6661fa28bd68783edf877fff42d3b19ccc404a7771c7dee5767",
+          "before": "97bee8ca05c64f50f6a3e1fdbd88f07eac2965e6458d139b276fb3ccb86d51b6",
+          "applied": "878193295ad691192c8a971e9ec5259fc24d569a85c94aa442a7b02eff338461",
+          "undo": "97bee8ca05c64f50f6a3e1fdbd88f07eac2965e6458d139b276fb3ccb86d51b6",
+          "redo": "878193295ad691192c8a971e9ec5259fc24d569a85c94aa442a7b02eff338461"
+        },
+        "LAYER": {
+          "file": "图层.json",
+          "sha256": "b233b150cc9be149dc3b28f53110a7445f792cb00fbbe15ed8e3edbee84661c3",
+          "before": "878193295ad691192c8a971e9ec5259fc24d569a85c94aa442a7b02eff338461",
+          "applied": "0b1da19daccc0798ebe13759f261e4f91fca2fe3030002b579397b254b003f49",
+          "undo": "878193295ad691192c8a971e9ec5259fc24d569a85c94aa442a7b02eff338461",
+          "redo": "0b1da19daccc0798ebe13759f261e4f91fca2fe3030002b579397b254b003f49"
+        }
+      },
+      "draw_calls": 6,
+      "test_expanded": true,
+      "panel_id": "AC_PT_recipe",
+      "fixture": "1.8.1 synthetic VDB",
+      "panel": "re-cloud",
+      "screenshot_sha256": "063f4d79712fb6e5d564d4515f7318777c612fc16e11fd6fde4a907aed5a46d5",
+      "legacy_sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+      "original_files": {
+        "旧工程.blend": [
+          1798785054393886800,
+          "995518896e78862f8388eda2d60ceb7f49332f8e39a5c2d35d8dba28d3599876"
+        ],
+        "缓存.vdb": [
+          1798785054383565700,
+          "b802015cb5515a976b8f427e8d6f7673884be9b6079aac50d19dc18a76d4340d"
+        ]
+      },
+      "legacy_unchanged": true
+    }
+  },
+  "blender": "5.3.1",
+  "receiver": {
+    "files": 10,
+    "cache_bytes": 5728956
+  }
+}

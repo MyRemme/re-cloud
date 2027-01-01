@@ -74,6 +74,8 @@ def _set_input(node, key, value):
 def paint(mat, p):
     if not mat or not mat.node_tree:
         return
+    # Reject ambiguous effect nodes before touching the artist's ramp or mode.
+    atmosphere.paint(mat, p)
     nodes = mat.node_tree.nodes
     palette = _resolve_palette(p)
     p_gain = float(getattr(p, 'gain', 1.0))
@@ -111,7 +113,9 @@ def paint(mat, p):
     mix = nodes.get('AC ModeMix')
     if mix is not None:
         mix.inputs[0].default_value = phys_weight
-    atmosphere.paint(mat, p)
+    # A full paint (also after a bake) consumes any deferred AUTO change.
+    if getattr(p, 'held_palette', ''):
+        p.property_unset('held_palette')
 
 
 def refresh(mat, p):

@@ -11,28 +11,46 @@ from types import SimpleNamespace
 
 import bpy
 
-from . import engine, geometry, live, sampling, take, weather
+from . import engine, geometry, live, sampling, take, weather, versions
 from .take import frame_name
 
 
-def _directory(root, ob, key):
-    suffix = ob.get('ac_last_take', '')
-    if (isinstance(suffix, str) and suffix.startswith(key+'_') and len(suffix)==29
-            and all(c in '0123456789abcdef' for c in suffix[-8:])):
-        return root / suffix
+def _directory(root, ob, key, *, resume=False):
+    """Keep interrupted writes separate from the last successfully attached take."""
+    fields = ('ac_last_take', 'ac_sample_take')
+    if resume:
+        fields = ('ac_pending_take', *fields)
+    for field in fields:
+        name = ob.get(field, '')
+        if not isinstance(name, str):
+            continue
+        if name != key and not (name.startswith(key+'_') and take._hex(name[len(key)+1:], 8)):
+            continue
+        dest = root/name
+        # ac_sample_take has always been recorded only after attachment. For
+        # confirmed takes let read_manifest report damage even if the file vanished.
+        if field == 'ac_sample_take' or (field == 'ac_last_take' and ob.get('ac_last_take_confirmed')):
+            return dest
+        # Only an old, unconfirmed ac_last_take could be an interrupted write.
+        if dest.is_dir() and (resume or (dest/'sequence.json').is_file()):
+            return dest
     return root / key
 
 
-def describe(ctx, ob):
+def describe(ctx, ob, *, sync_sun=True):
     """Plan the fixed-input path; keep the 1.4.0 recipe and folder namespace."""
     from . import controls, folder
     p = ob.ac_cloud
     options = sampling.settings(ctx.scene, p)
-    if p.follow_sun:
+    if p.follow_sun and sync_sun:
         ctx.view_layer.update()
         live.preview._sync_sun(ob, ctx.scene.ac_sun)
     fields = live.Preview.fields + engine.NOISE_FIELDS + engine.MESH_FIELDS + engine.LIGHT_FIELDS
     values = {k:getattr(p, k) for k in fields}
+    if p.follow_sun and not sync_sun:
+        angles = live.sun_angles(ob, ctx.scene.ac_sun)
+        if angles:
+            values['azimuth'], values['elevation'] = angles
     values.update(preview=p.seq_res, weather=weather.capture(p, ob, ctx.scene, p.begin))
     handles = controls(ob)
     plan = engine.plan(SimpleNamespace(**values), handles, True, geometry.packet(p))
@@ -101,7 +119,7 @@ class Sequence:
         if self.samples is not None:
             self.samples.close()
             self.samples = None
-        self.previous = self.expected = self.records = None
+        self.previous = self.expected = self.records = self.stamps = None
         self.status = msg
         if bpy.app.timers.is_registered(self.callback) and not self.in_tick:
             bpy.app.timers.unregister(self.callback)
@@ -111,15 +129,18 @@ class Sequence:
         if self.active:
             raise ValueError('已有任务正在运行')
         self.uid = ctx.scene.session_uid, ob.session_uid
+        self.selection = live.device_key(ctx.scene)
         self.volume_uid = ob.data.session_uid
         self.object_name = ob.name
         self.cache = folder(ctx.scene)
+        self.stamps = []
         self.n = self.hits = self.written = self.reuses = 0
         self.fraction = 0
         self.t0 = time.monotonic()
         self.loading = loading
+        self.switching = False
         self.indexing = False
-        live.preview.stop()
+        live.preview.release(ctx.scene, ob)
         self.active = True
 
     def _schedule(self):
@@ -145,22 +166,50 @@ class Sequence:
             self.stop('启动失败 · '+str(exc))
             raise
 
+    def start_version(self, ctx, ob, dest, spec, records):
+        self._begin(ctx, ob, loading=True)
+        try:
+            self.switching = True
+            self.spec = dict(spec, folder=str(dest))
+            self.dest = dest
+            self.expected = records
+            self.fingerprints = versions.fingerprints(dest, spec['count'])
+            self.previous = self.legacy_pending = None
+            self.records = []
+            self.status = '正在校验所选版本…'
+            self.worker.start(ctx.scene)
+            if records is None:
+                self.spec['mesh'] = geometry.packet(ob.ac_cloud, self.worker.root)
+            self.submit(ctx, ob)
+            self._schedule()
+        except Exception as exc:
+            self.stop('切换失败 · '+str(exc))
+            raise
+
     def prepare(self, ctx, ob):
         spec = self.spec
         root = self.cache/'Sequences'
-        dest = _directory(root, ob, spec['key'])
+        dest = _directory(root, ob, spec['key'], resume=self.resume and not self.loading)
         if not self.loading and not self.resume and dest.exists():
             dest = root/(spec['key']+'_'+uuid.uuid4().hex[:8])
         spec['folder'] = str(dest)
         self.dest = dest
+        self.manifest = take.manifest_state(dest)
         self.records = []
         self.expected = self.previous = None
+        self.legacy_pending = None
         if self.loading:
             self.expected = take.read_manifest(dest, spec)
+            if not ob.get('ac_pending_take'):
+                legacy = _directory(root, ob, spec['key'], resume=True)
+                if legacy != dest:
+                    self.legacy_pending = legacy.name
         else:
-            dest.mkdir(parents=True, exist_ok=True)
-            if dest.name != spec['key']:
-                ob['ac_last_take'] = dest.name
+            # A forced take must never reuse an existing directory, even if a
+            # suffix happens to collide with an earlier version.
+            dest.mkdir(parents=True, exist_ok=self.resume)
+            versions.remember(ob, spec)
+            ob['ac_pending_take'] = dest.name
             if self.resume:
                 try:
                     self.expected = take.read_manifest(dest, spec)
@@ -173,7 +222,7 @@ class Sequence:
                 raise ValueError('逐帧采样与清单不符，请校验续烘')
             self.expected = None
         self.status = '正在校验序列…' if self.loading else '准备序列…'
-        self.worker.start()
+        self.worker.start(ctx.scene)
         if not self.samples or not self.samples.deform:
             spec['mesh'] = geometry.packet(ob.ac_cloud, self.worker.root)
         self.submit(ctx, ob)
@@ -192,7 +241,7 @@ class Sequence:
                              still=True, refresh=ctx.scene.ac_cloud.force)
             self.signature = _still_signature(ctx, ob)
             self.status = '正在烘焙单帧…'
-            self.worker.start()
+            self.worker.start(ctx.scene)
             self.spec['mesh'] = geometry.packet(p, self.worker.root)
             self.dispatch(self.spec)
             self._schedule()
@@ -254,6 +303,8 @@ class Sequence:
         from . import assign_volume, folder
         if ctx.scene.session_uid != self.uid[0]:
             raise ValueError('场景已切换')
+        if self.selection != live.device_key(ctx.scene):
+            raise ValueError('CUDA 设备已切换，已保留完成的文件，未替换当前云')
         ob = ctx.scene.objects.get(self.object_name)
         if not ob or ob.session_uid!=self.uid[1]:
             ob = next((o for o in ctx.scene.objects if o.session_uid==self.uid[1]), None)
@@ -272,6 +323,9 @@ class Sequence:
                 self.spec = spec
                 self.indexing = False
                 self.prepare(ctx, ob)
+            return
+        if self.samples and self.n == self.spec['count']:
+            self._finish(ctx, ob)
             return
         done = self.worker.receive()
         if done is None:
@@ -292,6 +346,7 @@ class Sequence:
             verified = self.expected[self.n:self.n+count]
             if self.samples:
                 self.samples.skip(count)
+            self.stamps.extend(result['stamps'])
             self.records.extend(verified)
             self.written += sum(r['size'] for r in verified)
             self.hits += count
@@ -303,6 +358,7 @@ class Sequence:
                 return
         else:
             info = result['record']
+            self.stamps.append(result['stamp'])
             self.records.append(info)
             self.written += info['size']
             self.hits += int(result['hit'])
@@ -317,21 +373,58 @@ class Sequence:
         if self.n < total:
             self.submit(ctx, ob)
             return
-        take.ensure_files(self.dest, self.records)
+        self._check_files()
         if not self.loading and self.records != self.expected:
             take.publish(self.dest, self.spec, self.records)
+            self.manifest = take.manifest_state(self.dest)
+        if self.samples:
+            # A diagnostic can query changed() during baking. Always start the
+            # final check at frame zero after all worker results have arrived.
+            self.samples.rechecked = 0
+        self._finish(ctx, ob)
+
+    def _check_files(self):
+        take.ensure_files(self.dest, self.records, self.stamps)
+        if not self.switching and take.manifest_state(self.dest) != self.manifest:
+            raise ValueError('序列清单已变更，未替换当前云，请校验续烘')
+
+    def _finish(self, ctx, ob):
+        from . import folder
+        if self.switching:
+            if (self.cache != folder(ctx.scene) or self.fingerprints != versions.fingerprints(self.dest, self.n)
+                    or take.read_manifest(self.dest, self.spec) != self.expected):
+                raise ValueError('校验过程中版本或目录已变更，未替换当前云')
+            versions.attach(ob, self.dest, self.spec)
+            self._remember(ob)
+            return
         changed = self.cache != folder(ctx.scene) or self.options != sampling.settings(ctx.scene, ob.ac_cloud)
         if not changed and not self.samples:
             changed = describe(ctx, ob)['key'] != self.spec['key']
         if not changed and self.samples:
             changed = self.samples.changed(ctx, ob)
+            if changed is None:
+                prefix = '等待编辑稳定，重新复核' if self.samples.restarts > 1 else '复核动画输入'
+                self.status = f'{prefix} · {self.samples.rechecked}/{self.n}'
+                return
+            if self.samples.rechecked:
+                self._check_files()
         if changed:
-            self.stop('序列已完成，设置或目录已变更，未替换当前云')
+            self.stop('输入动画、设置或目录已变更，已保留序列，未替换当前云，请重新采样或烘焙')
             return
         attach(ctx, ob, self.spec)
-        if self.samples:
+        self._remember(ob)
+
+    def _remember(self, ob):
+        versions.remember(ob, self.spec, self.dest.name)
+        ob['ac_last_take'] = self.dest.name
+        ob['ac_last_take_confirmed'] = True
+        if self.legacy_pending:
+            ob['ac_pending_take'] = self.legacy_pending
+        elif ob.get('ac_pending_take') == self.dest.name:
+            del ob['ac_pending_take']
+        if self.spec['mode'] != 'FIXED':
             ob['ac_sample_take'] = self.dest.name
-        self.stop(f'已载入 {total} 帧 · 复用 {self.hits} 帧 · {self.written/2**20:.1f} MiB')
+        self.stop(f'已载入 {self.n} 帧 · 复用 {self.hits} 帧 · {self.written/2**20:.1f} MiB')
 
     def tick(self):
         self.in_tick = True
@@ -347,7 +440,16 @@ class Sequence:
                 for area in win.screen.areas:
                     if area.type=='VIEW_3D':
                         area.tag_redraw()
-        return (.012 if self.indexing or self.loading else .025) if self.active else None
+        if not self.active:
+            return None
+        if self.indexing or self.loading:
+            return .012
+        # A short frame often finishes well within the original 25 ms tick.
+        # Back off while a large frame or worker startup is still pending.
+        if self.worker.job and not self.spec.get('still'):
+            age = time.monotonic() - self.worker.last_used
+            return .005 if age < .075 else (.012 if age < .30 else .025)
+        return .025
 
 
 job = Sequence()
@@ -355,8 +457,10 @@ job = Sequence()
 
 @bpy.app.handlers.persistent
 def before_load(*_):
+    versions.invalidate()
     job.stop()
     live.preview.stop()
+    live._device_changes.clear()
 
 
 def register():
@@ -365,6 +469,7 @@ def register():
 
 
 def unregister():
+    versions.invalidate()
     job.stop()
     if before_load in bpy.app.handlers.load_pre:
         bpy.app.handlers.load_pre.remove(before_load)
@@ -377,6 +482,8 @@ def action(ctx, ob, code):
         return job.status
     if ob is None:
         raise ValueError('请先选择一朵云')
+    if code == 'SEQ_VERSIONS' or code.startswith('SEQ_VERSION_'):
+        return versions.action(ctx, ob, code)
     if code=='SEQ_STILL':
         job.start_still(ctx, ob)
         return '已提交后台单帧'

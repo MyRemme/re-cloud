@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "count": 3,
+  "bytes": 3033822,
+  "files": 7,
+  "native_frames": [
+    7,
+    9,
+    11
+  ],
+  "shared": true,
+  "source_unchanged": true,
+  "shear": true,
+  "legacy": true,
+  "rejected": [
+    "empty_directory",
+    "existing",
+    "missing",
+    "same_size_damage",
+    "external_shader_object",
+    "legacy_swapped_frame",
+    "legacy_changed_recipe"
+  ]
+}

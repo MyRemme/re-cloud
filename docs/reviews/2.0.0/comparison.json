@@ -1,0 +1,26 @@
+{
+  "Ember_direct.png": {
+    "before": "d64ff22328e2efe44b391d3105801e3471f06a1d922a040fbff6d57439907f4a",
+    "after": "e1421358e73c4dc45cf01d0e91491e154993a256b8a854b02f84d8fb68970624",
+    "pixels_changed": 0,
+    "max_8bit": 0
+  },
+  "Ember_lilac.png": {
+    "before": "fd51542887d45a8864d0320680a5993ce1852d75610f8533e19357742f55f477",
+    "after": "9b6648a464bccfaf3fa3ad9818dd6eb836a550c5a0d0042b540b18dac828db28",
+    "pixels_changed": 0,
+    "max_8bit": 0
+  },
+  "Ember_imported.png": {
+    "before": "1057219ea033c1a9fcd2631ffdb6c434c1d2ea1d1c6bfdd24abc1f31f11e706d",
+    "after": "38c142259cb095c5cd1d1369c2c0a3cef39684402cf42dd4e103f58045d08586",
+    "pixels_changed": 0,
+    "max_8bit": 0
+  },
+  "Ember_native.png": {
+    "before": "e708994787b79439d38603e234c4f2279cb2fe1cda8730335d05b980ef2ce661",
+    "after": "6c9d36685682f9b248db5c48ee28019c4cbd7c91ce75015ff5787c383b40296f",
+    "pixels_changed": 0,
+    "max_8bit": 0
+  }
+}

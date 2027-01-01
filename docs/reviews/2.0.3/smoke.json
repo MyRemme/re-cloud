@@ -1,0 +1,273 @@
+{
+  "status": "VERIFIED",
+  "runs": [
+    {
+      "run": "T29-smoke200",
+      "archive": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245",
+      "scripts": {
+        "run.py": "d2c9e1572f121c0118d22a4e263510871761c2c96c997e6fc68b67441af8aa3f",
+        "bench.py": "01242d8d68d46878a7b01c13ef6c6b1d844dc1f8de3e2efd14251fd9a7b4a5b9",
+        "worker_trace.py": "6c42d0a75ecf0786ca90c89e7cc42f30f8738de2ba98d7cff8107e35608d4eae"
+      },
+      "repeats": 1,
+      "modes": {
+        "plain": {
+          "fixture": "00d9602778c54d2b6d697975769e9f0684ca1b9e33aedb05d482022acb58154f",
+          "recipe": "523c052782a44ae304e5b76cf17bd6246ca77f21d35517660ec83f69050382c2",
+          "values": "b2ccc9ee36f6c8c2aae24016e07b3b797f40c90ead662c1e64c659d39b2db854",
+          "ptx": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+          "grids": "9c92c911530052ca5a3e776730692afd3fc590a0d8693093bb32e2e378b84ee9"
+        },
+        "trace": {
+          "fixture": "00d9602778c54d2b6d697975769e9f0684ca1b9e33aedb05d482022acb58154f",
+          "recipe": "523c052782a44ae304e5b76cf17bd6246ca77f21d35517660ec83f69050382c2",
+          "values": "b2ccc9ee36f6c8c2aae24016e07b3b797f40c90ead662c1e64c659d39b2db854",
+          "ptx": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+          "grids": "9c92c911530052ca5a3e776730692afd3fc590a0d8693093bb32e2e378b84ee9"
+        },
+        "long": {
+          "fixture": "1c6bf01bff6bd5b9983ebbfab96fa0f708a75f4a994ddf46a375133ecbbf76b6",
+          "recipe": "1f14a8db4dcee0ad5731dc13abed1ebf51d23a6bca9f542fb3187790689cff8b",
+          "values": "777cb3f8a7c5cb2f96e06029ae0a2c3182d56115ca9b67ce97b77e5a16123823",
+          "ptx": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+          "grids": "bd820744370ab9cb0604bec2329fa934d66a15d62e206a175b7c240548b0f491"
+        }
+      },
+      "hardware": {
+        "cards": [
+          {
+            "index": "0",
+            "name": "NVIDIA GeForce RTX 4060",
+            "driver_version": "617.14",
+            "pci.bus_id": "00000000:01:00.0",
+            "uuid": "GPU-0"
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 4060",
+        "ordinal": 0,
+        "blender": "5.3.1",
+        "binary": "ec3f3c8b219a91de7bd6afe48d2e5dd46ce2b4e39d057b9ce6a39ba6a2df6820",
+        "drive": "D:"
+      },
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "recovery": {
+        "worker_exit_code": 1,
+        "preserved": 8,
+        "faults": {
+          "missing": [
+            1,
+            33,
+            130
+          ],
+          "short": [
+            31,
+            65,
+            251
+          ],
+          "same_size": [
+            32,
+            64,
+            252
+          ]
+        },
+        "untouched": 243,
+        "repaired": 9,
+        "rejected_bad_load": true,
+        "verified_load": 252,
+        "native_frames": [
+          100,
+          226,
+          351,
+          352
+        ],
+        "decoded_twice": 252
+      }
+    },
+    {
+      "run": "T29-smoke202",
+      "archive": "d173b04f2053b1a7f0e7cccaa7a42f3a8e6bd2c0fdff8944d71d9a37ae973e27",
+      "scripts": {
+        "run.py": "d2c9e1572f121c0118d22a4e263510871761c2c96c997e6fc68b67441af8aa3f",
+        "bench.py": "01242d8d68d46878a7b01c13ef6c6b1d844dc1f8de3e2efd14251fd9a7b4a5b9",
+        "worker_trace.py": "6c42d0a75ecf0786ca90c89e7cc42f30f8738de2ba98d7cff8107e35608d4eae"
+      },
+      "repeats": 1,
+      "modes": {
+        "plain": {
+          "fixture": "00d9602778c54d2b6d697975769e9f0684ca1b9e33aedb05d482022acb58154f",
+          "recipe": "523c052782a44ae304e5b76cf17bd6246ca77f21d35517660ec83f69050382c2",
+          "values": "b2ccc9ee36f6c8c2aae24016e07b3b797f40c90ead662c1e64c659d39b2db854",
+          "ptx": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+          "grids": "9c92c911530052ca5a3e776730692afd3fc590a0d8693093bb32e2e378b84ee9"
+        },
+        "trace": {
+          "fixture": "00d9602778c54d2b6d697975769e9f0684ca1b9e33aedb05d482022acb58154f",
+          "recipe": "523c052782a44ae304e5b76cf17bd6246ca77f21d35517660ec83f69050382c2",
+          "values": "b2ccc9ee36f6c8c2aae24016e07b3b797f40c90ead662c1e64c659d39b2db854",
+          "ptx": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+          "grids": "9c92c911530052ca5a3e776730692afd3fc590a0d8693093bb32e2e378b84ee9"
+        },
+        "long": {
+          "fixture": "1c6bf01bff6bd5b9983ebbfab96fa0f708a75f4a994ddf46a375133ecbbf76b6",
+          "recipe": "1f14a8db4dcee0ad5731dc13abed1ebf51d23a6bca9f542fb3187790689cff8b",
+          "values": "777cb3f8a7c5cb2f96e06029ae0a2c3182d56115ca9b67ce97b77e5a16123823",
+          "ptx": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+          "grids": "bd820744370ab9cb0604bec2329fa934d66a15d62e206a175b7c240548b0f491"
+        }
+      },
+      "hardware": {
+        "cards": [
+          {
+            "index": "0",
+            "name": "NVIDIA GeForce RTX 4060",
+            "driver_version": "617.14",
+            "pci.bus_id": "00000000:01:00.0",
+            "uuid": "GPU-0"
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 4060",
+        "ordinal": 0,
+        "blender": "5.3.1",
+        "binary": "ec3f3c8b219a91de7bd6afe48d2e5dd46ce2b4e39d057b9ce6a39ba6a2df6820",
+        "drive": "D:"
+      },
+      "version": [
+        2,
+        0,
+        2
+      ],
+      "recovery": {
+        "worker_exit_code": 1,
+        "preserved": 8,
+        "faults": {
+          "missing": [
+            1,
+            33,
+            130
+          ],
+          "short": [
+            31,
+            65,
+            251
+          ],
+          "same_size": [
+            32,
+            64,
+            252
+          ]
+        },
+        "untouched": 243,
+        "repaired": 9,
+        "rejected_bad_load": true,
+        "verified_load": 252,
+        "native_frames": [
+          100,
+          226,
+          351,
+          352
+        ],
+        "decoded_twice": 252
+      }
+    },
+    {
+      "run": "T29-smoke203",
+      "archive": "164118022ba5f1bc883212fe826e3e760c0871b2d5ad261896b8d484107cc9eb",
+      "scripts": {
+        "run.py": "d2c9e1572f121c0118d22a4e263510871761c2c96c997e6fc68b67441af8aa3f",
+        "bench.py": "01242d8d68d46878a7b01c13ef6c6b1d844dc1f8de3e2efd14251fd9a7b4a5b9",
+        "worker_trace.py": "6c42d0a75ecf0786ca90c89e7cc42f30f8738de2ba98d7cff8107e35608d4eae"
+      },
+      "repeats": 1,
+      "modes": {
+        "plain": {
+          "fixture": "00d9602778c54d2b6d697975769e9f0684ca1b9e33aedb05d482022acb58154f",
+          "recipe": "523c052782a44ae304e5b76cf17bd6246ca77f21d35517660ec83f69050382c2",
+          "values": "b2ccc9ee36f6c8c2aae24016e07b3b797f40c90ead662c1e64c659d39b2db854",
+          "ptx": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+          "grids": "9c92c911530052ca5a3e776730692afd3fc590a0d8693093bb32e2e378b84ee9"
+        },
+        "trace": {
+          "fixture": "00d9602778c54d2b6d697975769e9f0684ca1b9e33aedb05d482022acb58154f",
+          "recipe": "523c052782a44ae304e5b76cf17bd6246ca77f21d35517660ec83f69050382c2",
+          "values": "b2ccc9ee36f6c8c2aae24016e07b3b797f40c90ead662c1e64c659d39b2db854",
+          "ptx": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+          "grids": "9c92c911530052ca5a3e776730692afd3fc590a0d8693093bb32e2e378b84ee9"
+        },
+        "long": {
+          "fixture": "1c6bf01bff6bd5b9983ebbfab96fa0f708a75f4a994ddf46a375133ecbbf76b6",
+          "recipe": "1f14a8db4dcee0ad5731dc13abed1ebf51d23a6bca9f542fb3187790689cff8b",
+          "values": "777cb3f8a7c5cb2f96e06029ae0a2c3182d56115ca9b67ce97b77e5a16123823",
+          "ptx": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+          "grids": "bd820744370ab9cb0604bec2329fa934d66a15d62e206a175b7c240548b0f491"
+        }
+      },
+      "hardware": {
+        "cards": [
+          {
+            "index": "0",
+            "name": "NVIDIA GeForce RTX 4060",
+            "driver_version": "617.14",
+            "pci.bus_id": "00000000:01:00.0",
+            "uuid": "GPU-0"
+          }
+        ],
+        "adapter": "NVIDIA GeForce RTX 4060",
+        "ordinal": 0,
+        "blender": "5.3.1",
+        "binary": "ec3f3c8b219a91de7bd6afe48d2e5dd46ce2b4e39d057b9ce6a39ba6a2df6820",
+        "drive": "D:"
+      },
+      "version": [
+        2,
+        0,
+        3
+      ],
+      "recovery": {
+        "worker_exit_code": 1,
+        "preserved": 8,
+        "faults": {
+          "missing": [
+            1,
+            33,
+            130
+          ],
+          "short": [
+            31,
+            65,
+            251
+          ],
+          "same_size": [
+            32,
+            64,
+            252
+          ]
+        },
+        "untouched": 243,
+        "repaired": 9,
+        "rejected_bad_load": true,
+        "verified_load": 252,
+        "native_frames": [
+          100,
+          226,
+          351,
+          352
+        ],
+        "decoded_twice": 252
+      }
+    }
+  ],
+  "errors": [],
+  "allow_recipe_change": false,
+  "notes": [
+    "Times are ms. Stats exclude index 0. Fewer than 20 repeats are smoke only. Never pool rows across runs.",
+    "Cohorts require identical hardware, scripts, fixture and repeats. CUDA ordinal and model cannot disambiguate identical cards.",
+    "Only plain measures end-to-end performance. Finish poll includes submission. Main and worker overlap.",
+    "Sleep, polling and IPC waits overlap. Response file operations are inside successful or empty receives.",
+    "Worker solve spans are disjoint. Startup wait follows the first send. CUDA initialization is separate.",
+    "Verifies reported hashes and raw timings, not VDB payloads. Long recovery is correctness-only."
+  ]
+}

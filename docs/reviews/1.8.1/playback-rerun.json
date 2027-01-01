@@ -1,0 +1,75 @@
+{
+  "blender": "5.3.1",
+  "version": "1.8.1",
+  "sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+  "trials": [
+    {
+      "index": 1,
+      "exit_code": 0,
+      "seconds": 4.86,
+      "status": "PASS"
+    },
+    {
+      "index": 2,
+      "exit_code": 0,
+      "seconds": 5.44,
+      "status": "PASS"
+    },
+    {
+      "index": 3,
+      "exit_code": 0,
+      "seconds": 4.72,
+      "status": "PASS"
+    },
+    {
+      "index": 4,
+      "exit_code": 0,
+      "seconds": 4.7,
+      "status": "PASS"
+    },
+    {
+      "index": 5,
+      "exit_code": 0,
+      "seconds": 4.56,
+      "status": "PASS"
+    }
+  ],
+  "result": {
+    "archive": "re-cloud-1.8.1.zip",
+    "version": "1.8.1",
+    "sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+    "files": 66,
+    "studies": {
+      "Ember": {
+        "objects": 16,
+        "grids": 6,
+        "materials": 6
+      },
+      "Azure": {
+        "objects": 12,
+        "grids": 5,
+        "materials": 5
+      },
+      "Lilac": {
+        "objects": 18,
+        "grids": 6,
+        "materials": 6
+      },
+      "Jade": {
+        "objects": 12,
+        "grids": 6,
+        "materials": 6
+      }
+    },
+    "runtime_version": [
+      1,
+      8,
+      1
+    ],
+    "status": "PASS",
+    "frames": 96,
+    "repeat": true,
+    "untouched_backgrounds": 6
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,213 @@
+{
+  "archive": "re-cloud-1.6.2.zip",
+  "version": "1.6.2",
+  "sha256": "6758874e24e256c360065ffd08ff4aadcdec3d33cfa44f5038cce90c2aea816c",
+  "files": 63,
+  "tests": {
+    "install": {
+      "1.4.0": {
+        "archive": "re-cloud-1.6.2.zip",
+        "version": "1.6.2",
+        "sha256": "6758874e24e256c360065ffd08ff4aadcdec3d33cfa44f5038cce90c2aea816c",
+        "files": 63,
+        "status": "PASS",
+        "previous": "1.4.0",
+        "module": "scripts/addons/aurelia_clouds/__init__.py",
+        "runtime_version": [
+          1,
+          6,
+          2
+        ],
+        "legacy_frames": 5,
+        "upgraded_frames": 5,
+        "style": "AZURE",
+        "mix": 0.625,
+        "icons": 42
+      },
+      "1.5.0": {
+        "archive": "re-cloud-1.6.2.zip",
+        "version": "1.6.2",
+        "sha256": "6758874e24e256c360065ffd08ff4aadcdec3d33cfa44f5038cce90c2aea816c",
+        "files": 63,
+        "status": "PASS",
+        "previous": "1.5.0",
+        "module": "scripts/addons/aurelia_clouds/__init__.py",
+        "runtime_version": [
+          1,
+          6,
+          2
+        ],
+        "legacy_frames": 5,
+        "upgraded_frames": 5,
+        "style": "AZURE",
+        "mix": 0.625,
+        "icons": 42
+      }
+    },
+    "v16/cache_report": {
+      "status": "PASS",
+      "preserved": 10,
+      "removed": 2,
+      "after_confirmation": 1
+    },
+    "v16/cloudsea_scope_report": {
+      "status": "PASS",
+      "blender": "5.3.1",
+      "checks": {
+        "SEA_CLEAR_shared_layer": {
+          "shared_clouds": 4
+        },
+        "SEA_CLEAR_instance": {
+          "shared_clouds": 4
+        },
+        "SEA_CLEAR_user_contents_and_other_links": true,
+        "SEA_GENERATE_shared_layer": {
+          "shared_clouds": 4
+        },
+        "SEA_GENERATE_instance": {
+          "shared_clouds": 4
+        },
+        "SEA_GENERATE_user_contents_and_other_links": true,
+        "shared_ancestor_rejected_before_bake": {
+          "shared_clouds": 4
+        },
+        "shared_user_contents_preserved": true,
+        "independent_layers_and_failed_replacement_rollback": true
+      }
+    },
+    "v16/look_report": [
+      "legacy_default_and_empty_scene",
+      "four_styles_preserve_original_ramp_density_and_user_links",
+      "full_fast_partial_mix_and_bypass",
+      "contrast_extremes_and_12_reversible_cycles_no_bake",
+      "name_collision_and_damaged_node_recovery",
+      "duplicate_grade_and_air_block_disable_mix_zero_physical_and_rebake",
+      "missing_grade_skipped_in_batch_and_recoverable_when_active",
+      "physical_exclusion_and_hybrid_mix",
+      "clipboard_lock_and_new_cloud_inheritance",
+      "live_repaint_without_density_request",
+      "sixteen_instances_one_volume_one_material",
+      "subset_isolated_once_lock_and_unselected_protected",
+      "shared_material_per_signature_and_physical_skip",
+      "object_material_slot_remains_local",
+      "single_instance_does_not_recolor_neighbors",
+      "five_frame_sequence_and_live_material_reuse",
+      "cloud_sea_inheritance_and_shared_prototypes",
+      "cloud_sea_rollback",
+      "failed_replacement_preserves_layer_and_removes_orphans",
+      "reload"
+    ],
+    "v15/fixes_report": [
+      "damaged_curve_panel_recovery",
+      "manual_sun_live_disabled",
+      "still_changed_folder",
+      "still_changed_sun",
+      "sequence_repaint",
+      "reject_broken_manifest",
+      "reject_wrong_count",
+      "repair_swapped_frame",
+      "repair_same_size_corruption",
+      "repair_missing_frame",
+      "legacy_load_and_verify",
+      "sequence_changed_folder",
+      "force_new_take",
+      "resume_forced_take",
+      "sequence_storage_and_cleanup",
+      "shared_volume_material_isolation",
+      "mismatched_export_rejected",
+      "volume_replaced",
+      "deleted_object_cleanup",
+      "protect_numbered_previews"
+    ],
+    "v15/sampling_report": {
+      "cancel_sampling": true,
+      "resume_sampled": 4,
+      "sampled_matches_direct_fields": 8,
+      "sampled_loading": true,
+      "one_changed_key_preserves_old_take": 7,
+      "changed_during_bake": true,
+      "scrub_during_bake": true,
+      "restore_after_sampling_error": true,
+      "shape_keys_translation_modifiers": 5,
+      "deformed_cache_reuse": true,
+      "animated_boolean": true,
+      "missing_source": true
+    },
+    "v15/long_report": {
+      "unicode_live_still": true,
+      "cancel_hits": 21,
+      "frames": 252,
+      "untouched": 243,
+      "repaired": 9,
+      "verified": 252,
+      "late_deletion": true,
+      "after_worker_exit": true,
+      "status": "PASS"
+    },
+    "v15/ui_report": {
+      "status": "PASS",
+      "modes": 3,
+      "frames": 5,
+      "headless": true
+    },
+    "v14/animation_report": {
+      "count": 250,
+      "resumed": 9,
+      "time": 6.958,
+      "pool_hits": 1440,
+      "bytes": 44226029,
+      "playback": [
+        "Cloud_00001.vdb",
+        "Cloud_00002.vdb",
+        "Cloud_00124.vdb",
+        "Cloud_00250.vdb",
+        "Cloud_00001.vdb"
+      ],
+      "status": "PASS"
+    },
+    "v14/features_report": {
+      "art": 10,
+      "motions": 6,
+      "profiles": 6,
+      "graph": true,
+      "密度": 0.24091,
+      "侵蚀": 0.013762,
+      "风场": 0.1469,
+      "消散": 0.538309,
+      "排斥": 0.550346,
+      "细节": 0.021653,
+      "wind_controller": true,
+      "locks_clipboard": true,
+      "batch": true,
+      "live_scrub": true,
+      "mesh_graph_background": true,
+      "cancel_still": true,
+      "path_layer_local_motion": true,
+      "layer_recall": true,
+      "terrain_area": true,
+      "frustum_hits": 11
+    },
+    "v16/regr_v12_report": {
+      "addon_version": [
+        1,
+        6,
+        2
+      ],
+      "passed": 17,
+      "failed": 0,
+      "total": 17
+    },
+    "v16/verify_v13_report": {
+      "addon_version": [
+        1,
+        6,
+        2
+      ],
+      "passed": 12,
+      "failed": 0,
+      "total": 12
+    }
+  },
+  "status": "PASS",
+  "seconds": 419.45
+}

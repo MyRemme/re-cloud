@@ -1,0 +1,1189 @@
+{
+  "technical_status": "PASS",
+  "failures": [],
+  "visual_review": "REQUIRED",
+  "rgb_sha256": {
+    "original": "5a048520a9e88e594fdc4d7f43c95f2593680d5d7870d30b79952ec0cadccb3f",
+    "baseline": "26fa42c2deac8449f5902b6d160b0d278e03a71a9744697de455d71076a4ed72",
+    "default": "26fa42c2deac8449f5902b6d160b0d278e03a71a9744697de455d71076a4ed72",
+    "enhanced": "82d0be2437b63a527fc2e13c7ae3f9bff899b1edba83a634b28fc9048fd68cae",
+    "restored": "26fa42c2deac8449f5902b6d160b0d278e03a71a9744697de455d71076a4ed72",
+    "legacy": "26fa42c2deac8449f5902b6d160b0d278e03a71a9744697de455d71076a4ed72",
+    "off": "5a048520a9e88e594fdc4d7f43c95f2593680d5d7870d30b79952ec0cadccb3f",
+    "native": "82d0be2437b63a527fc2e13c7ae3f9bff899b1edba83a634b28fc9048fd68cae"
+  },
+  "comparisons": {
+    "default_vs_baseline": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "restored_vs_default": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "off_vs_original": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "native_vs_enhanced": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "enhanced_vs_default": {
+      "pixels_changed": 601520,
+      "max_8bit": 15,
+      "mean_8bit": 2.2839308
+    },
+    "legacy_vs_baseline": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "original_vs_163": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "baseline_vs_163": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "sky_enhanced_vs_default": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    }
+  },
+  "boxes_xyxy": {
+    "grid": [
+      770,
+      535,
+      1010,
+      675
+    ],
+    "rim": [
+      807,
+      64,
+      1083,
+      181
+    ],
+    "detail": [
+      724,
+      228,
+      919,
+      334
+    ],
+    "shadow": [
+      975,
+      357,
+      1195,
+      447
+    ],
+    "middle": [
+      421,
+      466,
+      570,
+      510
+    ],
+    "far": [
+      541,
+      416,
+      632,
+      437
+    ],
+    "sky": [
+      345,
+      55,
+      566,
+      166
+    ]
+  },
+  "stats": {
+    "default": {
+      "grid": {
+        "pixels": 33600,
+        "mean_rgb": [
+          168.1418,
+          175.6869,
+          171.3016
+        ],
+        "mean_y": 173.7662,
+        "p01_p05_p50_p95_p99": [
+          78.8506,
+          99.5526,
+          183.9972,
+          217.988,
+          226.8476
+        ],
+        "contrast_p95_p05": 118.4354,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 3.97606,
+        "fine_rms_1_3": 0.73013,
+        "diagonal_rms_8bit": 0.58874,
+        "peak_power_share": 0.007291
+      },
+      "rim": {
+        "pixels": 32292,
+        "mean_rgb": [
+          106.9108,
+          133.8235,
+          139.3103
+        ],
+        "mean_y": 128.498,
+        "p01_p05_p50_p95_p99": [
+          62.4072,
+          65.1946,
+          130.8583,
+          194.2098,
+          200.6411
+        ],
+        "contrast_p95_p05": 129.0152,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 7.81005,
+        "fine_rms_1_3": 1.2704
+      },
+      "detail": {
+        "pixels": 20670,
+        "mean_rgb": [
+          86.6995,
+          107.8917,
+          110.7023
+        ],
+        "mean_y": 103.5892,
+        "p01_p05_p50_p95_p99": [
+          45.05,
+          51.8699,
+          99.7062,
+          165.866,
+          192.3754
+        ],
+        "contrast_p95_p05": 113.9961,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 9.07768,
+        "fine_rms_1_3": 1.58492
+      },
+      "shadow": {
+        "pixels": 19800,
+        "mean_rgb": [
+          22.5801,
+          47.6432,
+          54.8411
+        ],
+        "mean_y": 42.8345,
+        "p01_p05_p50_p95_p99": [
+          35.756,
+          37.6156,
+          42.9778,
+          46.8374,
+          48.6248
+        ],
+        "contrast_p95_p05": 9.2218,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 0.504,
+        "fine_rms_1_3": 0.39467
+      },
+      "middle": {
+        "pixels": 6556,
+        "mean_rgb": [
+          164.3705,
+          176.0177,
+          173.7514
+        ],
+        "mean_y": 173.3779,
+        "p01_p05_p50_p95_p99": [
+          123.634,
+          137.2498,
+          175.6935,
+          205.282,
+          213.7072
+        ],
+        "contrast_p95_p05": 68.0322,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 6.06245,
+        "fine_rms_1_3": 1.14386
+      },
+      "far": {
+        "pixels": 1911,
+        "mean_rgb": [
+          155.7122,
+          174.765,
+          176.5939
+        ],
+        "mean_y": 170.8465,
+        "p01_p05_p50_p95_p99": [
+          160.046,
+          161.9738,
+          169.8924,
+          181.3044,
+          192.2706
+        ],
+        "contrast_p95_p05": 19.3306,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 3.33957,
+        "fine_rms_1_3": 0.77821
+      },
+      "sky": {
+        "pixels": 24531,
+        "mean_rgb": [
+          22.2275,
+          87.751,
+          111.0167
+        ],
+        "mean_y": 75.5005,
+        "p01_p05_p50_p95_p99": [
+          60.5476,
+          61.4072,
+          74.0634,
+          91.6238,
+          93.5516
+        ],
+        "contrast_p95_p05": 30.2166,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 0.23652,
+        "fine_rms_1_3": 0.38692
+      },
+      "frame": {
+        "pixels": 921600,
+        "mean_rgb": [
+          97.174,
+          126.1442,
+          133.2427
+        ],
+        "mean_y": 120.4976,
+        "p01_p05_p50_p95_p99": [
+          38.6156,
+          44.9778,
+          114.634,
+          208.988,
+          220.7754
+        ],
+        "contrast_p95_p05": 164.0102,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 5.35774,
+        "fine_rms_1_3": 0.84721
+      },
+      "middle_minus_far_y": 2.5314,
+      "middle_far_rgb_distance": 9.1987
+    },
+    "enhanced": {
+      "grid": {
+        "pixels": 33600,
+        "mean_rgb": [
+          171.6161,
+          178.8707,
+          174.5195
+        ],
+        "mean_y": 177.0142,
+        "p01_p05_p50_p95_p99": [
+          75.2758,
+          99.1152,
+          188.8568,
+          219.8476,
+          227.0602
+        ],
+        "contrast_p95_p05": 120.7324,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 3.88928,
+        "fine_rms_1_3": 0.72063,
+        "diagonal_rms_8bit": 0.5497,
+        "peak_power_share": 0.007655
+      },
+      "rim": {
+        "pixels": 32292,
+        "mean_rgb": [
+          110.3833,
+          136.3527,
+          141.4275
+        ],
+        "mean_y": 131.198,
+        "p01_p05_p50_p95_p99": [
+          60.7784,
+          64.982,
+          133.8334,
+          200.0694,
+          206.4224
+        ],
+        "contrast_p95_p05": 135.0874,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 8.31787,
+        "fine_rms_1_3": 1.34689
+      },
+      "detail": {
+        "pixels": 20670,
+        "mean_rgb": [
+          89.6699,
+          109.6235,
+          111.7945
+        ],
+        "mean_y": 105.5381,
+        "p01_p05_p50_p95_p99": [
+          42.05,
+          49.6248,
+          100.5658,
+          172.9382,
+          198.8568
+        ],
+        "contrast_p95_p05": 123.3134,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 9.9827,
+        "fine_rms_1_3": 1.72139
+      },
+      "shadow": {
+        "pixels": 19800,
+        "mean_rgb": [
+          19.7886,
+          44.1549,
+          51.3613
+        ],
+        "mean_y": 39.495,
+        "p01_p05_p50_p95_p99": [
+          32.0408,
+          33.8282,
+          39.403,
+          43.8374,
+          45.6248
+        ],
+        "contrast_p95_p05": 10.0092,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 0.51584,
+        "fine_rms_1_3": 0.39376
+      },
+      "middle": {
+        "pixels": 6556,
+        "mean_rgb": [
+          168.0255,
+          178.7971,
+          176.1644
+        ],
+        "mean_y": 176.317,
+        "p01_p05_p50_p95_p99": [
+          122.3185,
+          137.6208,
+          179.6574,
+          208.282,
+          215.7072
+        ],
+        "contrast_p95_p05": 70.6612,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 5.95384,
+        "fine_rms_1_3": 1.12606
+      },
+      "far": {
+        "pixels": 1911,
+        "mean_rgb": [
+          158.8352,
+          176.6902,
+          178.011
+        ],
+        "mean_y": 172.9896,
+        "p01_p05_p50_p95_p99": [
+          161.1864,
+          163.1864,
+          172.105,
+          183.517,
+          193.462
+        ],
+        "contrast_p95_p05": 20.3306,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 3.50549,
+        "fine_rms_1_3": 0.78619
+      },
+      "sky": {
+        "pixels": 24531,
+        "mean_rgb": [
+          22.2275,
+          87.751,
+          111.0167
+        ],
+        "mean_y": 75.5005,
+        "p01_p05_p50_p95_p99": [
+          60.5476,
+          61.4072,
+          74.0634,
+          91.6238,
+          93.5516
+        ],
+        "contrast_p95_p05": 30.2166,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 0.23652,
+        "fine_rms_1_3": 0.38692
+      },
+      "frame": {
+        "pixels": 921600,
+        "mean_rgb": [
+          98.2844,
+          126.7818,
+          133.7433
+        ],
+        "mean_y": 121.2258,
+        "p01_p05_p50_p95_p99": [
+          34.8282,
+          41.403,
+          114.8466,
+          211.7072,
+          221.8476
+        ],
+        "contrast_p95_p05": 170.3042,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 5.63353,
+        "fine_rms_1_3": 0.88199
+      },
+      "middle_minus_far_y": 3.3274,
+      "middle_far_rgb_distance": 9.6078
+    }
+  },
+  "enhanced_minus_default": {
+    "grid": {
+      "mean_y": 3.248,
+      "contrast_p95_p05": 2.297,
+      "detail_rms_3_15": -0.08678,
+      "fine_rms_1_3": -0.0095,
+      "near_white": 0,
+      "near_black": 0,
+      "diagonal_rms_8bit": -0.03904
+    },
+    "rim": {
+      "mean_y": 2.7,
+      "contrast_p95_p05": 6.0722,
+      "detail_rms_3_15": 0.50782,
+      "fine_rms_1_3": 0.07649,
+      "near_white": 0,
+      "near_black": 0,
+      "lit_shoulder_y": 5.7752
+    },
+    "detail": {
+      "mean_y": 1.9489,
+      "contrast_p95_p05": 9.3173,
+      "detail_rms_3_15": 0.90502,
+      "fine_rms_1_3": 0.13647,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "shadow": {
+      "mean_y": -3.3395,
+      "contrast_p95_p05": 0.7874,
+      "detail_rms_3_15": 0.01184,
+      "fine_rms_1_3": -0.00091,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "middle": {
+      "mean_y": 2.9391,
+      "contrast_p95_p05": 2.629,
+      "detail_rms_3_15": -0.10861,
+      "fine_rms_1_3": -0.0178,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "far": {
+      "mean_y": 2.1431,
+      "contrast_p95_p05": 1.0,
+      "detail_rms_3_15": 0.16592,
+      "fine_rms_1_3": 0.00798,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "sky": {
+      "mean_y": 0.0,
+      "contrast_p95_p05": 0.0,
+      "detail_rms_3_15": 0.0,
+      "fine_rms_1_3": 0.0,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "frame": {
+      "mean_y": 0.7282,
+      "contrast_p95_p05": 6.294,
+      "detail_rms_3_15": 0.27579,
+      "fine_rms_1_3": 0.03478,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "middle_far_rgb_distance": 0.4091
+  },
+  "blender": "5.3.1",
+  "build": "6dba84d904e6",
+  "renders": [
+    {
+      "label": "original",
+      "detail": 0,
+      "image": "Jade_original.png",
+      "sha256": "db101ab478807499dc5e21ad81c460d0915bd52c2f1b884ca2e1d7fa57ed6949",
+      "seconds": 7.3628,
+      "objects": 12,
+      "materials": 6
+    },
+    {
+      "label": "baseline",
+      "detail": 0,
+      "image": "Jade_baseline.png",
+      "sha256": "0016e623a6cb81fa0a1f094fb3d5336da8fdf2081425a31940d25b3942a280f8",
+      "seconds": 6.5723,
+      "objects": 12,
+      "materials": 6
+    },
+    {
+      "label": "default",
+      "detail": 0,
+      "image": "Jade_default.png",
+      "sha256": "ab45a5f2292d2053f4db16c83d699999353fd5d4c68864b4d1f7c69be6a241c8",
+      "seconds": 5.2216,
+      "objects": 12,
+      "materials": 6
+    },
+    {
+      "label": "enhanced",
+      "detail": 0.8,
+      "image": "Jade_enhanced.png",
+      "sha256": "865c359f93feae45cbf24cb78e43e6e5d0950c38100175ba413ee59daeda4ec5",
+      "seconds": 4.6314,
+      "objects": 12,
+      "materials": 6
+    },
+    {
+      "label": "restored",
+      "detail": 0,
+      "image": "Jade_restored.png",
+      "sha256": "830d0b34131fdfe9068c989a3b1b268bf47444283f5423ee2a25a9a5bcdde4cd",
+      "seconds": 4.8461,
+      "objects": 12,
+      "materials": 6
+    },
+    {
+      "label": "legacy",
+      "detail": 0,
+      "image": "Jade_legacy.png",
+      "sha256": "7361b75d06da113ddbba281aa1046eca5b47e92f92e6c030ead9dfbba9c9d789",
+      "seconds": 4.948,
+      "objects": 12,
+      "materials": 6
+    },
+    {
+      "label": "off",
+      "detail": 0,
+      "image": "Jade_off.png",
+      "sha256": "a45be9eb93a9052b20eff4d5fe5abfff08633bf6b078b853e8da857c9c1150a1",
+      "seconds": 4.6901,
+      "objects": 12,
+      "materials": 6
+    },
+    {
+      "label": "native",
+      "detail": 0.8,
+      "image": "Jade_native.png",
+      "sha256": "7e628df88d805315e57fa62e4873c9688e08374d8bb3a1c7d11afac1418c8147",
+      "seconds": 5.1953,
+      "objects": 12,
+      "materials": 6
+    }
+  ],
+  "shot": {
+    "frame": 1,
+    "camera": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.047981590032577515,
+        -0.9988481998443604,
+        0.0
+      ],
+      [
+        0.0,
+        0.9988481998443604,
+        -0.047981590032577515,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens": 40.0,
+    "sun": [
+      [
+        -0.15310312807559967,
+        0.5866360068321228,
+        -0.7952468991279602,
+        0.0
+      ],
+      [
+        -0.9882102012634277,
+        -0.09088743478059769,
+        0.12320731580257416,
+        0.0
+      ],
+      [
+        -1.0597918986832155e-07,
+        0.8047345280647278,
+        0.593634843826294,
+        65.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "energy": 4.0,
+    "world": "e4d100122e56c95288171e912a73e6addfaa2bbfb092e42f725e89c125351650",
+    "transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": -0.3199999928474426,
+    "resolution": [
+      1280,
+      720
+    ],
+    "engine": "BLENDER_EEVEE",
+    "volumes": {
+      "积雨.001": [
+        "//CloudBakes\\Cloud_d3f378472ce2b9690b7f.vdb",
+        [
+          [
+            1.340000033378601,
+            0.0,
+            0.0,
+            -15.543000221252441
+          ],
+          [
+            0.0,
+            1.340000033378601,
+            0.0,
+            110.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.2194000482559204,
+            -5.240878582000732
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "山海.001": [
+        "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+        [
+          [
+            4.650000095367432,
+            0.0,
+            0.0,
+            40.17599868774414
+          ],
+          [
+            0.0,
+            4.650000095367432,
+            0.0,
+            186.0
+          ],
+          [
+            0.0,
+            0.0,
+            5.394000053405762,
+            -7.449411869049072
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "山海.002": [
+        "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+        [
+          [
+            2.549999952316284,
+            0.0,
+            0.0,
+            -4.0320000648498535
+          ],
+          [
+            0.0,
+            2.549999952316284,
+            0.0,
+            112.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.677500009536743,
+            -11.176267623901367
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "墨云.001": [
+        "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+        [
+          [
+            1.1299999952316284,
+            0.0,
+            0.0,
+            -2.6226000785827637
+          ],
+          [
+            0.0,
+            1.1299999952316284,
+            0.0,
+            47.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0283000469207764,
+            -8.830153465270996
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "墨云.002": [
+        "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+        [
+          [
+            1.059999942779541,
+            0.0,
+            0.0,
+            17.198999404907227
+          ],
+          [
+            0.0,
+            1.059999942779541,
+            0.0,
+            42.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9434000253677368,
+            -6.104725360870361
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "云底.001": [
+        "//CloudBakes\\Cloud_7d5fc2431b1778603e3d.vdb",
+        [
+          [
+            1.5199999809265137,
+            0.0,
+            0.0,
+            -20.41200065612793
+          ],
+          [
+            0.0,
+            1.5199999809265137,
+            0.0,
+            84.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.1095999479293823,
+            -11.869250297546387
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "雨幕 · 山岚": [
+        "//CloudBakes\\Cloud_7e7bc3ef022fe5ae83de.vdb",
+        [
+          [
+            1.2300000190734863,
+            0.0,
+            0.0,
+            17.13599967956543
+          ],
+          [
+            0.0,
+            1.2300000190734863,
+            0.0,
+            68.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0332000255584717,
+            3.989434003829956
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "积雨": [
+        "//CloudBakes\\Cloud_d3f378472ce2b9690b7f.vdb",
+        [
+          [
+            1.3899999856948853,
+            0.0,
+            0.0,
+            -33.825599670410156
+          ],
+          [
+            0.0,
+            1.3899999856948853,
+            0.0,
+            81.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.5845999717712402,
+            -2.505986213684082
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "山海": [
+        "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+        [
+          [
+            3.559999942779541,
+            0.0,
+            0.0,
+            -31.184999465942383
+          ],
+          [
+            0.0,
+            3.559999942779541,
+            0.0,
+            165.0
+          ],
+          [
+            0.0,
+            0.0,
+            4.69920015335083,
+            -3.016505479812622
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "墨云": [
+        "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+        [
+          [
+            0.7900000214576721,
+            0.0,
+            0.0,
+            -14.312700271606445
+          ],
+          [
+            0.0,
+            0.7900000214576721,
+            0.0,
+            31.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.7268000245094299,
+            -5.023762226104736
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "云底": [
+        "//CloudBakes\\Cloud_7d5fc2431b1778603e3d.vdb",
+        [
+          [
+            1.4600000381469727,
+            0.0,
+            0.0,
+            14.911199569702148
+          ],
+          [
+            0.0,
+            1.4600000381469727,
+            0.0,
+            76.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0219999551773071,
+            -9.04594612121582
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "风卷": [
+        "//CloudBakes\\Cloud_7b9b695888b5ce3a54f2.vdb",
+        [
+          [
+            1.3200000524520874,
+            0.0,
+            0.0,
+            -41.18579864501953
+          ],
+          [
+            0.0,
+            1.3200000524520874,
+            0.0,
+            87.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9503999948501587,
+            20.299222946166992
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ]
+    },
+    "samples": 256,
+    "volumetric_tile_size": "1",
+    "volumetric_samples": 64
+  },
+  "extra": {
+    "sun_color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sun_angle": 0.017999999225139618,
+    "camera_shift": [
+      0.0,
+      0.0
+    ],
+    "sensor": 36.0,
+    "gamma": 1.0,
+    "dither": 1.0,
+    "transparent": false
+  },
+  "inputs": {
+    "Jade_base.blend": {
+      "sha256": "66286eafe9417126ecb410b103933df8c4cc348257a8b6957ba90e73765a7734",
+      "bytes": 122276,
+      "mtime_ns": 1798777041382090200
+    },
+    "CloudBakes/Cloud_046ea60abb1a0e53c538.vdb": {
+      "sha256": "c957cf127d130a9fef91cd9345bc5e4f580aed521ba2a972a3dbf4a8c9edcf26",
+      "bytes": 2271295,
+      "mtime_ns": 1798777035701521900
+    },
+    "CloudBakes/Cloud_46b83926c48815774069.vdb": {
+      "sha256": "45b7a5402461a0259181e22639662eb32a4e831fc0c1433e80810369ce770c40",
+      "bytes": 10405077,
+      "mtime_ns": 1798777037558070700
+    },
+    "CloudBakes/Cloud_7b9b695888b5ce3a54f2.vdb": {
+      "sha256": "e95345a688d6727e76a891d60bc08ed4fb445d9d7d70ff84cef565cc3a273705",
+      "bytes": 1672481,
+      "mtime_ns": 1798777041364037300
+    },
+    "CloudBakes/Cloud_7d5fc2431b1778603e3d.vdb": {
+      "sha256": "c1b4adcbe236914fc201b2d334da8be655742eda9acadcca2f3e480f32ffc402",
+      "bytes": 31854930,
+      "mtime_ns": 1798777040074971100
+    },
+    "CloudBakes/Cloud_7e7bc3ef022fe5ae83de.vdb": {
+      "sha256": "ac13e3066ab970cf46f0f2031abda82fd4e9fb4def5307d573f2a176c6c04f7e",
+      "bytes": 80335151,
+      "mtime_ns": 1798777032469777300
+    },
+    "CloudBakes/Cloud_d3f378472ce2b9690b7f.vdb": {
+      "sha256": "3cbe508ca1170d259b35446f200747084640b95abf62fc655319ee961d88fdad",
+      "bytes": 13608495,
+      "mtime_ns": 1798777034320991100
+    }
+  },
+  "native_without_addon": true,
+  "saved_sha256": "4603de9eaf7ad61b741fea533d0939d54e37e6da2c07623865e8493742f88d48",
+  "legacy_recipe_sha256": "26f26211058a0e9a7ea8a96f2ca529194a40706f1c6d5cedf707227c8cb53976",
+  "vdb_unchanged": true
+}

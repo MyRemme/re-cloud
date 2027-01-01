@@ -316,21 +316,47 @@ def distance_and_mask(model,mesh):
 def distance_volume(model,mesh):
     return distance_and_mask(model,mesh)[0]
 
-def bake(plan_data,folder,draft,refresh=False,device_factory=None,sequence_file=None):
+def cached_grids(path,key):
+    """A preview file may have changed since its last successful attachment."""
+    import openvdb as v
+    try:
+        meta=v.readAllGridMetadata(str(path))
+        return (len(meta)==2 and {g.name for g in meta}=={'density','sunlight'}
+                and all(g['recipe']==key for g in meta))
+    except Exception:
+        return False
+
+def _grid_values(arr, density, factor=None):
+    """Quantize and check every value in cache-sized slices of the host grid."""
+    flat=arr.reshape(-1) if arr.flags.c_contiguous else None
+    step=256*1024
+    positive=not density
+    for i in range(0,arr.size,step):
+        part=flat[i:i+step] if flat is not None else arr
+        if factor is not None:
+            part*=factor
+            np.rint(part,out=part)
+            part/=factor
+        if not np.isfinite(part).all():
+            return False
+        if not positive and part.max()>0:
+            positive=True
+        if flat is None:
+            break
+    return positive
+
+
+def bake(plan_data,folder,draft,refresh=False,device_factory=None,sequence_file=None,*,device_index=0):
     import openvdb as v
     LAST_STATS.update(cache_hit=False,relight_only=False,sdf_hit=False)
     model,balls,key=plan_data
     folder.mkdir(parents=True,exist_ok=True)
     path=sequence_file or folder/(('Preview_' if draft else 'Cloud_')+key+'.vdb')
-    if path.exists() and not refresh:
-        try:
-            meta=v.readAllGridMetadata(str(path))
-            if {g.name for g in meta}=={'density','sunlight'} and all(g['recipe']==key for g in meta):
-                LAST_STATS['cache_hit']=True
-                return path,True
-        except Exception:pass
+    if path.exists() and not refresh and cached_grids(path,key):
+        LAST_STATS['cache_hit']=True
+        return path,True
     if path.exists() and not sequence_file:path=folder/(path.stem+'_'+uuid.uuid4().hex[:8]+'.vdb')
-    from .device import Driver,ci,cf
+    from .device import Driver,ci,cf,cleanup_step
     shape=model['dims'];n=math.prod(shape)
     args=[ci(k) for k in shape]+[cf(e) for e in model['lower']]+[cf(model['pitch']),cf(model['seed'])]
     unit=model['unit']
@@ -343,7 +369,8 @@ def bake(plan_data,folder,draft,refresh=False,device_factory=None,sequence_file=
         else:
             cached_rho=None
     grids=[]
-    dev=device_factory() if device_factory else Driver()
+    dev=device_factory() if device_factory else Driver(device_index=device_index)
+    cleanup=dev.tidy if device_factory else dev.close
     try:
         if cached_rho is not None:
             LAST_STATS['relight_only']=True
@@ -359,7 +386,13 @@ def bake(plan_data,folder,draft,refresh=False,device_factory=None,sequence_file=
                 p=dev.upload(balls)
                 count=len(balls)
             layers_ptr=dev.upload(np.ascontiguousarray(model['layers'],dtype='f'))
-            rho,dye,water=[dev.allocate(n*4) for _ in range(3)]
+            rho=dev.allocate(n*4)
+            if mask_arr is None:
+                dye=dev.allocate(n*4)
+            # p is a full float32 grid only for a mesh. The density kernel
+            # finishes before illumination, so its SDF upload can then hold
+            # water. No host SDF, mask or raw density is overwritten.
+            water=p if 'mesh' in model else dev.allocate(n*4)
             shell_arg=0. if model.get('baked_shell') else float(model.get('shell',0.))
             cutoff_arg=float(model.get('cutoff',32.*model['boil']))
             extra=[dev.upload(np.asarray(model['weather'],dtype='f'))] if 'weather' in model else []
@@ -367,19 +400,20 @@ def bake(plan_data,folder,draft,refresh=False,device_factory=None,sequence_file=
                     layers_ptr,ci(model['octaves']),cf(model['rough']),cf(shell_arg),
                     cf(model.get('band',0.)),cf(model.get('offset',0.)),cf(cutoff_arg),*extra)
             if mask_arr is not None:
-                mask_ptr=dev.upload(mask_arr)
-                dev.run('apply_mask',n,rho,mask_ptr)
+                # apply_mask is synchronous. illuminate writes all sunlight
+                # values, including empty cells, over the spent mask upload.
+                dye=dev.upload(mask_arr)
+                dev.run('apply_mask',n,rho,dye)
             if not sequence_file and dkey and n*4<=_DENSITY_CACHE_MAX_BYTES:
                 rho_cpu=dev.read(rho,shape)
-                if np.isfinite(rho_cpu).all() and rho_cpu.max()>0:
+                if _grid_values(rho_cpu,True):
                     _density_cache_put(dkey,rho_cpu)
         light_args=[cf(float(model.get(k,1.0))) for k in LIGHT_FIELDS]
         dev.run('illuminate',n,rho,dye,water,*args,cf(unit),cf(model['tint']),cf(model['boost']),
                 *[cf(k) for k in model['sun']],*light_args)
         for name,addr,f in [('density',water,737*unit),('sunlight',dye,520.)]:
             arr=dev.read(addr,shape)
-            arr*=f;np.rint(arr,out=arr);arr/=f
-            if not np.isfinite(arr).all() or (name=='density' and arr.max()<=0):
+            if not _grid_values(arr,name=='density',f):
                 if 'mesh' in model:
                     raise ValueError('空云体，请尝试切换为壳层模式、增大壳厚/膨胀或提高精度')
                 raise ValueError('空云体，请提高精度或放大控制球')
@@ -390,9 +424,11 @@ def bake(plan_data,folder,draft,refresh=False,device_factory=None,sequence_file=
             grid.gridClass=v.GridClass.FOG_VOLUME;grid.saveFloatAsHalf=True;grid.name=name
             grid['recipe']=key
             grids.append(grid)
-    finally:
-        if device_factory:dev.tidy()
-        else:dev.close()
+    except BaseException as error:
+        cleanup_step(error,cleanup)
+        raise
+    else:
+        cleanup()
     tmp=folder/('.'+uuid.uuid4().hex+'.vdb')
     try:
         v.write(str(tmp),grids=grids)

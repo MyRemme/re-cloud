@@ -1,0 +1,49 @@
+{
+  "archive": "re-cloud-1.8.1-playback-252.zip",
+  "sha256": "5154eb75fad62cc8b11b0e5ed50dc8f1388bb9acac0847a060b21343ad7190a5",
+  "size": 7897060,
+  "plugin": "re-cloud-1.8.1.zip",
+  "plugin_sha256": "22f5d4760e1e7b8224cd2e17796b6f2d04a3961a63f3c2ac6d3cda1703120fa1",
+  "producer": "5.2.2 LTS",
+  "tests": {
+    "522": {
+      "status": "PASS",
+      "blender": "5.2.2 LTS",
+      "without_addon": true,
+      "project_sha256": "e7c4623b54158e5ff44c180125eadc6377c5fc13ebd70f405daa565a1de68af8",
+      "handoff_sha256": "8a41a6b0e6759588ea88ce226d16dfe6aebbe4ae21426baa5849ba4b4c7bcef4",
+      "first": 100,
+      "last": 351,
+      "frames": 252,
+      "wrap_frame": 352,
+      "wrap_file": "Cloud_00001.vdb",
+      "grids": [
+        "density",
+        "sunlight"
+      ],
+      "unchanged": true,
+      "manifest_files": 254,
+      "cache_bytes": 18132973
+    },
+    "531": {
+      "status": "PASS",
+      "blender": "5.3.1",
+      "without_addon": true,
+      "project_sha256": "e7c4623b54158e5ff44c180125eadc6377c5fc13ebd70f405daa565a1de68af8",
+      "handoff_sha256": "8a41a6b0e6759588ea88ce226d16dfe6aebbe4ae21426baa5849ba4b4c7bcef4",
+      "first": 100,
+      "last": 351,
+      "frames": 252,
+      "wrap_frame": 352,
+      "wrap_file": "Cloud_00001.vdb",
+      "grids": [
+        "density",
+        "sunlight"
+      ],
+      "unchanged": true,
+      "manifest_files": 254,
+      "cache_bytes": 18132973
+    }
+  },
+  "status": "PASS"
+}

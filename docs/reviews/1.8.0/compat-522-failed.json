@@ -1,0 +1,92 @@
+{
+  "status": "FAIL",
+  "archive": "re-cloud-1.8.0.zip",
+  "version": "1.8.0",
+  "sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+  "files": 66,
+  "previous": {
+    "archive": "re-cloud-1.7.0.zip",
+    "version": "1.7.0",
+    "sha256": "e9703961c97c6c99a22a9c3dee646e514679e78883709ce4b4ca87a3566d8155"
+  },
+  "ptx_sha256": "e94946a9d9efde38cd0db2ef3e423866dbf2c59fed4faf53c798b52d86d253f4",
+  "tests": {
+    "fresh": {
+      "archive": "re-cloud-1.8.0.zip",
+      "version": "1.8.0",
+      "sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "files": 66,
+      "blender": "5.2.2 LTS",
+      "previous": null,
+      "module": "scripts/addons/aurelia_clouds/__init__.py",
+      "runtime_version": [
+        1,
+        8,
+        0
+      ],
+      "icons": 42,
+      "frames": 5,
+      "hits": 0,
+      "clean_profile": true,
+      "status": "PASS"
+    },
+    "upgrade": {
+      "archive": "re-cloud-1.8.0.zip",
+      "version": "1.8.0",
+      "sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "files": 66,
+      "blender": "5.2.2 LTS",
+      "previous": "1.7.0",
+      "module": "scripts/addons/aurelia_clouds/__init__.py",
+      "runtime_version": [
+        1,
+        8,
+        0
+      ],
+      "icons": 42,
+      "legacy_frames": 5,
+      "upgraded_frames": 5,
+      "style": "AZURE",
+      "mix": 0.625,
+      "reopened": true,
+      "hits": 5,
+      "auto_enabled_on_restart": true,
+      "status": "PASS",
+      "restore_backup": {
+        "status": "PASS",
+        "blender": "5.2.2 LTS",
+        "rollback": "1.7.0",
+        "hits": 5,
+        "frames": 5,
+        "verified_bytes": 1848877,
+        "playback": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "clean_profile": true,
+        "previous_sha256": "e9703961c97c6c99a22a9c3dee646e514679e78883709ce4b4ca87a3566d8155",
+        "restored_unchanged": true,
+        "upgrade_preserved_original": true,
+        "original_sha256": {
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00001.vdb": "1985971fe504ed1305e05a6a35f3ceb9dde441354e2a2ba28745ac807a7c63d2",
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00002.vdb": "5b2f802e6cc64cab20c7c91dafcf456f9ecf909d1a8c4ae559ce23ccdd99ea24",
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00003.vdb": "af29844bb9292ae36e7217b17ecb9784ae463a4c3e5a1fbe78e673102d9176cc",
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00004.vdb": "1ba970d4f07318118acc6bbb18dd42ad3275c6f4b32847cd85ea20b4f8f7d190",
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/Cloud_00005.vdb": "647b399e6f7cc6655201041add9998a22d9c056da9d89760dacb03bac9acb6f8",
+          "Volume/Sequences/ba2f51c85e7e435cd1bc/sequence.json": "e79d1253ee1d6b81aa26b9f739a2aa5ded45d2d757c28bc2b4414cd620bc675c",
+          "old.blend": "2108a1b591fe45f4e112da78d5e8e07483091eb1c8da958bfa3cbdf05ff48d7e"
+        }
+      }
+    },
+    "gui": {
+      "status": "FAIL",
+      "error": "CalledProcessError",
+      "log": "gui.log"
+    }
+  },
+  "blender": "5.2.2 LTS"
+}

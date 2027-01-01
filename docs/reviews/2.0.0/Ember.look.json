@@ -1,0 +1,22 @@
+{
+  "format": "re-cloud.art",
+  "version": 1,
+  "kind": "LOOK",
+  "values": {
+    "look_on": true,
+    "look_style": "EMBER",
+    "look_mix": 1.0,
+    "look_fast": false,
+    "look_shadow": 0.47999998927116394,
+    "look_contrast": 1.0499999523162842,
+    "look_peak": 1.0,
+    "haze_amount": 0.7900000214576721,
+    "haze_start": 40.0,
+    "haze_span": 181.0,
+    "haze_color": [
+      1.3600000143051147,
+      0.5600000023841858,
+      0.4300000071525574
+    ]
+  }
+}

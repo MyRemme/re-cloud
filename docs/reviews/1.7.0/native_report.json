@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "blender": "5.3.1",
+  "frames": 252,
+  "first": 100,
+  "last": 351,
+  "repeat": 352,
+  "plugin_enabled": false,
+  "linked_libraries": 0,
+  "verified_grids": [
+    "density",
+    "sunlight"
+  ]
+}

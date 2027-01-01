@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "blender": "5.3.1",
+  "version": [
+    2,
+    0,
+    1
+  ],
+  "checks": {
+    "styles": {
+      "EMBER": [
+        {
+          "strength": 0,
+          "mid_haze": 0.39500001072883606,
+          "lit_rgb_sum": 2.1508630216121674
+        },
+        {
+          "strength": 0.5,
+          "mid_haze": 0.3878040051576026,
+          "lit_rgb_sum": 2.451983869075775
+        },
+        {
+          "strength": 1,
+          "mid_haze": 0.3804332687676019,
+          "lit_rgb_sum": 2.753104656934738
+        }
+      ],
+      "AZURE": [
+        {
+          "strength": 0,
+          "mid_haze": 0.4300000071525574,
+          "lit_rgb_sum": 3.2750564217567444
+        },
+        {
+          "strength": 0.5,
+          "mid_haze": 0.4221663809169763,
+          "lit_rgb_sum": 3.733564257621765
+        },
+        {
+          "strength": 1,
+          "mid_haze": 0.4141425413870182,
+          "lit_rgb_sum": 4.192072033882141
+        }
+      ],
+      "LILAC": [
+        {
+          "strength": 0,
+          "mid_haze": 0.3700000047683716,
+          "lit_rgb_sum": 2.3732617497444153
+        },
+        {
+          "strength": 0.5,
+          "mid_haze": 0.3632594426839381,
+          "lit_rgb_sum": 2.7055183947086334
+        },
+        {
+          "strength": 1,
+          "mid_haze": 0.35635520869565385,
+          "lit_rgb_sum": 3.037774920463562
+        }
+      ],
+      "JADE": [
+        {
+          "strength": 0,
+          "mid_haze": 0.41999998688697815,
+          "lit_rgb_sum": 2.4892985224723816
+        },
+        {
+          "strength": 0.5,
+          "mid_haze": 0.4123485383718755,
+          "lit_rgb_sum": 2.8378003239631653
+        },
+        {
+          "strength": 1,
+          "mid_haze": 0.40451130013627246,
+          "lit_rgb_sum": 3.1863020062446594
+        }
+      ]
+    },
+    "managed_nodes": 11,
+    "recipes": {
+      "v1_fields": 11,
+      "v2_fields": 12,
+      "rejected": 15,
+      "endpoints": [
+        0,
+        1
+      ],
+      "layer_version": 1,
+      "defaults_reset": true,
+      "material_reset": true
+    },
+    "selection": {
+      "shared_import": true,
+      "sync": true,
+      "isolated_update": true,
+      "locked": true,
+      "physical_bypass": true
+    },
+    "original_link": true,
+    "fast_bypass": true,
+    "gpu": false
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "status": "PASS",
+  "baseline": false,
+  "package": {
+    "archive": "re-cloud-2.0.0.zip",
+    "version": "2.0.0",
+    "sha256": "fe7bc7cdadab8feeb259599deba8e780db0fb9cc743bd1049dd1740fa1d4b245",
+    "files": 68
+  },
+  "tests": {
+    "sequence": {
+      "status": "PASS",
+      "blender": "5.2.2 LTS",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "checks": {
+        "checked_frame": {
+          "attached": false,
+          "hits": 33,
+          "message": "任务中止 · Cloud_00002.vdb 已丢失或被改写，请校验续烘"
+        },
+        "replaced_file": {
+          "attached": false,
+          "hits": 33,
+          "message": "任务中止 · Cloud_00002.vdb 已丢失或被改写，请校验续烘"
+        },
+        "manifest": {
+          "attached": false,
+          "hits": 33,
+          "message": "任务中止 · 序列清单已变更，未替换当前云，请校验续烘"
+        },
+        "unchanged_hits": 33,
+        "changed_during_bake": {
+          "published": false,
+          "attached": false
+        },
+        "recovered_hits": 33
+      }
+    },
+    "deform": {
+      "status": "PASS",
+      "baseline": false,
+      "blender": "5.2.2 LTS",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "stale_attached": false,
+      "edited_frame": 2,
+      "first_status": "输入动画、设置或目录已变更，已保留序列，未替换当前云，请重新采样或烘焙",
+      "indexed_key": "881d77d1987a452f34a9",
+      "updated_key": "0788ff4e36ad7d4dd22b",
+      "preserved_frames": 3,
+      "unrelated_edits_allowed": true,
+      "playhead_preserved": true,
+      "corrected_take": true
+    },
+    "interleaved": {
+      "status": "PASS",
+      "blender": "5.2.2 LTS",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "contents_sha256": "49df53429c991a534b37aae7605ad123c023421eaaad473756c6d051b217ae44",
+      "baseline": false,
+      "deform": {
+        "edited_frame": 2,
+        "changed_frames": [
+          2
+        ],
+        "processed_at_edit": 33,
+        "rechecked_at_edit": 6,
+        "stale_attached": false,
+        "first_status": "输入动画、设置或目录已变更，已保留序列，未替换当前云，请重新采样或烘焙",
+        "indexed_key": "e0030320b9cef1f7f3ad",
+        "edited_key": "4a1f09b11440a60d89f5",
+        "corrected_take": true,
+        "original_take_unchanged": true,
+        "playhead_preserved": true,
+        "gain_edit_allowed": true
+      },
+      "scene": {
+        "edited_frame": 5,
+        "changed_frames": [
+          5
+        ],
+        "processed_at_edit": 2,
+        "rechecked_at_edit": 0,
+        "stale_attached": false,
+        "first_status": "输入动画、设置或目录已变更，已保留序列，未替换当前云，请重新采样或烘焙",
+        "indexed_key": "00e1cc7734eb4faad858",
+        "edited_key": "61acfeceaa17532d0f05",
+        "corrected_take": true,
+        "original_take_unchanged": true,
+        "playhead_preserved": true,
+        "gain_edit_allowed": true
+      }
+    },
+    "conflicts": {
+      "status": "PASS",
+      "blender": "5.2.2 LTS",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "baseline": false,
+      "handoff_sha256": "797f7559c44fb0b58f4f767a729268a17a73335dfe2e7891e128cbc936c36785",
+      "cases": {
+        "static_conflict_AB_single": "rejected",
+        "static_conflict_AB_batch": "rejected",
+        "static_conflict_BA_single": "rejected",
+        "static_conflict_BA_batch": "rejected",
+        "static_compatible_AB_single": "shared",
+        "static_compatible_AB_batch": "shared",
+        "static_compatible_BA_single": "shared",
+        "static_compatible_BA_batch": "shared",
+        "mixed_conflict_AB_single": "rejected",
+        "mixed_conflict_AB_batch": "rejected",
+        "mixed_conflict_BA_single": "rejected",
+        "mixed_conflict_BA_batch": "rejected",
+        "mixed_compatible_AB_single": "shared",
+        "mixed_compatible_AB_batch": "shared",
+        "mixed_compatible_BA_single": "shared",
+        "mixed_compatible_BA_batch": "shared",
+        "split_conflict_AB_batch": "rejected",
+        "split_conflict_BA_batch": "rejected",
+        "split_compatible_AB_batch": "shared",
+        "split_compatible_BA_batch": "shared"
+      },
+      "source_unchanged": true,
+      "reproduced": false,
+      "conflicts_blocked": true
+    },
+    "receipt": {
+      "status": "PASS",
+      "blender": "5.2.2 LTS",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "checks": {
+        "single_reader": 4,
+        "single_copy": "rejected",
+        "single_write": "rejected",
+        "single_protected": true,
+        "batch_reader": 5,
+        "batch_copy": "rejected",
+        "batch_write": "rejected",
+        "batch_protected": true
+      },
+      "sha256": {
+        "aurelia_clouds.handoff": "797f7559c44fb0b58f4f767a729268a17a73335dfe2e7891e128cbc936c36785",
+        "aurelia_clouds.batch": "1c487bf013a35b0d44d74bf19fdd8d72337fe280e86ecf2ff482cbf2850aa760",
+        "verify_handoff": "822fc6ec54a5e90d03bfeac6cc432e18e42efa16deb0df796e16a6f95e4c6dd1"
+      }
+    },
+    "layers": {
+      "status": "PASS",
+      "blender": "5.2.2 LTS",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "checks": {
+        "replace_after_read": false,
+        "groups_after_generate": 2,
+        "first_layer_retained": true,
+        "native_references": true,
+        "latest_snapshot": true,
+        "user_material_preserved": true,
+        "explicit_replace_preserved": true,
+        "lock_shape": true,
+        "lock_references": true,
+        "lock_wind": true,
+        "unlocked_group": true,
+        "invalid_enum": true,
+        "range": true,
+        "wrong_layer": true,
+        "missing_object": true,
+        "unknown": true,
+        "duplicate_field": true,
+        "rollback": true,
+        "recovery": true,
+        "effective_ranges": {
+          "sea_scale_min": 1.0,
+          "sea_scale_max": 2.0,
+          "sea_lod_near": 150.0,
+          "sea_lod_mid": 155.0
+        },
+        "generation_preserved_inputs": true,
+        "legacy_read": true,
+        "invalid_legacy_rejected": 6,
+        "external_rejected": 2,
+        "current_strict": true,
+        "vdb_unchanged": true
+      },
+      "bake": "local OpenVDB fixture"
+    },
+    "sync": {
+      "status": "PASS",
+      "blender": "5.2.2 LTS",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "checks": {
+        "seed_changed_on_error": [
+          false,
+          false
+        ],
+        "curves_replaced_on_error": [
+          false,
+          false
+        ],
+        "damaged_paste": true,
+        "damaged_preset": true,
+        "rolled_back_bindings": 2,
+        "batch": true,
+        "locks": true,
+        "skipped_sequence": true,
+        "shared_volume": true,
+        "independent_curves": true,
+        "artist_ramp": true,
+        "artist_link": true,
+        "paste": true,
+        "preset": true,
+        "scene_defaults": true,
+        "restored_artist_link": true
+      }
+    },
+    "palette": {
+      "status": "PASS",
+      "blender": "5.2.2 LTS",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "checks": {
+        "cross_palette": "Peak_0 gold -> Summit_1 high",
+        "same_palette": "Crown_0 high -> Summit_1 high",
+        "artist_ramp_preserved": true,
+        "hybrid_albedo": true,
+        "isolated_instance": true,
+        "light_lock": true,
+        "shape_lock": true,
+        "model_dimensions": true,
+        "edited_dimensions": true,
+        "volume_bindings_preserved": true,
+        "stale_after_unlock": false,
+        "paste_no_look": "Peak_0 gold -> Aurora_0 leeward"
+      },
+      "unlock": "check"
+    },
+    "preview": {
+      "status": "PASS",
+      "baseline": false,
+      "blender": "5.2.2 LTS",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "worker": "scripted",
+      "checks": {
+        "volume": {
+          "stale_attached": false,
+          "resumed_on_seed_edit": true
+        },
+        "path": {
+          "stale_attached": false,
+          "resumed_on_seed_edit": true,
+          "scrub_protected": true,
+          "other_bake_protected": true
+        },
+        "provisional": {
+          "stale_attached": false,
+          "resumed_on_seed_edit": true
+        },
+        "unrelated": {
+          "camera_edit": true,
+          "renamed": true,
+          "shared_repaint": true
+        },
+        "look": {
+          "camera_edit": true,
+          "renamed": true,
+          "shared_repaint": true
+        },
+        "sea": {
+          "stale_attached": false,
+          "resumed_on_seed_edit": true
+        },
+        "scene": {
+          "stale_attached": false,
+          "resumed_on_seed_edit": true
+        }
+      }
+    },
+    "scheduler": {
+      "status": "PASS",
+      "blender": "5.2.2 LTS",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "clock": "controlled",
+      "worker": "scripted",
+      "checks": {
+        "single_ms": {
+          "debounce": 55,
+          "submit": 35,
+          "busy": 35,
+          "apply": 45,
+          "idle": 75,
+          "hot_density_immediate": true
+        },
+        "shared": {
+          "instances": 16,
+          "submissions_per_target": 1,
+          "turn_ms": 16.0,
+          "idle_ms": 75,
+          "not_submitted_at_ms": 159,
+          "first_submit_at_ms": 161,
+          "reset_on_second_edit": true
+        },
+        "selection": {
+          "discarded_stale": true,
+          "unrelated_ms": 140,
+          "disabled_ms": 200,
+          "active_cloud_uses_single_delays": true
+        }
+      }
+    }
+  },
+  "seconds": {
+    "sequence": 14.104,
+    "deform": 6.884,
+    "interleaved": 15.77,
+    "conflicts": 23.647,
+    "receipt": 11.243,
+    "layers": 3.507,
+    "sync": 2.362,
+    "palette": 1.517,
+    "preview": 1.276,
+    "scheduler": 1.608
+  },
+  "blender": "5.2.2 LTS"
+}

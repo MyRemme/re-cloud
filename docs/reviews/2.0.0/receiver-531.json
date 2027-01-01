@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "blender": "5.3.1",
+  "without_addon": true,
+  "shots": [
+    {
+      "name": "01 晨光",
+      "project": "Shot_001.blend",
+      "start": 7,
+      "end": 11,
+      "objects": 2,
+      "lens": 38,
+      "sequence_frames": [
+        "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00001.vdb",
+        "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00002.vdb",
+        "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00003.vdb",
+        "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00004.vdb",
+        "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00005.vdb"
+      ],
+      "volume_reads": 10
+    },
+    {
+      "name": "02 远景",
+      "project": "Shot_002.blend",
+      "start": 8,
+      "end": 10,
+      "objects": 3,
+      "lens": 58,
+      "sequence_frames": [
+        "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00002.vdb",
+        "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00003.vdb",
+        "CloudBakes/Sequences/0001_c73bbf6f692380e36870/Cloud_00004.vdb"
+      ],
+      "volume_reads": 9
+    }
+  ],
+  "archive": "re-cloud-2.0.0-shots.zip",
+  "sha256": "e82b30841852197e7f82e63d43fe474f830c8e133b5f49ae217e5f9526ea3c80",
+  "delivery_unchanged": true
+}

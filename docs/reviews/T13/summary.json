@@ -1,0 +1,1009 @@
+{
+  "status": "PASS",
+  "run": {
+    "status": "PASS",
+    "archive": "re-cloud-1.7.0.zip",
+    "version": [
+      1,
+      7,
+      0
+    ],
+    "sha256": "e9703961c97c6c99a22a9c3dee646e514679e78883709ce4b4ca87a3566d8155",
+    "repeats": 20,
+    "cases": [
+      "single",
+      "instances16",
+      "sea30",
+      "sequence48"
+    ],
+    "warmup_pairs": 1,
+    "clock": "perf_counter_ns",
+    "blender": "Blender 5.3.1",
+    "scripts": {
+      "bench.py": "0a3490b4dcd6555de6dc840bd0b97eeeb8b5360e7a34c281953c08106dcd4d86",
+      "memory.py": "f7d018c0a43a968d319eb55284760427ac3d34e8faf737ca8316611f1d5b4ea7",
+      "run.py": "f48e1ff78fff00bebd8e672fd48ec88c8596337d2f9c39eb1bc7d17f4c32d4bc",
+      "bench_sequence.py": "e19f323b7a3dfca6836303b0ae176f494f1254fb1608b70ee905f26aed2f7d21"
+    }
+  },
+  "statistics": "median and nearest rank P95, index 0 excluded",
+  "samples": 160,
+  "trials_sha256": "83a12e8cad4977e5c9294bdb541fcc8d294da815b99dbbd78ab508d6c5ac9be5",
+  "memory_sha256": "83240b3765808a0531b0713cc24fa939e7ded89c6f90407dc4dc164d31dd3841",
+  "results": {
+    "single": {
+      "stimulus": {
+        "rotation": [
+          [
+            0.92,
+            -0.21,
+            0.14
+          ],
+          [
+            0.92,
+            -0.21,
+            1.24
+          ]
+        ],
+        "seed": 13,
+        "preview": 160,
+        "objects": 1,
+        "unique": 1,
+        "unchanged_density": 1,
+        "grid_sha256": "616de0b1cd55c9800df5a57afb829d48ffccc4e36f18e8eb94007a5c0ef12d11"
+      },
+      "memory": {
+        "source": "NVML",
+        "gpu_index": 0,
+        "gpu": "NVIDIA GeForce RTX 4060",
+        "driver": "617.14",
+        "clock": "time.perf_counter_ns",
+        "interval_ms": 20.0,
+        "samples": 857,
+        "peak_mib": 4833.551,
+        "max_interval_ms": 29.24595,
+        "max_query_ms": 2.7099,
+        "scope": "whole_device",
+        "notes": [
+          "整卡显存含驱动预留及其他进程占用，不能单独归因于 Blender。",
+          "时间戳取显存查询起止中点。调度抖动与驱动刷新周期可能使采样漏掉短时峰值。",
+          "利用率与温度仅供参考，驱动不支持时留空。"
+        ],
+        "first_ns": 6194758707700,
+        "total_mib": 8188.0,
+        "last_ns": 6211879607400,
+        "mean_interval_ms": 20.00105105140187,
+        "status": "PASS"
+      },
+      "cold": {
+        "n": 20,
+        "first_ms": {
+          "median": 543.52,
+          "p95": 617.771,
+          "min": 505.863,
+          "max": 626.461
+        },
+        "stable_ms": {
+          "median": 543.52,
+          "p95": 617.771,
+          "min": 505.863,
+          "max": 626.461
+        },
+        "peak_mib": {
+          "median": 4804.645,
+          "p95": 4829.801,
+          "min": 3760.488,
+          "max": 4833.551
+        },
+        "pre_mib": {
+          "median": 4682.871,
+          "p95": 4736.934,
+          "min": 3701.746,
+          "max": 4736.934
+        },
+        "gpu_samples": {
+          "median": 28.0,
+          "p95": 31.0,
+          "min": 25.0,
+          "max": 31.0
+        },
+        "mean_gpu_pct": {
+          "median": 100.0,
+          "p95": 100.0,
+          "min": 90.74,
+          "max": 100.0
+        },
+        "pre_gpu_pct": {
+          "median": 100.0,
+          "p95": 100.0,
+          "min": 92.0,
+          "max": 100.0
+        },
+        "pre_temp_c": {
+          "median": 57.0,
+          "p95": 58.0,
+          "min": 50.0,
+          "max": 58.0
+        },
+        "reused": {
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "requests": {
+          "median": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "worker_calc_ms": {
+          "median": 33.797,
+          "p95": 37.441,
+          "min": 30.285,
+          "max": 39.247
+        },
+        "first_submit_ms": {
+          "median": 167.513,
+          "p95": 167.868,
+          "min": 167.117,
+          "max": 174.764
+        },
+        "wait_ms": {
+          "median": 519.405,
+          "p95": 591.556,
+          "min": 483.932,
+          "max": 597.802
+        },
+        "response_ms": {
+          "median": 368.936,
+          "p95": 442.832,
+          "min": 330.954,
+          "max": 450.767
+        },
+        "poll_ms": {
+          "median": 24.269,
+          "p95": 28.536,
+          "min": 19.786,
+          "max": 34.745
+        },
+        "assign_ms": {
+          "median": 0.966,
+          "p95": 1.209,
+          "min": 0.73,
+          "max": 1.326
+        },
+        "relights": {
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "polls": {
+          "median": 14.0,
+          "p95": 16.0,
+          "min": 13.0,
+          "max": 16.0
+        }
+      },
+      "hit": {
+        "n": 20,
+        "first_ms": {
+          "median": 43.672,
+          "p95": 45.87,
+          "min": 40.777,
+          "max": 48.139
+        },
+        "stable_ms": {
+          "median": 43.672,
+          "p95": 45.87,
+          "min": 40.777,
+          "max": 48.139
+        },
+        "peak_mib": {
+          "median": 4779.488,
+          "p95": 4829.801,
+          "min": 2874.363,
+          "max": 4833.551
+        },
+        "pre_mib": {
+          "median": 4779.488,
+          "p95": 4829.801,
+          "min": 2867.363,
+          "max": 4833.551
+        },
+        "gpu_samples": {
+          "median": 2.0,
+          "p95": 3.0,
+          "min": 2.0,
+          "max": 3.0
+        },
+        "mean_gpu_pct": {
+          "median": 100.0,
+          "p95": 100.0,
+          "min": 92.0,
+          "max": 100.0
+        },
+        "pre_gpu_pct": {
+          "median": 100.0,
+          "p95": 100.0,
+          "min": 92.0,
+          "max": 100.0
+        },
+        "pre_temp_c": {
+          "median": 57.0,
+          "p95": 58.0,
+          "min": 50.0,
+          "max": 58.0
+        },
+        "reused": {
+          "median": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "requests": {
+          "median": 1.0,
+          "p95": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "worker_calc_ms": {
+          "median": 0.98,
+          "p95": 1.213,
+          "min": 0.688,
+          "max": 1.251
+        },
+        "first_submit_ms": {
+          "median": 0.587,
+          "p95": 0.701,
+          "min": 0.453,
+          "max": 0.796
+        },
+        "wait_ms": {
+          "median": 35.367,
+          "p95": 35.693,
+          "min": 35.035,
+          "max": 36.188
+        },
+        "response_ms": {
+          "median": 41.17,
+          "p95": 42.193,
+          "min": 38.31,
+          "max": 44.71
+        },
+        "poll_ms": {
+          "median": 8.25,
+          "p95": 10.118,
+          "min": 5.285,
+          "max": 12.928
+        },
+        "assign_ms": {
+          "median": 0.635,
+          "p95": 0.781,
+          "min": 0.496,
+          "max": 1.171
+        },
+        "relights": {
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "polls": {
+          "median": 2.0,
+          "p95": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        }
+      }
+    },
+    "instances16": {
+      "stimulus": {
+        "rotation": [
+          [
+            0.92,
+            -0.21,
+            0.14
+          ],
+          [
+            0.92,
+            -0.21,
+            1.24
+          ]
+        ],
+        "seed": 13,
+        "preview": 160,
+        "objects": 16,
+        "unique": 1,
+        "unchanged_density": 16,
+        "grid_sha256": "c733c11fbc68693b511474ab20fbae694c0c340f73cedd80b6ddfef15bfd238a"
+      },
+      "memory": {
+        "source": "NVML",
+        "gpu_index": 0,
+        "gpu": "NVIDIA GeForce RTX 4060",
+        "driver": "617.14",
+        "clock": "time.perf_counter_ns",
+        "interval_ms": 20.0,
+        "samples": 6274,
+        "peak_mib": 5022.727,
+        "max_interval_ms": 29.9772,
+        "max_query_ms": 3.888,
+        "scope": "whole_device",
+        "notes": [
+          "整卡显存含驱动预留及其他进程占用，不能单独归因于 Blender。",
+          "时间戳取显存查询起止中点。调度抖动与驱动刷新周期可能使采样漏掉短时峰值。",
+          "利用率与温度仅供参考，驱动不支持时留空。"
+        ],
+        "first_ns": 6211899944050,
+        "total_mib": 8188.0,
+        "last_ns": 6337361533200,
+        "mean_interval_ms": 20.0002533317392,
+        "status": "PASS"
+      },
+      "cold": {
+        "n": 20,
+        "first_ms": {
+          "median": 1270.638,
+          "p95": 1356.806,
+          "min": 1229.536,
+          "max": 1403.919
+        },
+        "stable_ms": {
+          "median": 3491.011,
+          "p95": 3583.581,
+          "min": 3451.406,
+          "max": 3597.198
+        },
+        "peak_mib": {
+          "median": 4779.926,
+          "p95": 4825.664,
+          "min": 4598.789,
+          "max": 4935.422
+        },
+        "pre_mib": {
+          "median": 4682.746,
+          "p95": 4708.484,
+          "min": 2759.172,
+          "max": 4926.109
+        },
+        "gpu_samples": {
+          "median": 175.0,
+          "p95": 179.0,
+          "min": 173.0,
+          "max": 180.0
+        },
+        "mean_gpu_pct": {
+          "median": 99.665,
+          "p95": 100.0,
+          "min": 74.18,
+          "max": 100.0
+        },
+        "pre_gpu_pct": {
+          "median": 100.0,
+          "p95": 100.0,
+          "min": 10.0,
+          "max": 100.0
+        },
+        "pre_temp_c": {
+          "median": 57.0,
+          "p95": 58.0,
+          "min": 49.0,
+          "max": 59.0
+        },
+        "reused": {
+          "median": 15.0,
+          "p95": 15.0,
+          "min": 15.0,
+          "max": 15.0
+        },
+        "requests": {
+          "median": 16.0,
+          "p95": 16.0,
+          "min": 16.0,
+          "max": 16.0
+        },
+        "worker_calc_ms": {
+          "median": 45.676,
+          "p95": 59.79,
+          "min": 43.368,
+          "max": 61.013
+        },
+        "first_submit_ms": {
+          "median": 893.889,
+          "p95": 901.123,
+          "min": 891.731,
+          "max": 916.662
+        },
+        "wait_ms": {
+          "median": 3363.228,
+          "p95": 3447.153,
+          "min": 3314.842,
+          "max": 3479.147
+        },
+        "response_ms": {
+          "median": 957.041,
+          "p95": 1021.462,
+          "min": 915.214,
+          "max": 1033.471
+        },
+        "poll_ms": {
+          "median": 126.686,
+          "p95": 168.591,
+          "min": 93.108,
+          "max": 171.617
+        },
+        "assign_ms": {
+          "median": 10.325,
+          "p95": 12.2,
+          "min": 9.332,
+          "max": 12.846
+        },
+        "relights": {
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "polls": {
+          "median": 73.0,
+          "p95": 75.0,
+          "min": 72.0,
+          "max": 76.0
+        }
+      },
+      "hit": {
+        "n": 20,
+        "first_ms": {
+          "median": 880.453,
+          "p95": 892.294,
+          "min": 874.324,
+          "max": 898.29
+        },
+        "stable_ms": {
+          "median": 2190.484,
+          "p95": 2225.738,
+          "min": 2141.552,
+          "max": 2231.241
+        },
+        "peak_mib": {
+          "median": 4779.926,
+          "p95": 4858.102,
+          "min": 4594.102,
+          "max": 5002.227
+        },
+        "pre_mib": {
+          "median": 4779.645,
+          "p95": 4814.727,
+          "min": 4175.852,
+          "max": 4858.102
+        },
+        "gpu_samples": {
+          "median": 109.5,
+          "p95": 112.0,
+          "min": 107.0,
+          "max": 112.0
+        },
+        "mean_gpu_pct": {
+          "median": 99.78,
+          "p95": 100.0,
+          "min": 78.63,
+          "max": 100.0
+        },
+        "pre_gpu_pct": {
+          "median": 100.0,
+          "p95": 100.0,
+          "min": 99.0,
+          "max": 100.0
+        },
+        "pre_temp_c": {
+          "median": 57.5,
+          "p95": 58.0,
+          "min": 56.0,
+          "max": 58.0
+        },
+        "reused": {
+          "median": 16.0,
+          "p95": 16.0,
+          "min": 16.0,
+          "max": 16.0
+        },
+        "requests": {
+          "median": 16.0,
+          "p95": 16.0,
+          "min": 16.0,
+          "max": 16.0
+        },
+        "worker_calc_ms": {
+          "median": 14.165,
+          "p95": 15.721,
+          "min": 11.56,
+          "max": 16.595
+        },
+        "first_submit_ms": {
+          "median": 837.672,
+          "p95": 852.307,
+          "min": 835.361,
+          "max": 853.535
+        },
+        "wait_ms": {
+          "median": 2078.867,
+          "p95": 2088.168,
+          "min": 2072.407,
+          "max": 2097.387
+        },
+        "response_ms": {
+          "median": 605.741,
+          "p95": 659.384,
+          "min": 587.226,
+          "max": 664.081
+        },
+        "poll_ms": {
+          "median": 105.917,
+          "p95": 146.411,
+          "min": 66.106,
+          "max": 150.365
+        },
+        "assign_ms": {
+          "median": 10.506,
+          "p95": 12.932,
+          "min": 8.67,
+          "max": 13.067
+        },
+        "relights": {
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "polls": {
+          "median": 47.0,
+          "p95": 47.0,
+          "min": 47.0,
+          "max": 47.0
+        }
+      }
+    },
+    "sea30": {
+      "stimulus": {
+        "rotation": [
+          [
+            0.92,
+            -0.21,
+            0.14
+          ],
+          [
+            0.92,
+            -0.21,
+            1.24
+          ]
+        ],
+        "seed": 13,
+        "preview": 160,
+        "objects": 30,
+        "unique": 30,
+        "unchanged_density": 30,
+        "grid_sha256": "7183268abbf9e8d593c981eb09193fbcb4d7e8d17d0216edf569c177cc892e6c"
+      },
+      "memory": {
+        "source": "NVML",
+        "gpu_index": 0,
+        "gpu": "NVIDIA GeForce RTX 4060",
+        "driver": "617.14",
+        "clock": "time.perf_counter_ns",
+        "interval_ms": 20.0,
+        "samples": 12750,
+        "peak_mib": 4929.008,
+        "max_interval_ms": 30.489,
+        "max_query_ms": 0.6433,
+        "scope": "whole_device",
+        "notes": [
+          "整卡显存含驱动预留及其他进程占用，不能单独归因于 Blender。",
+          "时间戳取显存查询起止中点。调度抖动与驱动刷新周期可能使采样漏掉短时峰值。",
+          "利用率与温度仅供参考，驱动不支持时留空。"
+        ],
+        "first_ns": 6337388148550,
+        "total_mib": 8188.0,
+        "last_ns": 6592369069150,
+        "mean_interval_ms": 20.000072209585067,
+        "status": "PASS"
+      },
+      "cold": {
+        "n": 20,
+        "first_ms": {
+          "median": 2051.6,
+          "p95": 2065.268,
+          "min": 1977.264,
+          "max": 2066.361
+        },
+        "stable_ms": {
+          "median": 6245.285,
+          "p95": 6435.34,
+          "min": 6153.863,
+          "max": 7568.709
+        },
+        "peak_mib": {
+          "median": 4661.198,
+          "p95": 4913.32,
+          "min": 3170.883,
+          "max": 4929.008
+        },
+        "pre_mib": {
+          "median": 4417.145,
+          "p95": 4585.145,
+          "min": 2172.105,
+          "max": 4636.582
+        },
+        "gpu_samples": {
+          "median": 312.0,
+          "p95": 321.0,
+          "min": 308.0,
+          "max": 379.0
+        },
+        "mean_gpu_pct": {
+          "median": 95.235,
+          "p95": 100.0,
+          "min": 3.45,
+          "max": 100.0
+        },
+        "pre_gpu_pct": {
+          "median": 100.0,
+          "p95": 100.0,
+          "min": 4.0,
+          "max": 100.0
+        },
+        "pre_temp_c": {
+          "median": 57.0,
+          "p95": 59.0,
+          "min": 38.0,
+          "max": 59.0
+        },
+        "reused": {
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "requests": {
+          "median": 30.0,
+          "p95": 30.0,
+          "min": 30.0,
+          "max": 30.0
+        },
+        "worker_calc_ms": {
+          "median": 444.593,
+          "p95": 525.955,
+          "min": 405.31,
+          "max": 1155.922
+        },
+        "first_submit_ms": {
+          "median": 1684.446,
+          "p95": 1691.398,
+          "min": 1673.81,
+          "max": 1702.226
+        },
+        "wait_ms": {
+          "median": 6037.296,
+          "p95": 6072.523,
+          "min": 5960.496,
+          "max": 7056.472
+        },
+        "response_ms": {
+          "median": 1438.855,
+          "p95": 1599.76,
+          "min": 1366.168,
+          "max": 2437.894
+        },
+        "poll_ms": {
+          "median": 218.315,
+          "p95": 362.11,
+          "min": 188.315,
+          "max": 511.136
+        },
+        "assign_ms": {
+          "median": 28.017,
+          "p95": 36.021,
+          "min": 26.327,
+          "max": 51.346
+        },
+        "relights": {
+          "median": 24.0,
+          "p95": 24.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "polls": {
+          "median": 129.0,
+          "p95": 129.0,
+          "min": 127.0,
+          "max": 147.0
+        }
+      },
+      "hit": {
+        "n": 20,
+        "first_ms": {
+          "median": 1666.715,
+          "p95": 1693.406,
+          "min": 1658.868,
+          "max": 1714.71
+        },
+        "stable_ms": {
+          "median": 4142.089,
+          "p95": 4277.094,
+          "min": 4117.413,
+          "max": 4363.446
+        },
+        "peak_mib": {
+          "median": 4663.887,
+          "p95": 4927.883,
+          "min": 2863.336,
+          "max": 4928.508
+        },
+        "pre_mib": {
+          "median": 3734.851,
+          "p95": 4663.887,
+          "min": 2519.262,
+          "max": 4757.262
+        },
+        "gpu_samples": {
+          "median": 207.0,
+          "p95": 214.0,
+          "min": 206.0,
+          "max": 219.0
+        },
+        "mean_gpu_pct": {
+          "median": 94.165,
+          "p95": 100.0,
+          "min": 5.62,
+          "max": 100.0
+        },
+        "pre_gpu_pct": {
+          "median": 100.0,
+          "p95": 100.0,
+          "min": 2.0,
+          "max": 100.0
+        },
+        "pre_temp_c": {
+          "median": 57.0,
+          "p95": 58.0,
+          "min": 40.0,
+          "max": 59.0
+        },
+        "reused": {
+          "median": 30.0,
+          "p95": 30.0,
+          "min": 30.0,
+          "max": 30.0
+        },
+        "requests": {
+          "median": 30.0,
+          "p95": 30.0,
+          "min": 30.0,
+          "max": 30.0
+        },
+        "worker_calc_ms": {
+          "median": 28.367,
+          "p95": 35.855,
+          "min": 26.326,
+          "max": 38.608
+        },
+        "first_submit_ms": {
+          "median": 1625.204,
+          "p95": 1650.101,
+          "min": 1619.64,
+          "max": 1664.691
+        },
+        "wait_ms": {
+          "median": 3987.197,
+          "p95": 4021.694,
+          "min": 3977.537,
+          "max": 4043.423
+        },
+        "response_ms": {
+          "median": 1115.415,
+          "p95": 1239.11,
+          "min": 1100.993,
+          "max": 1254.555
+        },
+        "poll_ms": {
+          "median": 157.345,
+          "p95": 286.987,
+          "min": 137.822,
+          "max": 319.371
+        },
+        "assign_ms": {
+          "median": 20.585,
+          "p95": 28.456,
+          "min": 18.779,
+          "max": 34.696
+        },
+        "relights": {
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "polls": {
+          "median": 89.0,
+          "p95": 89.0,
+          "min": 89.0,
+          "max": 89.0
+        }
+      }
+    },
+    "sequence48": {
+      "stimulus": {
+        "frames": 48,
+        "resolution": 64,
+        "art": "盛夏积云",
+        "seed": 13,
+        "sampling": "FIXED",
+        "fps": 24,
+        "operation": "SEQ_START",
+        "recipe_sha256": "d409a56e5e8dadc4a7f85d013e5e32a451e80b8c63aefd883f90d110a6011728"
+      },
+      "memory": {
+        "source": "NVML",
+        "gpu_index": 0,
+        "gpu": "NVIDIA GeForce RTX 4060",
+        "driver": "617.14",
+        "clock": "time.perf_counter_ns",
+        "interval_ms": 20.0,
+        "samples": 2494,
+        "peak_mib": 4811.016,
+        "max_interval_ms": 30.68865,
+        "max_query_ms": 0.5124,
+        "scope": "whole_device",
+        "notes": [
+          "整卡显存含驱动预留及其他进程占用，不能单独归因于 Blender。",
+          "时间戳取显存查询起止中点。调度抖动与驱动刷新周期可能使采样漏掉短时峰值。",
+          "利用率与温度仅供参考，驱动不支持时留空。"
+        ],
+        "first_ns": 6592395229150,
+        "total_mib": 8188.0,
+        "last_ns": 6642255735050,
+        "mean_interval_ms": 20.000202928198956,
+        "status": "PASS"
+      },
+      "cold": {
+        "n": 20,
+        "first_ms": {
+          "median": 1847.754,
+          "p95": 2079.852,
+          "min": 1768.33,
+          "max": 2851.449
+        },
+        "stable_ms": {
+          "median": 1847.754,
+          "p95": 2079.852,
+          "min": 1768.33,
+          "max": 2851.449
+        },
+        "peak_mib": {
+          "median": 3788.976,
+          "p95": 4740.07,
+          "min": 3145.07,
+          "max": 4740.07
+        },
+        "pre_mib": {
+          "median": 3682.891,
+          "p95": 3725.703,
+          "min": 2168.293,
+          "max": 3792.391
+        },
+        "gpu_samples": {
+          "median": 92.5,
+          "p95": 104.0,
+          "min": 88.0,
+          "max": 143.0
+        },
+        "mean_gpu_pct": {
+          "median": 33.305,
+          "p95": 98.92,
+          "min": 2.13,
+          "max": 100.0
+        },
+        "pre_gpu_pct": {
+          "median": 17.0,
+          "p95": 100.0,
+          "min": 2.0,
+          "max": 100.0
+        },
+        "pre_temp_c": {
+          "median": 44.0,
+          "p95": 54.0,
+          "min": 39.0,
+          "max": 54.0
+        },
+        "reused": {
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_file_ms": {
+          "median": 310.163,
+          "p95": 423.88,
+          "min": 256.242,
+          "max": 505.154
+        },
+        "poll_count": {
+          "median": 59.5,
+          "p95": 66.0,
+          "min": 57.0,
+          "max": 86.0
+        }
+      },
+      "hit": {
+        "n": 20,
+        "first_ms": {
+          "median": 267.075,
+          "p95": 400.539,
+          "min": 232.284,
+          "max": 591.913
+        },
+        "stable_ms": {
+          "median": 267.075,
+          "p95": 400.539,
+          "min": 232.284,
+          "max": 591.913
+        },
+        "peak_mib": {
+          "median": 3683.016,
+          "p95": 4655.453,
+          "min": 2168.293,
+          "max": 4811.016
+        },
+        "pre_mib": {
+          "median": 3611.485,
+          "p95": 3725.703,
+          "min": 2168.293,
+          "max": 4290.078
+        },
+        "gpu_samples": {
+          "median": 13.5,
+          "p95": 20.0,
+          "min": 12.0,
+          "max": 30.0
+        },
+        "mean_gpu_pct": {
+          "median": 12.145,
+          "p95": 100.0,
+          "min": 2.0,
+          "max": 100.0
+        },
+        "pre_gpu_pct": {
+          "median": 17.0,
+          "p95": 100.0,
+          "min": 2.0,
+          "max": 100.0
+        },
+        "pre_temp_c": {
+          "median": 44.0,
+          "p95": 54.0,
+          "min": 39.0,
+          "max": 54.0
+        },
+        "reused": {
+          "median": 48.0,
+          "p95": 48.0,
+          "min": 48.0,
+          "max": 48.0
+        },
+        "first_file_ms": {
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "poll_count": {
+          "median": 9.0,
+          "p95": 13.0,
+          "min": 8.0,
+          "max": 14.0
+        }
+      }
+    }
+  }
+}

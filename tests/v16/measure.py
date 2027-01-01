@@ -12,14 +12,17 @@ root = here.parents[1]
 renders = here/'renders'
 docs = root/'docs'/'v16'
 archive = root/'re-cloud-1.6.0.zip'
-sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+
+
+def historical_sha():
+    return hashlib.sha256(archive.read_bytes()).hexdigest()
 
 
 def load(folder,name):
     data = json.loads((renders/folder/(name+'.json')).read_bytes())
     assert data['status']=='PASS' and data['vdb_unchanged']
     if data.get('mode')!='native':
-        assert data['archive_sha256']==sha
+        assert data['archive_sha256']==historical_sha()
     return data
 
 
@@ -38,10 +41,16 @@ def difference(a,b):
 
 
 def settings(data):
-    return {k:data['shot'][k] for k in ('engine','resolution','samples','seed','step','transform','look','exposure','lens')}
+    shot = data['shot']
+    keys = ('engine','resolution','samples','transform','look','exposure','lens')
+    if shot['engine'] == 'BLENDER_EEVEE':
+        # Archived 1.6.0 measurements predate recording this setting.
+        return {k:shot[k] for k in (*keys,'volumetric_tile_size') if k in shot}
+    return {k:shot[k] for k in (*keys,'seed','step')}
 
 
 def summary():
+    sha = historical_sha()
     report = {'archive':archive.name,'sha256':sha,'studies':{}}
     for key in ['Ember','Azure','Lilac','Jade']:
         shot = load('final',key+'_pair')

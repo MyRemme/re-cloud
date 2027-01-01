@@ -1,0 +1,1305 @@
+{
+  "technical_status": "PASS",
+  "failures": [],
+  "visual_review": "REQUIRED",
+  "rgb_sha256": {
+    "original": "7e7787f254ebb965df413b2286fcb973d4ddaaf63c2c54d267b56f91f6aede03",
+    "baseline": "3ad07ba2e6cf08fc27faa7817b749f708e53d47ac23ae698dd4af6e0f1c1c85a",
+    "default": "3ad07ba2e6cf08fc27faa7817b749f708e53d47ac23ae698dd4af6e0f1c1c85a",
+    "enhanced": "633fd25a204d6f077aa48bd31d6678ce8aabe6f325c6c782f4df28db7dc8b49c",
+    "restored": "3ad07ba2e6cf08fc27faa7817b749f708e53d47ac23ae698dd4af6e0f1c1c85a",
+    "legacy": "3ad07ba2e6cf08fc27faa7817b749f708e53d47ac23ae698dd4af6e0f1c1c85a",
+    "off": "7e7787f254ebb965df413b2286fcb973d4ddaaf63c2c54d267b56f91f6aede03",
+    "native": "633fd25a204d6f077aa48bd31d6678ce8aabe6f325c6c782f4df28db7dc8b49c"
+  },
+  "comparisons": {
+    "default_vs_baseline": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "restored_vs_default": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "off_vs_original": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "native_vs_enhanced": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "enhanced_vs_default": {
+      "pixels_changed": 498424,
+      "max_8bit": 18,
+      "mean_8bit": 1.4840216
+    },
+    "legacy_vs_baseline": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "original_vs_163": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "baseline_vs_163": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    },
+    "sky_enhanced_vs_default": {
+      "pixels_changed": 0,
+      "max_8bit": 0,
+      "mean_8bit": 0.0
+    }
+  },
+  "boxes_xyxy": {
+    "grid": [
+      520,
+      375,
+      720,
+      520
+    ],
+    "rim": [
+      805,
+      97,
+      1130,
+      231
+    ],
+    "detail": [
+      850,
+      224,
+      1060,
+      384
+    ],
+    "shadow": [
+      918,
+      489,
+      1110,
+      580
+    ],
+    "middle": [
+      357,
+      531,
+      430,
+      552
+    ],
+    "far": [
+      305,
+      459,
+      382,
+      483
+    ],
+    "sky": [
+      490,
+      40,
+      735,
+      160
+    ]
+  },
+  "stats": {
+    "default": {
+      "grid": {
+        "pixels": 29000,
+        "mean_rgb": [
+          180.3661,
+          148.4818,
+          136.5541
+        ],
+        "mean_y": 154.3992,
+        "p01_p05_p50_p95_p99": [
+          49.225,
+          54.6502,
+          180.0468,
+          204.1811,
+          210.9656
+        ],
+        "contrast_p95_p05": 149.5309,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 4.84745,
+        "fine_rms_1_3": 0.93331,
+        "diagonal_rms_8bit": 1.04871,
+        "peak_power_share": 0.009452
+      },
+      "rim": {
+        "pixels": 43550,
+        "mean_rgb": [
+          148.3429,
+          121.618,
+          131.6756
+        ],
+        "mean_y": 128.0259,
+        "p01_p05_p50_p95_p99": [
+          66.4456,
+          71.0834,
+          112.646,
+          202.3959,
+          215.1874
+        ],
+        "contrast_p95_p05": 131.3125,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 7.93923,
+        "fine_rms_1_3": 1.27908
+      },
+      "detail": {
+        "pixels": 33600,
+        "mean_rgb": [
+          69.4107,
+          61.1097,
+          91.7001
+        ],
+        "mean_y": 65.0831,
+        "p01_p05_p50_p95_p99": [
+          46.3156,
+          49.6004,
+          64.0926,
+          81.826,
+          115.1315
+        ],
+        "contrast_p95_p05": 32.2256,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 2.17422,
+        "fine_rms_1_3": 0.53373
+      },
+      "shadow": {
+        "pixels": 17472,
+        "mean_rgb": [
+          38.2827,
+          38.3926,
+          63.8657
+        ],
+        "mean_y": 40.2084,
+        "p01_p05_p50_p95_p99": [
+          30.4572,
+          31.6698,
+          38.6646,
+          54.1436,
+          59.2748
+        ],
+        "contrast_p95_p05": 22.4738,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 0.88156,
+        "fine_rms_1_3": 0.40674
+      },
+      "middle": {
+        "pixels": 1533,
+        "mean_rgb": [
+          166.4664,
+          116.0985,
+          112.1905
+        ],
+        "mean_y": 126.5246,
+        "p01_p05_p50_p95_p99": [
+          121.7133,
+          121.975,
+          125.5538,
+          133.0644,
+          137.8287
+        ],
+        "contrast_p95_p05": 11.0894,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 1.48762,
+        "fine_rms_1_3": 0.74723
+      },
+      "far": {
+        "pixels": 1848,
+        "mean_rgb": [
+          204.2803,
+          158.9167,
+          149.0314
+        ],
+        "mean_y": 167.8473,
+        "p01_p05_p50_p95_p99": [
+          166.7728,
+          166.9854,
+          167.845,
+          169.7046,
+          170.845
+        ],
+        "contrast_p95_p05": 2.7192,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 0.20193,
+        "fine_rms_1_3": 0.37646
+      },
+      "sky": {
+        "pixels": 29400,
+        "mean_rgb": [
+          143.8305,
+          93.4444,
+          117.3165
+        ],
+        "mean_y": 105.88,
+        "p01_p05_p50_p95_p99": [
+          77.0586,
+          81.2712,
+          106.2264,
+          128.7628,
+          133.6866
+        ],
+        "contrast_p95_p05": 47.4916,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 0.24265,
+        "fine_rms_1_3": 0.38437
+      },
+      "frame": {
+        "pixels": 921600,
+        "mean_rgb": [
+          140.3406,
+          107.8454,
+          115.4572
+        ],
+        "mean_y": 115.3034,
+        "p01_p05_p50_p95_p99": [
+          34.1672,
+          40.0176,
+          108.666,
+          204.2424,
+          219.9748
+        ],
+        "contrast_p95_p05": 164.2248,
+        "clipped_channels": [
+          840,
+          445,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 646,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 5.12447,
+        "fine_rms_1_3": 0.83757
+      },
+      "middle_minus_far_y": -41.3227,
+      "middle_far_rgb_distance": 67.9746
+    },
+    "enhanced": {
+      "grid": {
+        "pixels": 29000,
+        "mean_rgb": [
+          180.1542,
+          149.0406,
+          137.2288
+        ],
+        "mean_y": 154.8025,
+        "p01_p05_p50_p95_p99": [
+          46.6594,
+          51.7993,
+          180.3328,
+          205.0286,
+          211.8934
+        ],
+        "contrast_p95_p05": 153.2293,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 4.81383,
+        "fine_rms_1_3": 0.92031,
+        "diagonal_rms_8bit": 0.99133,
+        "peak_power_share": 0.010346
+      },
+      "rim": {
+        "pixels": 43550,
+        "mean_rgb": [
+          147.317,
+          121.8699,
+          132.2636
+        ],
+        "mean_y": 128.0304,
+        "p01_p05_p50_p95_p99": [
+          63.7396,
+          67.59,
+          111.7077,
+          204.2464,
+          216.3691
+        ],
+        "contrast_p95_p05": 136.6564,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 7.94002,
+        "fine_rms_1_3": 1.27488
+      },
+      "detail": {
+        "pixels": 33600,
+        "mean_rgb": [
+          64.522,
+          59.0731,
+          90.5521
+        ],
+        "mean_y": 62.5043,
+        "p01_p05_p50_p95_p99": [
+          43.9626,
+          47.3196,
+          61.3734,
+          79.2054,
+          116.0639
+        ],
+        "contrast_p95_p05": 31.8858,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 2.26355,
+        "fine_rms_1_3": 0.53632
+      },
+      "shadow": {
+        "pixels": 17472,
+        "mean_rgb": [
+          34.0201,
+          36.7995,
+          62.8987
+        ],
+        "mean_y": 38.093,
+        "p01_p05_p50_p95_p99": [
+          28.1724,
+          29.1724,
+          37.0268,
+          51.578,
+          56.9218
+        ],
+        "contrast_p95_p05": 22.4056,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 0.86315,
+        "fine_rms_1_3": 0.40973
+      },
+      "middle": {
+        "pixels": 1533,
+        "mean_rgb": [
+          164.3412,
+          113.9935,
+          110.6562
+        ],
+        "mean_y": 124.4564,
+        "p01_p05_p50_p95_p99": [
+          119.6902,
+          119.7624,
+          123.5538,
+          131.3032,
+          135.8518
+        ],
+        "contrast_p95_p05": 11.5408,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 1.58789,
+        "fine_rms_1_3": 0.79656
+      },
+      "far": {
+        "pixels": 1848,
+        "mean_rgb": [
+          204.1991,
+          158.7835,
+          148.8972
+        ],
+        "mean_y": 167.7251,
+        "p01_p05_p50_p95_p99": [
+          166.2319,
+          166.845,
+          167.845,
+          168.9172,
+          170.7046
+        ],
+        "contrast_p95_p05": 2.0722,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 0.20235,
+        "fine_rms_1_3": 0.37463
+      },
+      "sky": {
+        "pixels": 29400,
+        "mean_rgb": [
+          143.8305,
+          93.4444,
+          117.3165
+        ],
+        "mean_y": 105.88,
+        "p01_p05_p50_p95_p99": [
+          77.0586,
+          81.2712,
+          106.2264,
+          128.7628,
+          133.6866
+        ],
+        "contrast_p95_p05": 47.4916,
+        "clipped_channels": [
+          0,
+          0,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 0,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 0.24265,
+        "fine_rms_1_3": 0.38437
+      },
+      "frame": {
+        "pixels": 921600,
+        "mean_rgb": [
+          138.71,
+          107.3538,
+          115.2824
+        ],
+        "mean_y": 114.5926,
+        "p01_p05_p50_p95_p99": [
+          32.0228,
+          37.099,
+          108.4808,
+          205.1242,
+          220.4222
+        ],
+        "contrast_p95_p05": 168.0252,
+        "clipped_channels": [
+          840,
+          445,
+          0
+        ],
+        "all_white": 0,
+        "near_white": 646,
+        "all_black": 0,
+        "near_black": 0,
+        "detail_rms_3_15": 5.2913,
+        "fine_rms_1_3": 0.85325
+      },
+      "middle_minus_far_y": -43.2687,
+      "middle_far_rgb_distance": 71.1138
+    }
+  },
+  "enhanced_minus_default": {
+    "grid": {
+      "mean_y": 0.4033,
+      "contrast_p95_p05": 3.6984,
+      "detail_rms_3_15": -0.03362,
+      "fine_rms_1_3": -0.013,
+      "near_white": 0,
+      "near_black": 0,
+      "diagonal_rms_8bit": -0.05738
+    },
+    "rim": {
+      "mean_y": 0.0045,
+      "contrast_p95_p05": 5.3439,
+      "detail_rms_3_15": 0.00079,
+      "fine_rms_1_3": -0.0042,
+      "near_white": 0,
+      "near_black": 0,
+      "lit_shoulder_y": 2.5932
+    },
+    "detail": {
+      "mean_y": -2.5788,
+      "contrast_p95_p05": -0.3398,
+      "detail_rms_3_15": 0.08933,
+      "fine_rms_1_3": 0.00259,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "shadow": {
+      "mean_y": -2.1154,
+      "contrast_p95_p05": -0.0682,
+      "detail_rms_3_15": -0.01841,
+      "fine_rms_1_3": 0.00299,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "middle": {
+      "mean_y": -2.0682,
+      "contrast_p95_p05": 0.4514,
+      "detail_rms_3_15": 0.10027,
+      "fine_rms_1_3": 0.04933,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "far": {
+      "mean_y": -0.1222,
+      "contrast_p95_p05": -0.647,
+      "detail_rms_3_15": 0.00042,
+      "fine_rms_1_3": -0.00183,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "sky": {
+      "mean_y": 0.0,
+      "contrast_p95_p05": 0.0,
+      "detail_rms_3_15": 0.0,
+      "fine_rms_1_3": 0.0,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "frame": {
+      "mean_y": -0.7108,
+      "contrast_p95_p05": 3.8004,
+      "detail_rms_3_15": 0.16683,
+      "fine_rms_1_3": 0.01568,
+      "near_white": 0,
+      "near_black": 0
+    },
+    "middle_far_rgb_distance": 3.1392
+  },
+  "blender": "5.3.1",
+  "build": "6dba84d904e6",
+  "renders": [
+    {
+      "label": "original",
+      "detail": 0,
+      "image": "Ember_original.png",
+      "sha256": "a89d2453af24940300141275f2b84598deb10c996b62ada238b33799fc42a1b1",
+      "seconds": 6.7916,
+      "objects": 16,
+      "materials": 6
+    },
+    {
+      "label": "baseline",
+      "detail": 0,
+      "image": "Ember_baseline.png",
+      "sha256": "ecc6fa40cf4c91a7f67fcd406716ad4a8129fec83cda269df95ffcbc062a2e59",
+      "seconds": 4.3161,
+      "objects": 16,
+      "materials": 6
+    },
+    {
+      "label": "default",
+      "detail": 0,
+      "image": "Ember_default.png",
+      "sha256": "79ac2ea401491f59db87be488e462dd766b092f4628c3f9154dc275fd15bd3b3",
+      "seconds": 4.3624,
+      "objects": 16,
+      "materials": 6
+    },
+    {
+      "label": "enhanced",
+      "detail": 0.8,
+      "image": "Ember_enhanced.png",
+      "sha256": "cae362343a8cbc4fe16c14b18afea9372b6e02e1b14463ec889dcf1e279d0999",
+      "seconds": 3.7502,
+      "objects": 16,
+      "materials": 6
+    },
+    {
+      "label": "restored",
+      "detail": 0,
+      "image": "Ember_restored.png",
+      "sha256": "307866bb6c7a5869aabdd43b3dc9e04532f80254cd64e8112fe7d23b48bb715c",
+      "seconds": 3.7875,
+      "objects": 16,
+      "materials": 6
+    },
+    {
+      "label": "legacy",
+      "detail": 0,
+      "image": "Ember_legacy.png",
+      "sha256": "6335ed13b3a7441ed94a36665eee37c8f37c01a07115ea37b6cd0f2fc10fe13b",
+      "seconds": 3.9636,
+      "objects": 16,
+      "materials": 6
+    },
+    {
+      "label": "off",
+      "detail": 0,
+      "image": "Ember_off.png",
+      "sha256": "258d205c4ffd810506ce5b6191cc46ca809a669005ef0024265646d4f01665c1",
+      "seconds": 3.4931,
+      "objects": 16,
+      "materials": 6
+    },
+    {
+      "label": "native",
+      "detail": 0.8,
+      "image": "Ember_native.png",
+      "sha256": "62313c00f7078fa005697865e12bb92d7364cc3a2bc298dc15c4f8c9a8cf6e17",
+      "seconds": 4.3121,
+      "objects": 16,
+      "materials": 6
+    }
+  ],
+  "shot": {
+    "frame": 1,
+    "camera": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.07492967694997787,
+        -0.9971888065338135,
+        0.0
+      ],
+      [
+        0.0,
+        0.9971888065338135,
+        -0.07492967694997787,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens": 40.0,
+    "sun": [
+      [
+        -0.9782581925392151,
+        0.015175399370491505,
+        -0.20683462917804718,
+        0.0
+      ],
+      [
+        -0.20739059150218964,
+        -0.07158171385526657,
+        0.9756357669830322,
+        0.0
+      ],
+      [
+        8.493658754105127e-08,
+        0.9973192811012268,
+        0.07317263633012772,
+        65.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "energy": 4.0,
+    "world": "cbd0f897a121efb0267dcb258f95302fbe9e94e18cbd4d5212ef65d4d33bc94f",
+    "transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": -0.3199999928474426,
+    "resolution": [
+      1280,
+      720
+    ],
+    "engine": "BLENDER_EEVEE",
+    "volumes": {
+      "远山带.001": [
+        "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+        [
+          [
+            4.800000190734863,
+            0.0,
+            0.0,
+            82.62000274658203
+          ],
+          [
+            0.0,
+            4.800000190734863,
+            0.0,
+            255.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.8399999141693115,
+            -1.2358722686767578
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "远山带.002": [
+        "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+        [
+          [
+            3.4000000953674316,
+            0.0,
+            0.0,
+            -82.90799713134766
+          ],
+          [
+            0.0,
+            3.4000000953674316,
+            0.0,
+            196.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.7200000286102295,
+            -0.5530253648757935
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "积云带.001": [
+        "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+        [
+          [
+            0.5799999833106995,
+            0.0,
+            0.0,
+            -23.64299964904785
+          ],
+          [
+            0.0,
+            0.5799999833106995,
+            0.0,
+            142.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.2842000126838684,
+            -2.485398769378662
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "积云带.002": [
+        "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+        [
+          [
+            0.9200000166893005,
+            0.0,
+            0.0,
+            -2.235599994659424
+          ],
+          [
+            0.0,
+            0.9200000166893005,
+            0.0,
+            138.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.607200026512146,
+            -4.16195011138916
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "云海.001": [
+        "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+        [
+          [
+            2.130000114440918,
+            0.0,
+            0.0,
+            17.180999755859375
+          ],
+          [
+            0.0,
+            2.130000114440918,
+            0.0,
+            83.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.8094000220298767,
+            -9.226202011108398
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "云海.002": [
+        "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+        [
+          [
+            1.899999976158142,
+            0.0,
+            0.0,
+            1.1069999933242798
+          ],
+          [
+            0.0,
+            1.899999976158142,
+            0.0,
+            123.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.7599999904632568,
+            -9.251482963562012
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "云阶.001": [
+        "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+        [
+          [
+            0.5400000214576721,
+            0.0,
+            0.0,
+            -2.509200096130371
+          ],
+          [
+            0.0,
+            0.5400000214576721,
+            0.0,
+            34.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.39959999918937683,
+            -6.361282825469971
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "云阶.002": [
+        "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+        [
+          [
+            0.5799999833106995,
+            0.0,
+            0.0,
+            11.718000411987305
+          ],
+          [
+            0.0,
+            0.5799999833106995,
+            0.0,
+            28.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.41760000586509705,
+            -4.529953479766846
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "流云.001": [
+        "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+        [
+          [
+            1.7699999809265137,
+            0.0,
+            0.0,
+            -43.154998779296875
+          ],
+          [
+            0.0,
+            1.7699999809265137,
+            0.0,
+            137.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.42480000853538513,
+            23.333284378051758
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "流云.002": [
+        "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+        [
+          [
+            1.0,
+            0.0,
+            0.0,
+            39.74399948120117
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            92.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.4000000059604645,
+            12.269091606140137
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "云塔 · 近景": [
+        "//CloudBakes\\Cloud_c2e90ab065bb876d4030.vdb",
+        [
+          [
+            1.0,
+            0.0,
+            0.0,
+            10.83240032196045
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            51.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.5859568119049072
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "远山带": [
+        "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+        [
+          [
+            4.099999904632568,
+            0.0,
+            0.0,
+            -22.274999618530273
+          ],
+          [
+            0.0,
+            4.099999904632568,
+            0.0,
+            225.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.8289999961853027,
+            -2.001725435256958
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "积云带": [
+        "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+        [
+          [
+            1.059999942779541,
+            0.0,
+            0.0,
+            -37.90800094604492
+          ],
+          [
+            0.0,
+            1.059999942779541,
+            0.0,
+            81.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.229599952697754,
+            2.6008851528167725
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "云海": [
+        "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+        [
+          [
+            1.159999966621399,
+            0.0,
+            0.0,
+            -23.700599670410156
+          ],
+          [
+            0.0,
+            1.159999966621399,
+            0.0,
+            63.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.5568000078201294,
+            -7.066808223724365
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "云阶": [
+        "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+        [
+          [
+            0.5699999928474426,
+            0.0,
+            0.0,
+            -11.663999557495117
+          ],
+          [
+            0.0,
+            0.5699999928474426,
+            0.0,
+            27.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.5300999879837036,
+            -4.436513423919678
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "流云": [
+        "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+        [
+          [
+            1.75,
+            0.0,
+            0.0,
+            -55.011600494384766
+          ],
+          [
+            0.0,
+            1.75,
+            0.0,
+            118.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.8575000166893005,
+            23.32310676574707
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ]
+    },
+    "samples": 256,
+    "volumetric_tile_size": "1",
+    "volumetric_samples": 64
+  },
+  "extra": {
+    "sun_color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sun_angle": 0.017999999225139618,
+    "camera_shift": [
+      0.0,
+      0.0
+    ],
+    "sensor": 36.0,
+    "gamma": 1.0,
+    "dither": 1.0,
+    "transparent": false
+  },
+  "inputs": {
+    "Ember_base.blend": {
+      "sha256": "82edc8d67e2db250d24b7f0e144872e529041ce924b85bd6460b0e6f2d8616c3",
+      "bytes": 129671,
+      "mtime_ns": 1798777015186369700
+    },
+    "CloudBakes/Cloud_5bffc4d0b2699a2ec3ec.vdb": {
+      "sha256": "6225d7586a3b60713be35408fa836513ac20d78d4a036a52e0e1a71b34fd7ce9",
+      "bytes": 8479188,
+      "mtime_ns": 1798777010144461700
+    },
+    "CloudBakes/Cloud_6b7a7829c51b112d1443.vdb": {
+      "sha256": "0c2b72be596a87ffd332eede783983ac1b0ec19958d18ed640ead447acb0873b",
+      "bytes": 10945165,
+      "mtime_ns": 1798777013794953400
+    },
+    "CloudBakes/Cloud_704104ad36034dd5d2ba.vdb": {
+      "sha256": "273ef25b35b4a5ed5d6d67cef87d7ab6e9938b3ac49322039eab067d1ef4d716",
+      "bytes": 2014820,
+      "mtime_ns": 1798777008478006200
+    },
+    "CloudBakes/Cloud_8c15495141d0f1abaf1f.vdb": {
+      "sha256": "b606117fd160f8f6c9bf4b837c37b39a358a367686d2e410fb688883e805f6cc",
+      "bytes": 956279,
+      "mtime_ns": 1798777015171421900
+    },
+    "CloudBakes/Cloud_c2e90ab065bb876d4030.vdb": {
+      "sha256": "8117687962d2b2edb8d0f406b378025334a968e1a5ea5d5eeca044623ac40b04",
+      "bytes": 27236006,
+      "mtime_ns": 1798777006908235600
+    },
+    "CloudBakes/Cloud_eeb37659dce9270dbbb0.vdb": {
+      "sha256": "c4d862cf9c02ef4447829968207970af86866ae3bfc462a9f4f79e49ec0666e5",
+      "bytes": 12709262,
+      "mtime_ns": 1798777012032289800
+    }
+  },
+  "native_without_addon": true,
+  "saved_sha256": "5d4c93022013fe9c2a8ffae925a4f51a6fc2d5d7031bc2e0b88cb5e35ee4c1a4",
+  "legacy_recipe_sha256": "140be7190e0670b416b1780de9a962075f793cb9009106245219ffabb05d1968",
+  "vdb_unchanged": true
+}

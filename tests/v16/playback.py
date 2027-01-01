@@ -1,4 +1,5 @@
 """Reopen all four saved shots without re-cloud. Recolor the 1.5 demo in memory."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -10,9 +11,15 @@ import bpy
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
+sys.path.insert(0,str(here.parent))
+import package
+
+parser = argparse.ArgumentParser(description=__doc__)
+package.add_arguments(parser)
+target = package.candidate(parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []))
 out = root/'Studio16'
 ctx = bpy.context
-result = {'studies':{}}
+result = dict(**target.report(), studies={})
 
 
 def load(path):
@@ -55,10 +62,13 @@ for key in ('Ember','Azure','Lilac','Jade'):
 old = root/'Studio15'/'Timeline.blend'
 digest = hashlib.sha256(old.read_bytes()).hexdigest()
 with tempfile.TemporaryDirectory() as tmp:
-    with zipfile.ZipFile(root/'re-cloud-1.6.0.zip') as archive:
+    with zipfile.ZipFile(target.archive) as archive:
         archive.extractall(tmp)
     sys.path.insert(0,tmp)
     import aurelia_clouds as a
+    assert Path(a.__file__).resolve().is_relative_to(Path(tmp).resolve())
+    package.require_version(a.bl_info['version'],a.__file__)
+    result['runtime_version'] = list(a.bl_info['version'])
     a.register()
     try:
         for key in result['studies']:

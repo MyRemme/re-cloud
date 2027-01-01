@@ -1,0 +1,21 @@
+{
+  "FIXED": {
+    "completed": 4,
+    "resumed": 3,
+    "missing_frame": 9,
+    "rejected": 9,
+    "reopened": true,
+    "cross_recipe": true,
+    "missing_manifest": true
+  },
+  "SCENE": {
+    "completed": 4,
+    "resumed": 5,
+    "missing_frame": 9,
+    "rejected": 8,
+    "reopened": true,
+    "cross_recipe": true,
+    "missing_manifest": true
+  },
+  "status": "PASS"
+}

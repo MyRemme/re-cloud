@@ -1,0 +1,20 @@
+{
+  "Summer": {
+    "frames": 48,
+    "objects": 7,
+    "unique_vdb_per_frame": 1,
+    "portable": true
+  },
+  "Tower": {
+    "frames": 48,
+    "objects": 4,
+    "unique_vdb_per_frame": 1,
+    "portable": true
+  },
+  "Ribbon": {
+    "frames": 48,
+    "objects": 7,
+    "unique_vdb_per_frame": 1,
+    "portable": true
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "archive": "re-cloud-1.6.3.zip",
+  "version": "1.6.3",
+  "sha256": "6c19c1d29db04adf3d0f68fdad5a1cc2938278b6673395e09eaf10cfedfacfe9",
+  "files": 63,
+  "studies": {
+    "Ember": {
+      "blender": "5.3.1",
+      "objects": 16,
+      "vdb_sha256": {
+        "Cloud_5bffc4d0b2699a2ec3ec.vdb": "69423c79989741dc0eb1ad9915043229ad042dc342b5a34318e90dd5f6e3ab44",
+        "Cloud_6b7a7829c51b112d1443.vdb": "3facdc2bd569d6385a97b0b3a56ac9a42a9064579d24c16c8708441294ba99f8",
+        "Cloud_704104ad36034dd5d2ba.vdb": "2b93ff279934d8010539959e1f8b119a33c06eddb345daab60ffb8885a77c100",
+        "Cloud_8c15495141d0f1abaf1f.vdb": "77ad97341daa015867828a5202bf9c9234be521eb7cd0f7700e2212ecfee3e63",
+        "Cloud_c2e90ab065bb876d4030.vdb": "41af75328f949e775403d9302d492b8eafdc148427e01f794eaf545f06da243e",
+        "Cloud_eeb37659dce9270dbbb0.vdb": "3fc63ed1e055bc136b0a03fefb13dd824a6e96456f0e1c15dafe6abf9f202fdc"
+      },
+      "engines": {
+        "CYCLES": {
+          "settings": {
+            "engine": "CYCLES",
+            "resolution": [
+              1280,
+              720
+            ],
+            "samples": 16,
+            "transform": "AgX",
+            "look": "AgX - Medium High Contrast",
+            "exposure": -0.3199999928474426,
+            "lens": 40.0,
+            "seed": 316,
+            "step": 0.800000011920929
+          },
+          "devices": [
+            "NVIDIA GeForce RTX 4060"
+          ],
+          "images": {
+            "before": {
+              "image": "Ember_before.png",
+              "sha256": "bb5d44790fbfe797257e5be2a60c816c2a3f811d5286425b804a85b517d34e43",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "repeat": {
+              "image": "Ember_repeat.png",
+              "sha256": "8e219193abdfa7e36f09e1a90c4ad2be01dca7ae8a9ac126397a4f8f69de1ca3",
+              "pixels_changed": 158,
+              "max_8bit": 1,
+              "mean_8bit": 5.71e-05
+            },
+            "after": {
+              "image": "Ember_after.png",
+              "sha256": "7d41e0941526f0f843b027f17e391c527f96ce3d9bbbce919bf080377ce4a9de",
+              "pixels_changed": 554911,
+              "max_8bit": 121,
+              "mean_8bit": 23.5395996
+            },
+            "fast": {
+              "image": "Ember_fast.png",
+              "sha256": "cc36089510fc877e5dda52cae0faea4bdc891993fa965257eb1bdb0af156be77",
+              "pixels_changed": 554008,
+              "max_8bit": 98,
+              "mean_8bit": 20.7407957
+            },
+            "restored": {
+              "image": "Ember_restored.png",
+              "sha256": "76b85466db1e32e959f8901fd080229e68527f72740df0b53b012cbe0a30a985",
+              "pixels_changed": 165,
+              "max_8bit": 1,
+              "mean_8bit": 5.97e-05
+            }
+          }
+        },
+        "BLENDER_EEVEE": {
+          "settings": {
+            "engine": "BLENDER_EEVEE",
+            "resolution": [
+              1280,
+              720
+            ],
+            "samples": 16,
+            "transform": "AgX",
+            "look": "AgX - Medium High Contrast",
+            "exposure": -0.3199999928474426,
+            "lens": 40.0,
+            "volumetric_tile_size": "2"
+          },
+          "devices": [
+            "EEVEE"
+          ],
+          "images": {
+            "before": {
+              "image": "Ember_EEVEE_before.png",
+              "sha256": "8b07afa09f25356d51daaedb6e7a510f1ab84bbf13e8f6fd81c89d2cb901fa11",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "repeat": {
+              "image": "Ember_EEVEE_repeat.png",
+              "sha256": "5de3ae9e3a8b8d77cef484f86656b10a7ac1d14aa1c59e60770fddcfb7f16351",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "after": {
+              "image": "Ember_EEVEE_after.png",
+              "sha256": "7e5a384dbdd4116a4130b9ed77db8f4f10caf1c0126704f914bf369eb8ae05f5",
+              "pixels_changed": 535056,
+              "max_8bit": 123,
+              "mean_8bit": 22.5345461
+            },
+            "fast": {
+              "image": "Ember_EEVEE_fast.png",
+              "sha256": "cb0233cbe23a5def44f4409bc1737b01dd4425f0dcc39ac006298b4635dffdea",
+              "pixels_changed": 535918,
+              "max_8bit": 75,
+              "mean_8bit": 20.5902156
+            },
+            "restored": {
+              "image": "Ember_EEVEE_restored.png",
+              "sha256": "405497d508853e16a681861041c5650545cebcf9f07eae8d3d4f4d2c044b78b6",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            }
+          }
+        }
+      }
+    },
+    "Azure": {
+      "blender": "5.3.1",
+      "objects": 12,
+      "vdb_sha256": {
+        "Cloud_22c71cde8f3136694cdb.vdb": "37ef85bf05753f9ab83f7fcf820d6edd153b16256cbcc5083e320135c6876afc",
+        "Cloud_2972ac8b92a7ec7e0d01.vdb": "567e15e0c7bef683be0fafef6c98537cbb9891a9de617a840c95fab66c211b4b",
+        "Cloud_3bd393904d239a30ef0d.vdb": "7e0ab247b3ea6a88e292541658718af4d5c84ba5d4798ad352645dac22af8dca",
+        "Cloud_ab59ddca6481e7ad4506.vdb": "55f361f0fd7684020c72cec26f4d3a1343cd721361c5251616cbd467e907b45f",
+        "Cloud_f9aeccf573c761ee83a2.vdb": "4187af5003d360d824b40275584afaff1c71adc31871462540ef4cd3018a5ea6"
+      },
+      "engines": {
+        "CYCLES": {
+          "settings": {
+            "engine": "CYCLES",
+            "resolution": [
+              1280,
+              720
+            ],
+            "samples": 16,
+            "transform": "AgX",
+            "look": "AgX - Medium High Contrast",
+            "exposure": -0.3199999928474426,
+            "lens": 40.0,
+            "seed": 316,
+            "step": 0.800000011920929
+          },
+          "devices": [
+            "NVIDIA GeForce RTX 4060"
+          ],
+          "images": {
+            "before": {
+              "image": "Azure_before.png",
+              "sha256": "3cf3edb5516e626e36e6df22104e5d2c084a7c638772b83dd86859507d45a8de",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "repeat": {
+              "image": "Azure_repeat.png",
+              "sha256": "387665aef1c3f40ee6089f21d57e56fd2349a2483578e5f806ba8549dc48a90d",
+              "pixels_changed": 141,
+              "max_8bit": 1,
+              "mean_8bit": 5.1e-05
+            },
+            "after": {
+              "image": "Azure_after.png",
+              "sha256": "29c984c7ad6b231a2df3b80c8d220dc84e51cc1d0078123a611d72387243e9d6",
+              "pixels_changed": 538500,
+              "max_8bit": 145,
+              "mean_8bit": 14.4320143
+            },
+            "fast": {
+              "image": "Azure_fast.png",
+              "sha256": "10d4b87dbacf9a016c095db36aed118bb483c8498300571760c4d85e2f08bb08",
+              "pixels_changed": 537486,
+              "max_8bit": 153,
+              "mean_8bit": 9.7827257
+            },
+            "restored": {
+              "image": "Azure_restored.png",
+              "sha256": "d4fa010c7417dc33b745b7a1838fdef067b8f61cd4a5c7e90c390c9a755c65ee",
+              "pixels_changed": 152,
+              "max_8bit": 1,
+              "mean_8bit": 5.5e-05
+            }
+          }
+        },
+        "BLENDER_EEVEE": {
+          "settings": {
+            "engine": "BLENDER_EEVEE",
+            "resolution": [
+              1280,
+              720
+            ],
+            "samples": 16,
+            "transform": "AgX",
+            "look": "AgX - Medium High Contrast",
+            "exposure": -0.3199999928474426,
+            "lens": 40.0,
+            "volumetric_tile_size": "2"
+          },
+          "devices": [
+            "EEVEE"
+          ],
+          "images": {
+            "before": {
+              "image": "Azure_EEVEE_before.png",
+              "sha256": "7d9c96b02288cf94626988f7d2c2cf6dcb2a02159034828d0a8ebfd6d65eff6e",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "repeat": {
+              "image": "Azure_EEVEE_repeat.png",
+              "sha256": "f6ed26c92866ef90169b2ab3e53ab8c24d22e5ef68537c663354ed73b0911a88",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "after": {
+              "image": "Azure_EEVEE_after.png",
+              "sha256": "f335c81e1d236a65dc8e97d81fc5ea79fde811f0230042090ac280c52ee8a814",
+              "pixels_changed": 517053,
+              "max_8bit": 141,
+              "mean_8bit": 18.1310388
+            },
+            "fast": {
+              "image": "Azure_EEVEE_fast.png",
+              "sha256": "44faeda1eb48577f2d6edf206a53688bd7582e18185130be9fcf41487bf6b874",
+              "pixels_changed": 514813,
+              "max_8bit": 74,
+              "mean_8bit": 12.6272067
+            },
+            "restored": {
+              "image": "Azure_EEVEE_restored.png",
+              "sha256": "80591f6332e1f3af21789ccb39e9de5c441648fc03c516a2f6726ba40278dc5c",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            }
+          }
+        }
+      }
+    },
+    "Lilac": {
+      "blender": "5.3.1",
+      "objects": 18,
+      "vdb_sha256": {
+        "Cloud_36ada3db2b69c8071ff7.vdb": "96f1bb39ba5aa60632334bc14c08d448625c613cb0d1e732951e90e7d8053888",
+        "Cloud_3a98793b5aa9b6083a8c.vdb": "5e247a582fc57e5747e228d7f0632fe68a596e1c88031246a36a02715def0172",
+        "Cloud_72c13e17256fc38fd99a.vdb": "94d016519a00e62caa50b098aa3ca78b51d859c4cb045bf8367c15b5e3aa997a",
+        "Cloud_7ea58376be5cd2a30b73.vdb": "5458e3df0a1821e223f8ca4e06bc1df6d2793c4e8b900b79c7e6f98ea3e93867",
+        "Cloud_b3b791d66e78923054e9.vdb": "6d10cde138f90dfc586c614ff6acdfa4c077c2a02f93a700a91ffa976acb6ea7",
+        "Cloud_e9e95694af21d8c92928.vdb": "45d01ffb28d56d47af0e96b8adeaadd47a9b5113bb419a952b8d164abeb54736"
+      },
+      "engines": {
+        "CYCLES": {
+          "settings": {
+            "engine": "CYCLES",
+            "resolution": [
+              1280,
+              720
+            ],
+            "samples": 16,
+            "transform": "AgX",
+            "look": "AgX - Medium High Contrast",
+            "exposure": -0.3199999928474426,
+            "lens": 40.0,
+            "seed": 316,
+            "step": 0.800000011920929
+          },
+          "devices": [
+            "NVIDIA GeForce RTX 4060"
+          ],
+          "images": {
+            "before": {
+              "image": "Lilac_before.png",
+              "sha256": "b2669066365ce271a7664258d1c83250b578adf3b0f58d39b44edef53ae7202f",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "repeat": {
+              "image": "Lilac_repeat.png",
+              "sha256": "234e9f4ea2cfb338b11674a3b8fa740a42a520689c037aef0f1261e42c3c1bf6",
+              "pixels_changed": 146,
+              "max_8bit": 1,
+              "mean_8bit": 5.28e-05
+            },
+            "after": {
+              "image": "Lilac_after.png",
+              "sha256": "bb59cea1534d38392b3fcec7dc5fd71e774805b73047e4633d23eaf34907a01d",
+              "pixels_changed": 609852,
+              "max_8bit": 113,
+              "mean_8bit": 24.8350734
+            },
+            "fast": {
+              "image": "Lilac_fast.png",
+              "sha256": "7a1368f6826fab3e0a4e4b261c69d48018d195540e2378ae9f2c2e73510230c2",
+              "pixels_changed": 609402,
+              "max_8bit": 110,
+              "mean_8bit": 27.166884
+            },
+            "restored": {
+              "image": "Lilac_restored.png",
+              "sha256": "bc90278c8dc999e88436a27ca5db16ab75288560418383735a80b793ae911125",
+              "pixels_changed": 144,
+              "max_8bit": 1,
+              "mean_8bit": 5.21e-05
+            }
+          }
+        },
+        "BLENDER_EEVEE": {
+          "settings": {
+            "engine": "BLENDER_EEVEE",
+            "resolution": [
+              1280,
+              720
+            ],
+            "samples": 16,
+            "transform": "AgX",
+            "look": "AgX - Medium High Contrast",
+            "exposure": -0.3199999928474426,
+            "lens": 40.0,
+            "volumetric_tile_size": "2"
+          },
+          "devices": [
+            "EEVEE"
+          ],
+          "images": {
+            "before": {
+              "image": "Lilac_EEVEE_before.png",
+              "sha256": "13ce485be25e31157ce9932cc9e4d5b6d4b3758a13701a6612a76c3317c2197a",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "repeat": {
+              "image": "Lilac_EEVEE_repeat.png",
+              "sha256": "7092b2c141f12d02ab4d337c4fb08d389c86960f8766b6509ef557a0e4595857",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "after": {
+              "image": "Lilac_EEVEE_after.png",
+              "sha256": "9abca0b777368061052860882f8920a68939975209e779b05b24a2ba5fe67dc0",
+              "pixels_changed": 595506,
+              "max_8bit": 87,
+              "mean_8bit": 25.1846868
+            },
+            "fast": {
+              "image": "Lilac_EEVEE_fast.png",
+              "sha256": "750596388d6bc77b63b06ca2ae3133bfcf33cd7731812ff5d4016e7d43365ca8",
+              "pixels_changed": 595192,
+              "max_8bit": 82,
+              "mean_8bit": 28.1446267
+            },
+            "restored": {
+              "image": "Lilac_EEVEE_restored.png",
+              "sha256": "0bc9ebccf33616e483fc9365c34449eef86d1c8d08b65e8091aa25166b890059",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            }
+          }
+        }
+      }
+    },
+    "Jade": {
+      "blender": "5.3.1",
+      "objects": 12,
+      "vdb_sha256": {
+        "Cloud_046ea60abb1a0e53c538.vdb": "0993e3cee19aaf86224f629138ef925d6d97c72c3b26b2c4df99a3ae6e7f8a39",
+        "Cloud_46b83926c48815774069.vdb": "677764ba7e2d0135bbfb47f53eb8451577cf89bd3f39cde473c5806c6bf1ea34",
+        "Cloud_7b9b695888b5ce3a54f2.vdb": "2f0a0437011b005b11997067fceaec23b513eb25bc862b1d6b98cb7cdab8cab8",
+        "Cloud_7d5fc2431b1778603e3d.vdb": "cd7193eb213aefdcb99d52e50ceace1c2eb0a4e3a23eecd27aa5036db4d20c61",
+        "Cloud_7e7bc3ef022fe5ae83de.vdb": "3f3406538ad6cdcc94263c5184503c46c9f4f8fc9dce5237fa747c0bf31d6c4a",
+        "Cloud_d3f378472ce2b9690b7f.vdb": "85ae5af2c2b92d1b6ea11998b7c7b4bde2fa1868ffccc442f644bb41595d5fa0"
+      },
+      "engines": {
+        "CYCLES": {
+          "settings": {
+            "engine": "CYCLES",
+            "resolution": [
+              1280,
+              720
+            ],
+            "samples": 16,
+            "transform": "AgX",
+            "look": "AgX - Medium High Contrast",
+            "exposure": -0.3199999928474426,
+            "lens": 40.0,
+            "seed": 316,
+            "step": 0.800000011920929
+          },
+          "devices": [
+            "NVIDIA GeForce RTX 4060"
+          ],
+          "images": {
+            "before": {
+              "image": "Jade_before.png",
+              "sha256": "129101337901b43398fcccfadd89e50defef5389c751d6e0b84b4f1c96415928",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "repeat": {
+              "image": "Jade_repeat.png",
+              "sha256": "0c14b2de5456a9878b78345300f1b63beca424e7706c4c48be5e13eadb47eada",
+              "pixels_changed": 169,
+              "max_8bit": 1,
+              "mean_8bit": 6.11e-05
+            },
+            "after": {
+              "image": "Jade_after.png",
+              "sha256": "7c185f0a74e63cdc0ebac0960cbcf083feec97cf357b369274aa846c382c32d5",
+              "pixels_changed": 633757,
+              "max_8bit": 144,
+              "mean_8bit": 14.5762305
+            },
+            "fast": {
+              "image": "Jade_fast.png",
+              "sha256": "b10260f8c90d8f3012f31eef9760b4864f92eefa2ea51c690db91c1bcebbee17",
+              "pixels_changed": 634403,
+              "max_8bit": 98,
+              "mean_8bit": 14.6947472
+            },
+            "restored": {
+              "image": "Jade_restored.png",
+              "sha256": "e38e8fd3e2ba85745f657f526e5a3b07ddf6dd7d45a9837d7e45f61b55b9b642",
+              "pixels_changed": 155,
+              "max_8bit": 1,
+              "mean_8bit": 5.61e-05
+            }
+          }
+        },
+        "BLENDER_EEVEE": {
+          "settings": {
+            "engine": "BLENDER_EEVEE",
+            "resolution": [
+              1280,
+              720
+            ],
+            "samples": 16,
+            "transform": "AgX",
+            "look": "AgX - Medium High Contrast",
+            "exposure": -0.3199999928474426,
+            "lens": 40.0,
+            "volumetric_tile_size": "2"
+          },
+          "devices": [
+            "EEVEE"
+          ],
+          "images": {
+            "before": {
+              "image": "Jade_EEVEE_before.png",
+              "sha256": "c59feea5b63d1aa5faa987117ec74e05e18f65f85006f194356c9a2ef8dd6bbe",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "repeat": {
+              "image": "Jade_EEVEE_repeat.png",
+              "sha256": "8ecff47e38c7cd0a5443edf2cc6b8359223342bcd8979e3d8913d0ab2fc612b1",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            },
+            "after": {
+              "image": "Jade_EEVEE_after.png",
+              "sha256": "3d2da6288950c9c75cad79001d11af25dbc21805309fdef7afdf5edb50f6504f",
+              "pixels_changed": 621028,
+              "max_8bit": 141,
+              "mean_8bit": 15.3211863
+            },
+            "fast": {
+              "image": "Jade_EEVEE_fast.png",
+              "sha256": "2827059b975542ecb12971386173eff7c738ba1406b7fc588c56beef98700a9c",
+              "pixels_changed": 621362,
+              "max_8bit": 56,
+              "mean_8bit": 14.6176298
+            },
+            "restored": {
+              "image": "Jade_EEVEE_restored.png",
+              "sha256": "2df0b6c945478992b2dd3cb8521955d7649057f30d8910f0111cfe4ef95bfe34",
+              "pixels_changed": 0,
+              "max_8bit": 0,
+              "mean_8bit": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "PASS"
+}

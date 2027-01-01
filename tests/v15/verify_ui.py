@@ -20,7 +20,11 @@ class Layout:
     def __init__(self):
         self.text=[]
         self.operators=[]
+        self.menus=[]
         self.props=[]
+    def menu(self,identifier,**kwargs):
+        assert identifier == 'AC_MT_devices' and kwargs['text'].startswith('CUDA ')
+        self.menus.append(identifier)
     def panel(self,*args,**kwargs):
         return self,self
     def box(self,*args,**kwargs):
@@ -47,6 +51,7 @@ class Layout:
 def draw(*expected):
     lay=Layout()
     a.AC_PT_main.draw(SimpleNamespace(layout=lay),ctx)
+    assert lay.menus == ([] if a.sequence.job.active else ['AC_MT_devices'])
     assert set(expected).issubset({item.action for item in lay.operators}),expected
     return lay
 
@@ -65,7 +70,7 @@ def run(td):
     sc.ac_cloud.preview='96'
     sc.ac_live=False
     sc.ac_open_sea=sc.ac_open_bool=sc.ac_open_cache=True
-    draw('NEW','CACHE_SCAN','SEA_GENERATE')
+    draw('NEW','CACHE_SCAN','SEA_GENERATE','BATCH_CHECK','BATCH_EXPORT')
     act('NEW')
     ob=ctx.object
     p=ob.ac_cloud

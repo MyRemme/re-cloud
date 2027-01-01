@@ -31,8 +31,8 @@ def act(code):
 def invalid(code):
     try:
         act(code)
-    except ValueError:
-        return
+    except ValueError as exc:
+        return str(exc)
     raise AssertionError(code+' was accepted')
 
 
@@ -75,6 +75,86 @@ def check_panel(*actions):
     ns = dict(a=a,ctx=ctx,SimpleNamespace=SimpleNamespace)
     exec(compile(layout,str(test),'exec'),ns)
     return ns['draw'](*actions)
+
+
+def material_state(ob):
+    mat = ob.active_material
+    tree = mat.node_tree
+    marker = a.atmosphere.MARKER
+    p = ob.ac_cloud
+    return (ob.data, mat, mat.get(marker), p.painted, p.look_on, p.look_style, ob.visible_shadow,
+            tuple((n.name,n.get(marker)) for n in tree.nodes),
+            sorted((l.from_socket.as_pointer(),l.to_socket.as_pointer()) for l in tree.links),
+            tuple(tuple(el.color) for el in tree.nodes['AC Color'].color_ramp.elements),
+            tree.nodes['AC ModeMix'].inputs[0].default_value)
+
+
+def duplicate_markers(td,ob,artist):
+    p = ob.ac_cloud
+    nodes = ob.active_material.node_tree.nodes
+    before = state(td)
+    for key in ('Grade','Air'):
+        act('LOOK_EMBER')
+        duplicate = nodes.new(nodes['AC16 '+key].bl_idname)
+        duplicate[a.atmosphere.MARKER] = key
+        saved = material_state(ob)
+        for action in ('LOOK_AZURE','LOOK_TOGGLE'):
+            message = invalid(action)
+            assert '重复' in message and key in message,message
+            assert material_state(ob)==saved
+        p.look_mix = 0
+        assert key in invalid('LOOK_UPDATE')
+        assert material_state(ob)==saved
+        p.look_mix = 1
+        p.light_mode = 'PHYSICAL'
+        assert key in invalid('COLOR')
+        assert material_state(ob)==saved
+        # A rejected repaint must not detach a shared instance or leak a VDB datablock.
+        peer = ob.copy()
+        ctx.scene.collection.objects.link(peer)
+        counts = len(bpy.data.volumes),len(bpy.data.materials)
+        for action in ('COLOR','PREVIEW'):
+            assert key in invalid(action)
+            assert material_state(ob)==saved
+            assert counts==(len(bpy.data.volumes),len(bpy.data.materials))
+        bpy.data.objects.remove(peer,do_unlink=True)
+        p.light_mode = 'BAKED'
+        nodes.remove(duplicate)
+        act('LOOK_TOGGLE')
+        assert not p.look_on and nodes['AC BakedEm'].inputs[0].links[0].from_node==artist
+        assert not any(n.get(a.atmosphere.MARKER) for n in nodes)
+    assert state(td)==before
+    ok('duplicate_grade_and_air_block_disable_mix_zero_physical_and_rebake')
+
+
+def damaged_targets(td,ob):
+    before = state(td)
+    act('LOOK_EMBER')
+    def independent():
+        dst = ob.copy()
+        dst.data = ob.data.copy()
+        dst.active_material = ob.active_material.copy()
+        ctx.scene.collection.objects.link(dst)
+        return dst
+    broken,good = independent(),independent()
+    nodes = broken.active_material.node_tree.nodes
+    nodes.remove(nodes['AC16 Grade'])
+    damaged = material_state(broken)
+    select([ob,broken,good])
+    act('LOOK_JADE')
+    assert '跳过 1' in act('LOOK_SYNC')
+    assert good.ac_cloud.look_style=='JADE' and material_state(broken)==damaged
+    act('LOOK_TOGGLE')
+    assert '跳过 1' in act('LOOK_SYNC')
+    assert not good.ac_cloud.look_on and material_state(broken)==damaged
+    controls(broken)
+    act('LOOK_TOGGLE')
+    assert nodes['AC BakedEm'].inputs[0].links[0].from_node==nodes['custom_link']
+    assert not any(n.get(a.atmosphere.MARKER) for n in nodes)
+    act('LOOK_AZURE')
+    assert broken.ac_cloud.look_style=='AZURE' and state(td)==before
+    controls(ob)
+    ok('missing_grade_skipped_in_batch_and_recoverable_when_active')
 
 
 def basics(td):
@@ -173,14 +253,8 @@ def basics(td):
     assert len(nodes)==10 and nodes['AC BakedEm'].inputs[0].links[0].from_node==artist
     assert a.paint_signature(p)==legacy
     ok('name_collision_and_damaged_node_recovery')
-    act('LOOK_EMBER')
-    duplicate = nodes.new('ShaderNodeValToRGB')
-    duplicate.name = 'AC16 duplicate Grade'
-    duplicate[a.atmosphere.MARKER] = 'Grade'
-    invalid('LOOK_AZURE')
-    nodes.remove(duplicate)
-    act('LOOK_AZURE')
-    ok('duplicate_marker_is_rejected_until_reapplied')
+    duplicate_markers(td,ob,artist)
+    damaged_targets(td,ob)
     act('LOOK_EMBER')
     p.light_mode = 'PHYSICAL'
     act('COLOR')

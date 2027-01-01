@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "archive": "re-cloud-1.9.0-shots.zip",
+  "sha256": "f183ec32bf411b59bc807d910d80393f4ee88230964be6093ed62c25b5f31c88",
+  "bytes": 3710745,
+  "source": "final-522",
+  "verified_after_extraction": true,
+  "files": 10,
+  "cache_bytes": 5728956
+}

@@ -1,0 +1,7363 @@
+{
+  "inputs": {
+    "archive": {
+      "archive": "re-cloud-1.8.0.zip",
+      "version": "1.8.0",
+      "sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "files": 66
+    },
+    "blender": "blender.exe",
+    "executable_sha256": "ec3f3c8b219a91de7bd6afe48d2e5dd46ce2b4e39d057b9ce6a39ba6a2df6820",
+    "scripts": {
+      "render_regression.py": "7a72250f225a991deb2f05086a071ad49f8c377c6ef8d0aeed709801ff435f22",
+      "render.py": "2d43d85827315540c3a5d28eb8e12d579f1825100b610b260a335f851ffba692",
+      "measure.py": "38a3a3f833497b155530acd00248fd95cdc89764bc614053a84d1393b356dc5a",
+      "verify_restore.py": "b43e5145784dfecc590726500841d47e7d6ec0321eb4aac1075cbcbcb3b87685",
+      "package.py": "766a1796b511cbb1488342ca14a541856aad2a80209e6ecbea9a184b8cc1ae8a",
+      "render_view.html": "a00baf36ec2527e8a301b3e92b89b1b06cd661b795d1686de289684447fe26f9"
+    },
+    "source": "releases\\qa16\\1.6.3\\work-eevee\\Studio16",
+    "files": {
+      "Azure_base.blend": {
+        "sha256": "d93adf85155a2cb808cb835f55064a6ef81d7496659b773a4da082fff2544945",
+        "bytes": 124981,
+        "mtime_ns": 1798777003694421600
+      },
+      "CloudBakes/Cloud_046ea60abb1a0e53c538.vdb": {
+        "sha256": "c957cf127d130a9fef91cd9345bc5e4f580aed521ba2a972a3dbf4a8c9edcf26",
+        "bytes": 2271295,
+        "mtime_ns": 1798777035701521900
+      },
+      "CloudBakes/Cloud_22c71cde8f3136694cdb.vdb": {
+        "sha256": "121715716f4b7444901d1c0d20ee4dadf385a8ab73c6950dbb1aa99170a1ca2f",
+        "bytes": 4055641,
+        "mtime_ns": 1798777000392461400
+      },
+      "CloudBakes/Cloud_2972ac8b92a7ec7e0d01.vdb": {
+        "sha256": "f234a839dbceca034a3668cc4c2c6dea21ba5e67a2e390ae3954fe843a60cb25",
+        "bytes": 10152883,
+        "mtime_ns": 1798776998972074500
+      },
+      "CloudBakes/Cloud_36ada3db2b69c8071ff7.vdb": {
+        "sha256": "00cf6bac3042b0ac78aacd77c17c7690852180b41ed7c3c5fc53a128c5af2e60",
+        "bytes": 2578781,
+        "mtime_ns": 1798777021560488600
+      },
+      "CloudBakes/Cloud_3a98793b5aa9b6083a8c.vdb": {
+        "sha256": "a64c4a9957650327eb3b1f271cce0491b1436df5db72a9e9e12429e4e7735d03",
+        "bytes": 1089304,
+        "mtime_ns": 1798777026941836400
+      },
+      "CloudBakes/Cloud_3bd393904d239a30ef0d.vdb": {
+        "sha256": "762801bfff144b900210ffc3bfd540b494ba67654f1d1ef0bdc1c74fd1e21340",
+        "bytes": 48407776,
+        "mtime_ns": 1798776997240643700
+      },
+      "CloudBakes/Cloud_46b83926c48815774069.vdb": {
+        "sha256": "45b7a5402461a0259181e22639662eb32a4e831fc0c1433e80810369ce770c40",
+        "bytes": 10405077,
+        "mtime_ns": 1798777037558070700
+      },
+      "CloudBakes/Cloud_5bffc4d0b2699a2ec3ec.vdb": {
+        "sha256": "6225d7586a3b60713be35408fa836513ac20d78d4a036a52e0e1a71b34fd7ce9",
+        "bytes": 8479188,
+        "mtime_ns": 1798777010144461700
+      },
+      "CloudBakes/Cloud_6b7a7829c51b112d1443.vdb": {
+        "sha256": "0c2b72be596a87ffd332eede783983ac1b0ec19958d18ed640ead447acb0873b",
+        "bytes": 10945165,
+        "mtime_ns": 1798777013794953400
+      },
+      "CloudBakes/Cloud_704104ad36034dd5d2ba.vdb": {
+        "sha256": "273ef25b35b4a5ed5d6d67cef87d7ab6e9938b3ac49322039eab067d1ef4d716",
+        "bytes": 2014820,
+        "mtime_ns": 1798777008478006200
+      },
+      "CloudBakes/Cloud_72c13e17256fc38fd99a.vdb": {
+        "sha256": "8e34ebe3ee64c1a3986329ced3c028812d52c3a69757d38a0bbd1fb6303fabf6",
+        "bytes": 25835646,
+        "mtime_ns": 1798777017961207700
+      },
+      "CloudBakes/Cloud_7b9b695888b5ce3a54f2.vdb": {
+        "sha256": "e95345a688d6727e76a891d60bc08ed4fb445d9d7d70ff84cef565cc3a273705",
+        "bytes": 1672481,
+        "mtime_ns": 1798777041364037300
+      },
+      "CloudBakes/Cloud_7d5fc2431b1778603e3d.vdb": {
+        "sha256": "c1b4adcbe236914fc201b2d334da8be655742eda9acadcca2f3e480f32ffc402",
+        "bytes": 31854930,
+        "mtime_ns": 1798777040074971100
+      },
+      "CloudBakes/Cloud_7e7bc3ef022fe5ae83de.vdb": {
+        "sha256": "ac13e3066ab970cf46f0f2031abda82fd4e9fb4def5307d573f2a176c6c04f7e",
+        "bytes": 80335151,
+        "mtime_ns": 1798777032469777300
+      },
+      "CloudBakes/Cloud_7ea58376be5cd2a30b73.vdb": {
+        "sha256": "b4a42c3208b436f27cfbc9df9fea5dde30c89f70e0af956a96d4c6b24a6a09b3",
+        "bytes": 12601260,
+        "mtime_ns": 1798777025410132800
+      },
+      "CloudBakes/Cloud_8c15495141d0f1abaf1f.vdb": {
+        "sha256": "b606117fd160f8f6c9bf4b837c37b39a358a367686d2e410fb688883e805f6cc",
+        "bytes": 956279,
+        "mtime_ns": 1798777015171421900
+      },
+      "CloudBakes/Cloud_ab59ddca6481e7ad4506.vdb": {
+        "sha256": "2176de1d3f71db33ca6488f2fbb47b28769c1826a4c59d5ca17307a3ddc3505a",
+        "bytes": 1154458,
+        "mtime_ns": 1798777003678247000
+      },
+      "CloudBakes/Cloud_b3b791d66e78923054e9.vdb": {
+        "sha256": "b8f040df2a8d728c1142d974a5cb4b98d03d1b7906018000f711ef3a13c9150d",
+        "bytes": 13560284,
+        "mtime_ns": 1798777019859149100
+      },
+      "CloudBakes/Cloud_c2e90ab065bb876d4030.vdb": {
+        "sha256": "8117687962d2b2edb8d0f406b378025334a968e1a5ea5d5eeca044623ac40b04",
+        "bytes": 27236006,
+        "mtime_ns": 1798777006908235600
+      },
+      "CloudBakes/Cloud_d3f378472ce2b9690b7f.vdb": {
+        "sha256": "3cbe508ca1170d259b35446f200747084640b95abf62fc655319ee961d88fdad",
+        "bytes": 13608495,
+        "mtime_ns": 1798777034320991100
+      },
+      "CloudBakes/Cloud_e9e95694af21d8c92928.vdb": {
+        "sha256": "59de3766128d003a631fe9652f59a7c13b0b8bf7c06296c3b0b0e9c176979f56",
+        "bytes": 15739503,
+        "mtime_ns": 1798777023394677800
+      },
+      "CloudBakes/Cloud_eeb37659dce9270dbbb0.vdb": {
+        "sha256": "c4d862cf9c02ef4447829968207970af86866ae3bfc462a9f4f79e49ec0666e5",
+        "bytes": 12709262,
+        "mtime_ns": 1798777012032289800
+      },
+      "CloudBakes/Cloud_f9aeccf573c761ee83a2.vdb": {
+        "sha256": "f69aebeb96f2c14b2f2fca6670f5758ae9e449dd01b5bbd393ed124e4432d1e6",
+        "bytes": 11105547,
+        "mtime_ns": 1798777002304734600
+      },
+      "Ember_base.blend": {
+        "sha256": "82edc8d67e2db250d24b7f0e144872e529041ce924b85bd6460b0e6f2d8616c3",
+        "bytes": 129671,
+        "mtime_ns": 1798777015186369700
+      },
+      "Jade_base.blend": {
+        "sha256": "66286eafe9417126ecb410b103933df8c4cc348257a8b6957ba90e73765a7734",
+        "bytes": 122276,
+        "mtime_ns": 1798777041382090200
+      },
+      "Lilac_base.blend": {
+        "sha256": "2cc422c0e9b8792e40d81dba7354b11a1f4154495190a7e978e271b2111c1c72",
+        "bytes": 127807,
+        "mtime_ns": 1798777026959031100
+      }
+    },
+    "reference_archive_sha256": "6c19c1d29db04adf3d0f68fdad5a1cc2938278b6673395e09eaf10cfedfacfe9",
+    "reference_logs": {
+      "regression/Ember": "d81b7bfa2e0cbb46f4d7b710cfa3e2d7de5ce6c05441a6ebd1a37eee3dba7010",
+      "regression/Azure": "4c52b65694605b195cdd0da6501ea0b3e007e068257b52d594ac087283fefa98",
+      "regression/Lilac": "d3fc39906c7a3047b50cadb217632ba4748f0ccda62f5017f136fc2f8fa4f227",
+      "regression/Jade": "e390025c38b74c8848c4d2ee928c366c91571f03f20474eb32b3f1d7cdbc5442",
+      "regression/Ember_EEVEE": "54ad2880bd29c7a814c67b8b2bcf47d34eda3a666c4185fc28c405bca1444920",
+      "regression/Azure_EEVEE": "c9bbd386401a678caedae636771183936a15f67537d832c40c42deb66c39214f",
+      "regression/Lilac_EEVEE": "15786ce54bb12ce589a1c8511477bcfc37a18f0eb53b3abaefc0e9ed6ed0c33c",
+      "regression/Jade_EEVEE": "f0bdba094c33ce84142f9f806de6bcf0b20d9d5c804ee35d500884badd6e7df7",
+      "showcase/Ember_EEVEE": "5beb0c81b95935558d81be2d022d3fd3e0d338ceeaf8a8b227ed10ba97f0e768",
+      "showcase/Azure_EEVEE": "67eff9ca23d7ed28bfd6c35abb7584f90949d65200a7a95ade3d1376f37c65da",
+      "showcase/Lilac_EEVEE": "4c240d43142f4994625c422b8c06624ff2b4b886ef01fe418c8dbf66f2a90995",
+      "showcase/Jade_EEVEE": "1f0732925aae56702e951f6ac2110a5454141f91ebd5e50df72aa92314aed022"
+    }
+  },
+  "groups": {
+    "regression/Ember": {
+      "settings": {
+        "engine": "CYCLES",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 16,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "seed": 316,
+        "step": 0.800000011920929
+      },
+      "devices": [
+        "NVIDIA GeForce RTX 4060"
+      ],
+      "images": {
+        "before": {
+          "image": "Ember_before.png",
+          "sha256": "a9cdab6d668e878376700f0acee68eb280bec38ae615e61322b9b411614c36e7",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 25.294735699999364,
+          "reference_sha256": "bb5d44790fbfe797257e5be2a60c816c2a3f811d5286425b804a85b517d34e43",
+          "vs_163": {
+            "pixels_changed": 145,
+            "max_8bit": 1,
+            "mean_8bit": 5.24e-05
+          }
+        },
+        "repeat": {
+          "image": "Ember_repeat.png",
+          "sha256": "556f4240fb3c279db5b5af2af8b35c7d4d3a5a106fa841af7433ccb33b70b9fd",
+          "pixels_changed": 153,
+          "max_8bit": 1,
+          "mean_8bit": 5.53e-05,
+          "seconds": 18.72598040000048,
+          "reference_sha256": "8e219193abdfa7e36f09e1a90c4ad2be01dca7ae8a9ac126397a4f8f69de1ca3",
+          "vs_163": {
+            "pixels_changed": 160,
+            "max_8bit": 1,
+            "mean_8bit": 5.79e-05
+          }
+        },
+        "after": {
+          "image": "Ember_after.png",
+          "sha256": "0c04adfaf35961cafd075f3a4551818175d77781fdf2d78778e1c6838d583fe1",
+          "pixels_changed": 554920,
+          "max_8bit": 121,
+          "mean_8bit": 23.5396007,
+          "seconds": 28.330665999999837,
+          "reference_sha256": "7d41e0941526f0f843b027f17e391c527f96ce3d9bbbce919bf080377ce4a9de",
+          "vs_163": {
+            "pixels_changed": 164,
+            "max_8bit": 1,
+            "mean_8bit": 5.93e-05
+          }
+        },
+        "fast": {
+          "image": "Ember_fast.png",
+          "sha256": "1184624dd1f53783def0f925f788e82a8a9198b81aa2a7b2b411c72d9044a003",
+          "pixels_changed": 554007,
+          "max_8bit": 98,
+          "mean_8bit": 20.740795,
+          "seconds": 28.84643700000015,
+          "reference_sha256": "cc36089510fc877e5dda52cae0faea4bdc891993fa965257eb1bdb0af156be77",
+          "vs_163": {
+            "pixels_changed": 141,
+            "max_8bit": 1,
+            "mean_8bit": 5.1e-05
+          }
+        },
+        "restored": {
+          "image": "Ember_restored.png",
+          "sha256": "47f606663d2e082515f7a15e4b7ce3ca1037378c2c62df9f628b3656ef5623d9",
+          "pixels_changed": 181,
+          "max_8bit": 1,
+          "mean_8bit": 6.55e-05,
+          "seconds": 29.39025710000078,
+          "reference_sha256": "76b85466db1e32e959f8901fd080229e68527f72740df0b53b012cbe0a30a985",
+          "vs_163": {
+            "pixels_changed": 151,
+            "max_8bit": 1,
+            "mean_8bit": 5.46e-05
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.07492967694997787,
+            -0.9971888065338135,
+            0.0
+          ],
+          [
+            0.0,
+            0.9971888065338135,
+            -0.07492967694997787,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            -0.9782581925392151,
+            0.015175399370491505,
+            -0.20683462917804718,
+            0.0
+          ],
+          [
+            -0.20739059150218964,
+            -0.07158171385526657,
+            0.9756357669830322,
+            0.0
+          ],
+          [
+            8.493658754105127e-08,
+            0.9973192811012268,
+            0.07317263633012772,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "cbd0f897a121efb0267dcb258f95302fbe9e94e18cbd4d5212ef65d4d33bc94f",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "CYCLES",
+        "volumes": {
+          "远山带.001": [
+            "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+            [
+              [
+                4.800000190734863,
+                0.0,
+                0.0,
+                82.62000274658203
+              ],
+              [
+                0.0,
+                4.800000190734863,
+                0.0,
+                255.0
+              ],
+              [
+                0.0,
+                0.0,
+                3.8399999141693115,
+                -1.2358722686767578
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "远山带.002": [
+            "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+            [
+              [
+                3.4000000953674316,
+                0.0,
+                0.0,
+                -82.90799713134766
+              ],
+              [
+                0.0,
+                3.4000000953674316,
+                0.0,
+                196.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.7200000286102295,
+                -0.5530253648757935
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积云带.001": [
+            "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+            [
+              [
+                0.5799999833106995,
+                0.0,
+                0.0,
+                -23.64299964904785
+              ],
+              [
+                0.0,
+                0.5799999833106995,
+                0.0,
+                142.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.2842000126838684,
+                -2.485398769378662
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积云带.002": [
+            "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+            [
+              [
+                0.9200000166893005,
+                0.0,
+                0.0,
+                -2.235599994659424
+              ],
+              [
+                0.0,
+                0.9200000166893005,
+                0.0,
+                138.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.607200026512146,
+                -4.16195011138916
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云海.001": [
+            "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+            [
+              [
+                2.130000114440918,
+                0.0,
+                0.0,
+                17.180999755859375
+              ],
+              [
+                0.0,
+                2.130000114440918,
+                0.0,
+                83.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.8094000220298767,
+                -9.226202011108398
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云海.002": [
+            "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+            [
+              [
+                1.899999976158142,
+                0.0,
+                0.0,
+                1.1069999933242798
+              ],
+              [
+                0.0,
+                1.899999976158142,
+                0.0,
+                123.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7599999904632568,
+                -9.251482963562012
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云阶.001": [
+            "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+            [
+              [
+                0.5400000214576721,
+                0.0,
+                0.0,
+                -2.509200096130371
+              ],
+              [
+                0.0,
+                0.5400000214576721,
+                0.0,
+                34.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.39959999918937683,
+                -6.361282825469971
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云阶.002": [
+            "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+            [
+              [
+                0.5799999833106995,
+                0.0,
+                0.0,
+                11.718000411987305
+              ],
+              [
+                0.0,
+                0.5799999833106995,
+                0.0,
+                28.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.41760000586509705,
+                -4.529953479766846
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "流云.001": [
+            "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+            [
+              [
+                1.7699999809265137,
+                0.0,
+                0.0,
+                -43.154998779296875
+              ],
+              [
+                0.0,
+                1.7699999809265137,
+                0.0,
+                137.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.42480000853538513,
+                23.333284378051758
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "流云.002": [
+            "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+            [
+              [
+                1.0,
+                0.0,
+                0.0,
+                39.74399948120117
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                92.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.4000000059604645,
+                12.269091606140137
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云塔 · 近景": [
+            "//CloudBakes\\Cloud_c2e90ab065bb876d4030.vdb",
+            [
+              [
+                1.0,
+                0.0,
+                0.0,
+                10.83240032196045
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                51.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                1.5859568119049072
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "远山带": [
+            "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+            [
+              [
+                4.099999904632568,
+                0.0,
+                0.0,
+                -22.274999618530273
+              ],
+              [
+                0.0,
+                4.099999904632568,
+                0.0,
+                225.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.8289999961853027,
+                -2.001725435256958
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积云带": [
+            "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+            [
+              [
+                1.059999942779541,
+                0.0,
+                0.0,
+                -37.90800094604492
+              ],
+              [
+                0.0,
+                1.059999942779541,
+                0.0,
+                81.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.229599952697754,
+                2.6008851528167725
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云海": [
+            "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+            [
+              [
+                1.159999966621399,
+                0.0,
+                0.0,
+                -23.700599670410156
+              ],
+              [
+                0.0,
+                1.159999966621399,
+                0.0,
+                63.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5568000078201294,
+                -7.066808223724365
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云阶": [
+            "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+            [
+              [
+                0.5699999928474426,
+                0.0,
+                0.0,
+                -11.663999557495117
+              ],
+              [
+                0.0,
+                0.5699999928474426,
+                0.0,
+                27.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5300999879837036,
+                -4.436513423919678
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "流云": [
+            "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+            [
+              [
+                1.75,
+                0.0,
+                0.0,
+                -55.011600494384766
+              ],
+              [
+                0.0,
+                1.75,
+                0.0,
+                118.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.8575000166893005,
+                23.32310676574707
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 16,
+        "seed": 316,
+        "step": 0.800000011920929
+      },
+      "objects": 16,
+      "materials": 6,
+      "vdb_sha256": {
+        "Cloud_5bffc4d0b2699a2ec3ec.vdb": "6225d7586a3b60713be35408fa836513ac20d78d4a036a52e0e1a71b34fd7ce9",
+        "Cloud_6b7a7829c51b112d1443.vdb": "0c2b72be596a87ffd332eede783983ac1b0ec19958d18ed640ead447acb0873b",
+        "Cloud_704104ad36034dd5d2ba.vdb": "273ef25b35b4a5ed5d6d67cef87d7ab6e9938b3ac49322039eab067d1ef4d716",
+        "Cloud_8c15495141d0f1abaf1f.vdb": "b606117fd160f8f6c9bf4b837c37b39a358a367686d2e410fb688883e805f6cc",
+        "Cloud_c2e90ab065bb876d4030.vdb": "8117687962d2b2edb8d0f406b378025334a968e1a5ea5d5eeca044623ac40b04",
+        "Cloud_eeb37659dce9270dbbb0.vdb": "c4d862cf9c02ef4447829968207970af86866ae3bfc462a9f4f79e49ec0666e5"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": false,
+      "log_sha256": "1209ae001d960eb9a8a2ece0e1ccaf09a63c6c50ca6fc03d9c96addd6aaa2960"
+    },
+    "regression/Azure": {
+      "settings": {
+        "engine": "CYCLES",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 16,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "seed": 316,
+        "step": 0.800000011920929
+      },
+      "devices": [
+        "NVIDIA GeForce RTX 4060"
+      ],
+      "images": {
+        "before": {
+          "image": "Azure_before.png",
+          "sha256": "7d16c76f5900e1b18cfe5ac04d74b622efd561008d5b32c8f6e6ec88d7eba9ab",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 38.978789799999504,
+          "reference_sha256": "3cf3edb5516e626e36e6df22104e5d2c084a7c638772b83dd86859507d45a8de",
+          "vs_163": {
+            "pixels_changed": 134,
+            "max_8bit": 1,
+            "mean_8bit": 4.85e-05
+          }
+        },
+        "repeat": {
+          "image": "Azure_repeat.png",
+          "sha256": "74d7377962291cc77afe0b2dc30b16371280def3997913bd5e1c09f5490a745f",
+          "pixels_changed": 130,
+          "max_8bit": 1,
+          "mean_8bit": 4.7e-05,
+          "seconds": 10.057157400000506,
+          "reference_sha256": "387665aef1c3f40ee6089f21d57e56fd2349a2483578e5f806ba8549dc48a90d",
+          "vs_163": {
+            "pixels_changed": 131,
+            "max_8bit": 1,
+            "mean_8bit": 4.74e-05
+          }
+        },
+        "after": {
+          "image": "Azure_after.png",
+          "sha256": "8099eba32741c7210a3eed0fffd0e3bae819fbaf174a428b91de66a004911199",
+          "pixels_changed": 538504,
+          "max_8bit": 145,
+          "mean_8bit": 14.4320218,
+          "seconds": 15.137509999999565,
+          "reference_sha256": "29c984c7ad6b231a2df3b80c8d220dc84e51cc1d0078123a611d72387243e9d6",
+          "vs_163": {
+            "pixels_changed": 163,
+            "max_8bit": 1,
+            "mean_8bit": 5.9e-05
+          }
+        },
+        "fast": {
+          "image": "Azure_fast.png",
+          "sha256": "84d3c6cbc985bb54160a85bd83a5327728cfac04e959afe1db18f23f01a809e7",
+          "pixels_changed": 537481,
+          "max_8bit": 153,
+          "mean_8bit": 9.7827311,
+          "seconds": 14.843621199999689,
+          "reference_sha256": "10d4b87dbacf9a016c095db36aed118bb483c8498300571760c4d85e2f08bb08",
+          "vs_163": {
+            "pixels_changed": 135,
+            "max_8bit": 1,
+            "mean_8bit": 4.88e-05
+          }
+        },
+        "restored": {
+          "image": "Azure_restored.png",
+          "sha256": "ee77a50129fcc2aff419a2dc7f645c40fc4891d1851609ceb374ef846b2b56c5",
+          "pixels_changed": 132,
+          "max_8bit": 1,
+          "mean_8bit": 4.77e-05,
+          "seconds": 14.56621180000002,
+          "reference_sha256": "d4fa010c7417dc33b745b7a1838fdef067b8f61cd4a5c7e90c390c9a755c65ee",
+          "vs_163": {
+            "pixels_changed": 134,
+            "max_8bit": 1,
+            "mean_8bit": 4.85e-05
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.13954314589500427,
+            -0.9902160167694092,
+            0.0
+          ],
+          [
+            0.0,
+            0.9902160167694092,
+            -0.13954314589500427,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            0.21194076538085938,
+            -0.646893322467804,
+            0.732536792755127,
+            0.0
+          ],
+          [
+            0.9772825241088867,
+            0.14029011130332947,
+            -0.1588633954524994,
+            0.0
+          ],
+          [
+            -1.3704805068570636e-09,
+            0.7495650053024292,
+            0.6619306802749634,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "733a1e7c46113991cbd35a9b1c41df2c5cf374d222d189b16eaeac3320902279",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "CYCLES",
+        "volumes": {
+          "云垛.001": [
+            "//CloudBakes\\Cloud_2972ac8b92a7ec7e0d01.vdb",
+            [
+              [
+                1.4900000095367432,
+                0.0,
+                0.0,
+                41.126399993896484
+              ],
+              [
+                0.0,
+                1.4900000095367432,
+                0.0,
+                102.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.5793999433517456,
+                0.48354578018188477
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云垛.002": [
+            "//CloudBakes\\Cloud_2972ac8b92a7ec7e0d01.vdb",
+            [
+              [
+                1.2899999618530273,
+                0.0,
+                0.0,
+                20.227500915527344
+              ],
+              [
+                0.0,
+                1.2899999618530273,
+                0.0,
+                155.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.1868000030517578,
+                0.18551872670650482
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云堤.001": [
+            "//CloudBakes\\Cloud_22c71cde8f3136694cdb.vdb",
+            [
+              [
+                3.1700000762939453,
+                0.0,
+                0.0,
+                61.61040115356445
+              ],
+              [
+                0.0,
+                3.1700000762939453,
+                0.0,
+                172.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.377500057220459,
+                -5.366933822631836
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云堤.002": [
+            "//CloudBakes\\Cloud_22c71cde8f3136694cdb.vdb",
+            [
+              [
+                1.5099999904632568,
+                0.0,
+                0.0,
+                -0.6335999965667725
+              ],
+              [
+                0.0,
+                1.5099999904632568,
+                0.0,
+                64.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9513000249862671,
+                -5.982198715209961
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云端.001": [
+            "//CloudBakes\\Cloud_f9aeccf573c761ee83a2.vdb",
+            [
+              [
+                0.7200000286102295,
+                0.0,
+                0.0,
+                13.166999816894531
+              ],
+              [
+                0.0,
+                0.7200000286102295,
+                0.0,
+                35.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6335999965667725,
+                -4.2814836502075195
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云端.002": [
+            "//CloudBakes\\Cloud_f9aeccf573c761ee83a2.vdb",
+            [
+              [
+                0.5299999713897705,
+                0.0,
+                0.0,
+                8.58329963684082
+              ],
+              [
+                0.0,
+                0.5299999713897705,
+                0.0,
+                51.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.4399000108242035,
+                -5.335077285766602
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "飞絮.001": [
+            "//CloudBakes\\Cloud_ab59ddca6481e7ad4506.vdb",
+            [
+              [
+                0.6800000071525574,
+                0.0,
+                0.0,
+                21.31920051574707
+              ],
+              [
+                0.0,
+                0.6800000071525574,
+                0.0,
+                126.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7752000093460083,
+                22.093708038330078
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "晴空 · 砧状云": [
+            "//CloudBakes\\Cloud_3bd393904d239a30ef0d.vdb",
+            [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -12.577500343322754
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                65.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                3.9936418533325195
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云垛": [
+            "//CloudBakes\\Cloud_2972ac8b92a7ec7e0d01.vdb",
+            [
+              [
+                0.6100000143051147,
+                0.0,
+                0.0,
+                -21.58650016784668
+              ],
+              [
+                0.0,
+                0.6100000143051147,
+                0.0,
+                45.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5307000279426575,
+                0.09942277520895004
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云堤": [
+            "//CloudBakes\\Cloud_22c71cde8f3136694cdb.vdb",
+            [
+              [
+                4.599999904632568,
+                0.0,
+                0.0,
+                -30.29400062561035
+              ],
+              [
+                0.0,
+                4.599999904632568,
+                0.0,
+                187.0
+              ],
+              [
+                0.0,
+                0.0,
+                3.864000082015991,
+                -0.6281993985176086
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云端": [
+            "//CloudBakes\\Cloud_f9aeccf573c761ee83a2.vdb",
+            [
+              [
+                0.6499999761581421,
+                0.0,
+                0.0,
+                -9.56879997253418
+              ],
+              [
+                0.0,
+                0.6499999761581421,
+                0.0,
+                24.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5329999923706055,
+                -2.5227744579315186
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "飞絮": [
+            "//CloudBakes\\Cloud_ab59ddca6481e7ad4506.vdb",
+            [
+              [
+                2.369999885559082,
+                0.0,
+                0.0,
+                75.73680114746094
+              ],
+              [
+                0.0,
+                2.369999885559082,
+                0.0,
+                157.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.1803998947143555,
+                41.04127502441406
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 16,
+        "seed": 316,
+        "step": 0.800000011920929
+      },
+      "objects": 12,
+      "materials": 5,
+      "vdb_sha256": {
+        "Cloud_22c71cde8f3136694cdb.vdb": "121715716f4b7444901d1c0d20ee4dadf385a8ab73c6950dbb1aa99170a1ca2f",
+        "Cloud_2972ac8b92a7ec7e0d01.vdb": "f234a839dbceca034a3668cc4c2c6dea21ba5e67a2e390ae3954fe843a60cb25",
+        "Cloud_3bd393904d239a30ef0d.vdb": "762801bfff144b900210ffc3bfd540b494ba67654f1d1ef0bdc1c74fd1e21340",
+        "Cloud_ab59ddca6481e7ad4506.vdb": "2176de1d3f71db33ca6488f2fbb47b28769c1826a4c59d5ca17307a3ddc3505a",
+        "Cloud_f9aeccf573c761ee83a2.vdb": "f69aebeb96f2c14b2f2fca6670f5758ae9e449dd01b5bbd393ed124e4432d1e6"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": false,
+      "log_sha256": "f0288b48f70c12c5ec4d8e7a8e7a3ec7ad3450cdc443fb0bdc00b0d0b2c1740e"
+    },
+    "regression/Lilac": {
+      "settings": {
+        "engine": "CYCLES",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 16,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "seed": 316,
+        "step": 0.800000011920929
+      },
+      "devices": [
+        "NVIDIA GeForce RTX 4060"
+      ],
+      "images": {
+        "before": {
+          "image": "Lilac_before.png",
+          "sha256": "8102024131ab72790e87a75682b2b8efef27a7044fd2ad36a0c7d3893d1bae21",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 19.605920400000286,
+          "reference_sha256": "b2669066365ce271a7664258d1c83250b578adf3b0f58d39b44edef53ae7202f",
+          "vs_163": {
+            "pixels_changed": 158,
+            "max_8bit": 1,
+            "mean_8bit": 5.71e-05
+          }
+        },
+        "repeat": {
+          "image": "Lilac_repeat.png",
+          "sha256": "eeafc60dc69a26a805c140ca533f04857997fc3e76e443ccdf5345f0c0a3c00f",
+          "pixels_changed": 144,
+          "max_8bit": 1,
+          "mean_8bit": 5.21e-05,
+          "seconds": 11.726566899999852,
+          "reference_sha256": "234e9f4ea2cfb338b11674a3b8fa740a42a520689c037aef0f1261e42c3c1bf6",
+          "vs_163": {
+            "pixels_changed": 146,
+            "max_8bit": 1,
+            "mean_8bit": 5.28e-05
+          }
+        },
+        "after": {
+          "image": "Lilac_after.png",
+          "sha256": "fcb6c7464189b3cc868d4b03454a15ebff5a454d7b63fbfd937309c895ee2869",
+          "pixels_changed": 609845,
+          "max_8bit": 113,
+          "mean_8bit": 24.8350687,
+          "seconds": 21.613362099999904,
+          "reference_sha256": "bb59cea1534d38392b3fcec7dc5fd71e774805b73047e4633d23eaf34907a01d",
+          "vs_163": {
+            "pixels_changed": 137,
+            "max_8bit": 1,
+            "mean_8bit": 4.96e-05
+          }
+        },
+        "fast": {
+          "image": "Lilac_fast.png",
+          "sha256": "88f35bd60e1b64c53b60894f65bfd34e93dc930e2fabfa4951b4aecc67f20103",
+          "pixels_changed": 609400,
+          "max_8bit": 110,
+          "mean_8bit": 27.1668746,
+          "seconds": 16.46499920000042,
+          "reference_sha256": "7a1368f6826fab3e0a4e4b261c69d48018d195540e2378ae9f2c2e73510230c2",
+          "vs_163": {
+            "pixels_changed": 132,
+            "max_8bit": 1,
+            "mean_8bit": 4.77e-05
+          }
+        },
+        "restored": {
+          "image": "Lilac_restored.png",
+          "sha256": "f71bcd9a5e1c44e87d27680a40f62b8165e6d1639662550268fded14d7655b60",
+          "pixels_changed": 146,
+          "max_8bit": 1,
+          "mean_8bit": 5.28e-05,
+          "seconds": 16.252868099999432,
+          "reference_sha256": "bc90278c8dc999e88436a27ca5db16ab75288560418383735a80b793ae911125",
+          "vs_163": {
+            "pixels_changed": 156,
+            "max_8bit": 1,
+            "mean_8bit": 5.64e-05
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.05297524109482765,
+            -0.9985958337783813,
+            0.0
+          ],
+          [
+            0.0,
+            0.9985958337783813,
+            0.05297524109482765,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            -0.9919072985649109,
+            -0.007668194826692343,
+            0.12673242390155792,
+            0.0
+          ],
+          [
+            0.12696419656276703,
+            -0.05990719422698021,
+            0.9900965690612793,
+            0.0
+          ],
+          [
+            -6.968622301428695e-08,
+            0.9981744885444641,
+            0.060395970940589905,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "578c9deb3dabfd506c0f44494db3a446950833c9bf4d529c435ee52748d38c75",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "CYCLES",
+        "volumes": {
+          "天际 · 岩壁.001": [
+            "//CloudBakes\\Cloud_b3b791d66e78923054e9.vdb",
+            [
+              [
+                1.1200000047683716,
+                0.0,
+                0.0,
+                -9.664199829101562
+              ],
+              [
+                0.0,
+                1.1200000047683716,
+                0.0,
+                118.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9408000111579895,
+                -10.740175247192383
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "天际 · 岩壁.002": [
+            "//CloudBakes\\Cloud_b3b791d66e78923054e9.vdb",
+            [
+              [
+                1.6200000047683716,
+                0.0,
+                0.0,
+                -47.61899948120117
+              ],
+              [
+                0.0,
+                1.6200000047683716,
+                0.0,
+                143.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.7009999752044678,
+                -7.441317081451416
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "暮霭.001": [
+            "//CloudBakes\\Cloud_36ada3db2b69c8071ff7.vdb",
+            [
+              [
+                3.0899999141693115,
+                0.0,
+                0.0,
+                51.10200119018555
+              ],
+              [
+                0.0,
+                3.0899999141693115,
+                0.0,
+                167.0
+              ],
+              [
+                0.0,
+                0.0,
+                3.213599920272827,
+                -9.958365440368652
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "暮霭.002": [
+            "//CloudBakes\\Cloud_36ada3db2b69c8071ff7.vdb",
+            [
+              [
+                2.0,
+                0.0,
+                0.0,
+                7.309800148010254
+              ],
+              [
+                0.0,
+                2.0,
+                0.0,
+                131.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.0,
+                -9.204345703125
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.001": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.2699999809265137,
+                0.0,
+                0.0,
+                8.924400329589844
+              ],
+              [
+                0.0,
+                1.2699999809265137,
+                0.0,
+                67.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0541000366210938,
+                -15.324134826660156
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.002": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                2.1500000953674316,
+                0.0,
+                0.0,
+                12.028499603271484
+              ],
+              [
+                0.0,
+                2.1500000953674316,
+                0.0,
+                99.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.4620000123977661,
+                -14.674243927001953
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.003": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.0399999618530273,
+                0.0,
+                0.0,
+                28.00979995727539
+              ],
+              [
+                0.0,
+                1.0399999618530273,
+                0.0,
+                78.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.8528000116348267,
+                -8.481500625610352
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.004": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.9199999570846558,
+                0.0,
+                0.0,
+                -0.3294000029563904
+              ],
+              [
+                0.0,
+                1.9199999570846558,
+                0.0,
+                122.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.343999981880188,
+                -16.292299270629883
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海.001": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.7599999904632568,
+                0.0,
+                0.0,
+                9.41759967803955
+              ],
+              [
+                0.0,
+                0.7599999904632568,
+                0.0,
+                32.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6687999963760376,
+                -10.81818962097168
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海.002": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.7400000095367432,
+                0.0,
+                0.0,
+                -17.312400817871094
+              ],
+              [
+                0.0,
+                0.7400000095367432,
+                0.0,
+                42.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5105999708175659,
+                -12.030098915100098
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海.003": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.9700000286102295,
+                0.0,
+                0.0,
+                24.026399612426758
+              ],
+              [
+                0.0,
+                0.9700000286102295,
+                0.0,
+                47.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7469000220298767,
+                -13.414666175842285
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "一线天.001": [
+            "//CloudBakes\\Cloud_3a98793b5aa9b6083a8c.vdb",
+            [
+              [
+                1.6299999952316284,
+                0.0,
+                0.0,
+                59.87519836425781
+              ],
+              [
+                0.0,
+                1.6299999952316284,
+                0.0,
+                126.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.3691999912261963,
+                19.149677276611328
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "天际 · 峰峦": [
+            "//CloudBakes\\Cloud_72c13e17256fc38fd99a.vdb",
+            [
+              [
+                1.4199999570846558,
+                0.0,
+                0.0,
+                -22.156200408935547
+              ],
+              [
+                0.0,
+                1.4199999570846558,
+                0.0,
+                66.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.5335999727249146,
+                -4.737541675567627
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "天际 · 岩壁": [
+            "//CloudBakes\\Cloud_b3b791d66e78923054e9.vdb",
+            [
+              [
+                1.309999942779541,
+                0.0,
+                0.0,
+                33.99480056762695
+              ],
+              [
+                0.0,
+                1.309999942779541,
+                0.0,
+                76.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.611299991607666,
+                -7.456050872802734
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "暮霭": [
+            "//CloudBakes\\Cloud_36ada3db2b69c8071ff7.vdb",
+            [
+              [
+                4.690000057220459,
+                0.0,
+                0.0,
+                -10.529999732971191
+              ],
+              [
+                0.0,
+                4.690000057220459,
+                0.0,
+                225.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.2210001945495605,
+                -11.594459533691406
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.3700000047683716,
+                0.0,
+                0.0,
+                -17.95680046081543
+              ],
+              [
+                0.0,
+                1.3700000047683716,
+                0.0,
+                58.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.2877999544143677,
+                -11.59200668334961
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.8199999928474426,
+                0.0,
+                0.0,
+                -8.265600204467773
+              ],
+              [
+                0.0,
+                0.8199999928474426,
+                0.0,
+                32.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6478000283241272,
+                -11.287989616394043
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "一线天": [
+            "//CloudBakes\\Cloud_3a98793b5aa9b6083a8c.vdb",
+            [
+              [
+                1.3899999856948853,
+                0.0,
+                0.0,
+                -45.198001861572266
+              ],
+              [
+                0.0,
+                1.3899999856948853,
+                0.0,
+                93.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6811000108718872,
+                12.67476749420166
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 16,
+        "seed": 316,
+        "step": 0.800000011920929
+      },
+      "objects": 18,
+      "materials": 6,
+      "vdb_sha256": {
+        "Cloud_36ada3db2b69c8071ff7.vdb": "00cf6bac3042b0ac78aacd77c17c7690852180b41ed7c3c5fc53a128c5af2e60",
+        "Cloud_3a98793b5aa9b6083a8c.vdb": "a64c4a9957650327eb3b1f271cce0491b1436df5db72a9e9e12429e4e7735d03",
+        "Cloud_72c13e17256fc38fd99a.vdb": "8e34ebe3ee64c1a3986329ced3c028812d52c3a69757d38a0bbd1fb6303fabf6",
+        "Cloud_7ea58376be5cd2a30b73.vdb": "b4a42c3208b436f27cfbc9df9fea5dde30c89f70e0af956a96d4c6b24a6a09b3",
+        "Cloud_b3b791d66e78923054e9.vdb": "b8f040df2a8d728c1142d974a5cb4b98d03d1b7906018000f711ef3a13c9150d",
+        "Cloud_e9e95694af21d8c92928.vdb": "59de3766128d003a631fe9652f59a7c13b0b8bf7c06296c3b0b0e9c176979f56"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": false,
+      "log_sha256": "b4ddaf0481eb5a73efe3092eced25f989e667755c784c1a569518a9c6198755e"
+    },
+    "regression/Jade": {
+      "settings": {
+        "engine": "CYCLES",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 16,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "seed": 316,
+        "step": 0.800000011920929
+      },
+      "devices": [
+        "NVIDIA GeForce RTX 4060"
+      ],
+      "images": {
+        "before": {
+          "image": "Jade_before.png",
+          "sha256": "e3bad159f238df4eaf1b5fcb9f5c6c0482cab60c035575e5f598ef04c079762b",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 13.938162999999804,
+          "reference_sha256": "129101337901b43398fcccfadd89e50defef5389c751d6e0b84b4f1c96415928",
+          "vs_163": {
+            "pixels_changed": 160,
+            "max_8bit": 1,
+            "mean_8bit": 5.79e-05
+          }
+        },
+        "repeat": {
+          "image": "Jade_repeat.png",
+          "sha256": "05d22110d16c9690166171cb66ddc5fe73a16e893fe14053cafe840e6920db33",
+          "pixels_changed": 167,
+          "max_8bit": 1,
+          "mean_8bit": 6.04e-05,
+          "seconds": 10.396517199999835,
+          "reference_sha256": "0c14b2de5456a9878b78345300f1b63beca424e7706c4c48be5e13eadb47eada",
+          "vs_163": {
+            "pixels_changed": 156,
+            "max_8bit": 1,
+            "mean_8bit": 5.64e-05
+          }
+        },
+        "after": {
+          "image": "Jade_after.png",
+          "sha256": "837cbede020641f27cda00a9ca00adfbcd2decf68443f60762c3b12ecea9fafd",
+          "pixels_changed": 633769,
+          "max_8bit": 144,
+          "mean_8bit": 14.5762344,
+          "seconds": 12.499788600000102,
+          "reference_sha256": "7c185f0a74e63cdc0ebac0960cbcf083feec97cf357b369274aa846c382c32d5",
+          "vs_163": {
+            "pixels_changed": 151,
+            "max_8bit": 1,
+            "mean_8bit": 5.46e-05
+          }
+        },
+        "fast": {
+          "image": "Jade_fast.png",
+          "sha256": "87165a67a3b16abd88ad587ec1a5af2a68f28d3f16cb4b5c3b32bbe42662def8",
+          "pixels_changed": 634409,
+          "max_8bit": 98,
+          "mean_8bit": 14.6947493,
+          "seconds": 15.874447300000611,
+          "reference_sha256": "b10260f8c90d8f3012f31eef9760b4864f92eefa2ea51c690db91c1bcebbee17",
+          "vs_163": {
+            "pixels_changed": 152,
+            "max_8bit": 1,
+            "mean_8bit": 5.5e-05
+          }
+        },
+        "restored": {
+          "image": "Jade_restored.png",
+          "sha256": "5b55c65406686d4173d4833a79040823355dc29ee7152f3087bc9e3938d30e85",
+          "pixels_changed": 165,
+          "max_8bit": 1,
+          "mean_8bit": 6e-05,
+          "seconds": 16.6848616999996,
+          "reference_sha256": "e38e8fd3e2ba85745f657f526e5a3b07ddf6dd7d45a9837d7e45f61b55b9b642",
+          "vs_163": {
+            "pixels_changed": 165,
+            "max_8bit": 1,
+            "mean_8bit": 5.97e-05
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.047981590032577515,
+            -0.9988481998443604,
+            0.0
+          ],
+          [
+            0.0,
+            0.9988481998443604,
+            -0.047981590032577515,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            -0.15310312807559967,
+            0.5866360068321228,
+            -0.7952468991279602,
+            0.0
+          ],
+          [
+            -0.9882102012634277,
+            -0.09088743478059769,
+            0.12320731580257416,
+            0.0
+          ],
+          [
+            -1.0597918986832155e-07,
+            0.8047345280647278,
+            0.593634843826294,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "e4d100122e56c95288171e912a73e6addfaa2bbfb092e42f725e89c125351650",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "CYCLES",
+        "volumes": {
+          "积雨.001": [
+            "//CloudBakes\\Cloud_d3f378472ce2b9690b7f.vdb",
+            [
+              [
+                1.340000033378601,
+                0.0,
+                0.0,
+                -15.543000221252441
+              ],
+              [
+                0.0,
+                1.340000033378601,
+                0.0,
+                110.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.2194000482559204,
+                -5.240878582000732
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "山海.001": [
+            "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+            [
+              [
+                4.650000095367432,
+                0.0,
+                0.0,
+                40.17599868774414
+              ],
+              [
+                0.0,
+                4.650000095367432,
+                0.0,
+                186.0
+              ],
+              [
+                0.0,
+                0.0,
+                5.394000053405762,
+                -7.449411869049072
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "山海.002": [
+            "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+            [
+              [
+                2.549999952316284,
+                0.0,
+                0.0,
+                -4.0320000648498535
+              ],
+              [
+                0.0,
+                2.549999952316284,
+                0.0,
+                112.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.677500009536743,
+                -11.176267623901367
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "墨云.001": [
+            "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+            [
+              [
+                1.1299999952316284,
+                0.0,
+                0.0,
+                -2.6226000785827637
+              ],
+              [
+                0.0,
+                1.1299999952316284,
+                0.0,
+                47.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0283000469207764,
+                -8.830153465270996
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "墨云.002": [
+            "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+            [
+              [
+                1.059999942779541,
+                0.0,
+                0.0,
+                17.198999404907227
+              ],
+              [
+                0.0,
+                1.059999942779541,
+                0.0,
+                42.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9434000253677368,
+                -6.104725360870361
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云底.001": [
+            "//CloudBakes\\Cloud_7d5fc2431b1778603e3d.vdb",
+            [
+              [
+                1.5199999809265137,
+                0.0,
+                0.0,
+                -20.41200065612793
+              ],
+              [
+                0.0,
+                1.5199999809265137,
+                0.0,
+                84.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.1095999479293823,
+                -11.869250297546387
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "雨幕 · 山岚": [
+            "//CloudBakes\\Cloud_7e7bc3ef022fe5ae83de.vdb",
+            [
+              [
+                1.2300000190734863,
+                0.0,
+                0.0,
+                17.13599967956543
+              ],
+              [
+                0.0,
+                1.2300000190734863,
+                0.0,
+                68.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0332000255584717,
+                3.989434003829956
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积雨": [
+            "//CloudBakes\\Cloud_d3f378472ce2b9690b7f.vdb",
+            [
+              [
+                1.3899999856948853,
+                0.0,
+                0.0,
+                -33.825599670410156
+              ],
+              [
+                0.0,
+                1.3899999856948853,
+                0.0,
+                81.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.5845999717712402,
+                -2.505986213684082
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "山海": [
+            "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+            [
+              [
+                3.559999942779541,
+                0.0,
+                0.0,
+                -31.184999465942383
+              ],
+              [
+                0.0,
+                3.559999942779541,
+                0.0,
+                165.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.69920015335083,
+                -3.016505479812622
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "墨云": [
+            "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+            [
+              [
+                0.7900000214576721,
+                0.0,
+                0.0,
+                -14.312700271606445
+              ],
+              [
+                0.0,
+                0.7900000214576721,
+                0.0,
+                31.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7268000245094299,
+                -5.023762226104736
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云底": [
+            "//CloudBakes\\Cloud_7d5fc2431b1778603e3d.vdb",
+            [
+              [
+                1.4600000381469727,
+                0.0,
+                0.0,
+                14.911199569702148
+              ],
+              [
+                0.0,
+                1.4600000381469727,
+                0.0,
+                76.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0219999551773071,
+                -9.04594612121582
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "风卷": [
+            "//CloudBakes\\Cloud_7b9b695888b5ce3a54f2.vdb",
+            [
+              [
+                1.3200000524520874,
+                0.0,
+                0.0,
+                -41.18579864501953
+              ],
+              [
+                0.0,
+                1.3200000524520874,
+                0.0,
+                87.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9503999948501587,
+                20.299222946166992
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 16,
+        "seed": 316,
+        "step": 0.800000011920929
+      },
+      "objects": 12,
+      "materials": 6,
+      "vdb_sha256": {
+        "Cloud_046ea60abb1a0e53c538.vdb": "c957cf127d130a9fef91cd9345bc5e4f580aed521ba2a972a3dbf4a8c9edcf26",
+        "Cloud_46b83926c48815774069.vdb": "45b7a5402461a0259181e22639662eb32a4e831fc0c1433e80810369ce770c40",
+        "Cloud_7b9b695888b5ce3a54f2.vdb": "e95345a688d6727e76a891d60bc08ed4fb445d9d7d70ff84cef565cc3a273705",
+        "Cloud_7d5fc2431b1778603e3d.vdb": "c1b4adcbe236914fc201b2d334da8be655742eda9acadcca2f3e480f32ffc402",
+        "Cloud_7e7bc3ef022fe5ae83de.vdb": "ac13e3066ab970cf46f0f2031abda82fd4e9fb4def5307d573f2a176c6c04f7e",
+        "Cloud_d3f378472ce2b9690b7f.vdb": "3cbe508ca1170d259b35446f200747084640b95abf62fc655319ee961d88fdad"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": false,
+      "log_sha256": "ec68007ce09c8dcc70b66eca9b11fecdcd3f694b65f6fe92af66fd1ecac1c2e2"
+    },
+    "regression/Ember_EEVEE": {
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 16,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "2"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Ember_EEVEE_before.png",
+          "sha256": "3eead609a5c4a8449a6a3d9b4fb43fc9d37b241a225a33c93360d988d0044192",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 3.1412170000003243,
+          "reference_sha256": "8b07afa09f25356d51daaedb6e7a510f1ab84bbf13e8f6fd81c89d2cb901fa11",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "repeat": {
+          "image": "Ember_EEVEE_repeat.png",
+          "sha256": "4419a4e00819218c086164ec50baf063e690f1ade86613b1e9a68383a2b6534d",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 2.304972099999759,
+          "reference_sha256": "5de3ae9e3a8b8d77cef484f86656b10a7ac1d14aa1c59e60770fddcfb7f16351",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "after": {
+          "image": "Ember_EEVEE_after.png",
+          "sha256": "ccffa18a3bd59c23973246b6923bdf213d2b24ef436bba85181be517567a7200",
+          "pixels_changed": 535056,
+          "max_8bit": 123,
+          "mean_8bit": 22.5345461,
+          "seconds": 1.3997072000001936,
+          "reference_sha256": "7e5a384dbdd4116a4130b9ed77db8f4f10caf1c0126704f914bf369eb8ae05f5",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "fast": {
+          "image": "Ember_EEVEE_fast.png",
+          "sha256": "01c48673fe0f9031bbbf86888c047f890d0ea2a9018d1631458aeafe0a12c987",
+          "pixels_changed": 535918,
+          "max_8bit": 75,
+          "mean_8bit": 20.5902156,
+          "seconds": 0.9729756999995516,
+          "reference_sha256": "cb0233cbe23a5def44f4409bc1737b01dd4425f0dcc39ac006298b4635dffdea",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "restored": {
+          "image": "Ember_EEVEE_restored.png",
+          "sha256": "8c82c60afe6222f355f549dfddd99bdda42cc0e5307a3f75903f8d4b5b621039",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 0.9581606000001557,
+          "reference_sha256": "405497d508853e16a681861041c5650545cebcf9f07eae8d3d4f4d2c044b78b6",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.07492967694997787,
+            -0.9971888065338135,
+            0.0
+          ],
+          [
+            0.0,
+            0.9971888065338135,
+            -0.07492967694997787,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            -0.9782581925392151,
+            0.015175399370491505,
+            -0.20683462917804718,
+            0.0
+          ],
+          [
+            -0.20739059150218964,
+            -0.07158171385526657,
+            0.9756357669830322,
+            0.0
+          ],
+          [
+            8.493658754105127e-08,
+            0.9973192811012268,
+            0.07317263633012772,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "cbd0f897a121efb0267dcb258f95302fbe9e94e18cbd4d5212ef65d4d33bc94f",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "BLENDER_EEVEE",
+        "volumes": {
+          "远山带.001": [
+            "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+            [
+              [
+                4.800000190734863,
+                0.0,
+                0.0,
+                82.62000274658203
+              ],
+              [
+                0.0,
+                4.800000190734863,
+                0.0,
+                255.0
+              ],
+              [
+                0.0,
+                0.0,
+                3.8399999141693115,
+                -1.2358722686767578
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "远山带.002": [
+            "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+            [
+              [
+                3.4000000953674316,
+                0.0,
+                0.0,
+                -82.90799713134766
+              ],
+              [
+                0.0,
+                3.4000000953674316,
+                0.0,
+                196.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.7200000286102295,
+                -0.5530253648757935
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积云带.001": [
+            "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+            [
+              [
+                0.5799999833106995,
+                0.0,
+                0.0,
+                -23.64299964904785
+              ],
+              [
+                0.0,
+                0.5799999833106995,
+                0.0,
+                142.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.2842000126838684,
+                -2.485398769378662
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积云带.002": [
+            "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+            [
+              [
+                0.9200000166893005,
+                0.0,
+                0.0,
+                -2.235599994659424
+              ],
+              [
+                0.0,
+                0.9200000166893005,
+                0.0,
+                138.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.607200026512146,
+                -4.16195011138916
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云海.001": [
+            "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+            [
+              [
+                2.130000114440918,
+                0.0,
+                0.0,
+                17.180999755859375
+              ],
+              [
+                0.0,
+                2.130000114440918,
+                0.0,
+                83.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.8094000220298767,
+                -9.226202011108398
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云海.002": [
+            "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+            [
+              [
+                1.899999976158142,
+                0.0,
+                0.0,
+                1.1069999933242798
+              ],
+              [
+                0.0,
+                1.899999976158142,
+                0.0,
+                123.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7599999904632568,
+                -9.251482963562012
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云阶.001": [
+            "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+            [
+              [
+                0.5400000214576721,
+                0.0,
+                0.0,
+                -2.509200096130371
+              ],
+              [
+                0.0,
+                0.5400000214576721,
+                0.0,
+                34.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.39959999918937683,
+                -6.361282825469971
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云阶.002": [
+            "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+            [
+              [
+                0.5799999833106995,
+                0.0,
+                0.0,
+                11.718000411987305
+              ],
+              [
+                0.0,
+                0.5799999833106995,
+                0.0,
+                28.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.41760000586509705,
+                -4.529953479766846
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "流云.001": [
+            "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+            [
+              [
+                1.7699999809265137,
+                0.0,
+                0.0,
+                -43.154998779296875
+              ],
+              [
+                0.0,
+                1.7699999809265137,
+                0.0,
+                137.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.42480000853538513,
+                23.333284378051758
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "流云.002": [
+            "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+            [
+              [
+                1.0,
+                0.0,
+                0.0,
+                39.74399948120117
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                92.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.4000000059604645,
+                12.269091606140137
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云塔 · 近景": [
+            "//CloudBakes\\Cloud_c2e90ab065bb876d4030.vdb",
+            [
+              [
+                1.0,
+                0.0,
+                0.0,
+                10.83240032196045
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                51.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                1.5859568119049072
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "远山带": [
+            "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+            [
+              [
+                4.099999904632568,
+                0.0,
+                0.0,
+                -22.274999618530273
+              ],
+              [
+                0.0,
+                4.099999904632568,
+                0.0,
+                225.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.8289999961853027,
+                -2.001725435256958
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积云带": [
+            "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+            [
+              [
+                1.059999942779541,
+                0.0,
+                0.0,
+                -37.90800094604492
+              ],
+              [
+                0.0,
+                1.059999942779541,
+                0.0,
+                81.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.229599952697754,
+                2.6008851528167725
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云海": [
+            "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+            [
+              [
+                1.159999966621399,
+                0.0,
+                0.0,
+                -23.700599670410156
+              ],
+              [
+                0.0,
+                1.159999966621399,
+                0.0,
+                63.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5568000078201294,
+                -7.066808223724365
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云阶": [
+            "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+            [
+              [
+                0.5699999928474426,
+                0.0,
+                0.0,
+                -11.663999557495117
+              ],
+              [
+                0.0,
+                0.5699999928474426,
+                0.0,
+                27.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5300999879837036,
+                -4.436513423919678
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "流云": [
+            "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+            [
+              [
+                1.75,
+                0.0,
+                0.0,
+                -55.011600494384766
+              ],
+              [
+                0.0,
+                1.75,
+                0.0,
+                118.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.8575000166893005,
+                23.32310676574707
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 16,
+        "volumetric_tile_size": "2",
+        "volumetric_samples": 64
+      },
+      "objects": 16,
+      "materials": 6,
+      "vdb_sha256": {
+        "Cloud_5bffc4d0b2699a2ec3ec.vdb": "6225d7586a3b60713be35408fa836513ac20d78d4a036a52e0e1a71b34fd7ce9",
+        "Cloud_6b7a7829c51b112d1443.vdb": "0c2b72be596a87ffd332eede783983ac1b0ec19958d18ed640ead447acb0873b",
+        "Cloud_704104ad36034dd5d2ba.vdb": "273ef25b35b4a5ed5d6d67cef87d7ab6e9938b3ac49322039eab067d1ef4d716",
+        "Cloud_8c15495141d0f1abaf1f.vdb": "b606117fd160f8f6c9bf4b837c37b39a358a367686d2e410fb688883e805f6cc",
+        "Cloud_c2e90ab065bb876d4030.vdb": "8117687962d2b2edb8d0f406b378025334a968e1a5ea5d5eeca044623ac40b04",
+        "Cloud_eeb37659dce9270dbbb0.vdb": "c4d862cf9c02ef4447829968207970af86866ae3bfc462a9f4f79e49ec0666e5"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": false,
+      "log_sha256": "35d49fdefb9d863e45d2fe707bb5261154d2875c8b3dfefb9f5e1d0322fadd28"
+    },
+    "regression/Azure_EEVEE": {
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 16,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "2"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Azure_EEVEE_before.png",
+          "sha256": "3571c180906cde017bcac30ea564aa40a46e9d505d467f775db9fc9752c4ddf9",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 2.7233077999999296,
+          "reference_sha256": "7d9c96b02288cf94626988f7d2c2cf6dcb2a02159034828d0a8ebfd6d65eff6e",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "repeat": {
+          "image": "Azure_EEVEE_repeat.png",
+          "sha256": "76c20d2e8ee69361dcf09866ddd37228f9ec3334ed9f0b4421bddd15fb959e38",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 1.2407209000002695,
+          "reference_sha256": "f6ed26c92866ef90169b2ab3e53ab8c24d22e5ef68537c663354ed73b0911a88",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "after": {
+          "image": "Azure_EEVEE_after.png",
+          "sha256": "d9d1efb6b1bc951ba5ac88f856a82ca688a529d90196a3ea71b9212a8d275c0c",
+          "pixels_changed": 517053,
+          "max_8bit": 141,
+          "mean_8bit": 18.1310388,
+          "seconds": 0.9042589000000589,
+          "reference_sha256": "f335c81e1d236a65dc8e97d81fc5ea79fde811f0230042090ac280c52ee8a814",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "fast": {
+          "image": "Azure_EEVEE_fast.png",
+          "sha256": "b4d3563d499e3af4af844ca5109ebeace18767ff3f05ad84f4a6b24cc80a283d",
+          "pixels_changed": 514813,
+          "max_8bit": 74,
+          "mean_8bit": 12.6272067,
+          "seconds": 1.7464583000000857,
+          "reference_sha256": "44faeda1eb48577f2d6edf206a53688bd7582e18185130be9fcf41487bf6b874",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "restored": {
+          "image": "Azure_EEVEE_restored.png",
+          "sha256": "f0010b7ecd17e8d7485802b0542fbdafd5a3503fde5cd9d7020e9e61b6824a24",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 2.190240800000538,
+          "reference_sha256": "80591f6332e1f3af21789ccb39e9de5c441648fc03c516a2f6726ba40278dc5c",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.13954314589500427,
+            -0.9902160167694092,
+            0.0
+          ],
+          [
+            0.0,
+            0.9902160167694092,
+            -0.13954314589500427,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            0.21194076538085938,
+            -0.646893322467804,
+            0.732536792755127,
+            0.0
+          ],
+          [
+            0.9772825241088867,
+            0.14029011130332947,
+            -0.1588633954524994,
+            0.0
+          ],
+          [
+            -1.3704805068570636e-09,
+            0.7495650053024292,
+            0.6619306802749634,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "733a1e7c46113991cbd35a9b1c41df2c5cf374d222d189b16eaeac3320902279",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "BLENDER_EEVEE",
+        "volumes": {
+          "云垛.001": [
+            "//CloudBakes\\Cloud_2972ac8b92a7ec7e0d01.vdb",
+            [
+              [
+                1.4900000095367432,
+                0.0,
+                0.0,
+                41.126399993896484
+              ],
+              [
+                0.0,
+                1.4900000095367432,
+                0.0,
+                102.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.5793999433517456,
+                0.48354578018188477
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云垛.002": [
+            "//CloudBakes\\Cloud_2972ac8b92a7ec7e0d01.vdb",
+            [
+              [
+                1.2899999618530273,
+                0.0,
+                0.0,
+                20.227500915527344
+              ],
+              [
+                0.0,
+                1.2899999618530273,
+                0.0,
+                155.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.1868000030517578,
+                0.18551872670650482
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云堤.001": [
+            "//CloudBakes\\Cloud_22c71cde8f3136694cdb.vdb",
+            [
+              [
+                3.1700000762939453,
+                0.0,
+                0.0,
+                61.61040115356445
+              ],
+              [
+                0.0,
+                3.1700000762939453,
+                0.0,
+                172.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.377500057220459,
+                -5.366933822631836
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云堤.002": [
+            "//CloudBakes\\Cloud_22c71cde8f3136694cdb.vdb",
+            [
+              [
+                1.5099999904632568,
+                0.0,
+                0.0,
+                -0.6335999965667725
+              ],
+              [
+                0.0,
+                1.5099999904632568,
+                0.0,
+                64.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9513000249862671,
+                -5.982198715209961
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云端.001": [
+            "//CloudBakes\\Cloud_f9aeccf573c761ee83a2.vdb",
+            [
+              [
+                0.7200000286102295,
+                0.0,
+                0.0,
+                13.166999816894531
+              ],
+              [
+                0.0,
+                0.7200000286102295,
+                0.0,
+                35.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6335999965667725,
+                -4.2814836502075195
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云端.002": [
+            "//CloudBakes\\Cloud_f9aeccf573c761ee83a2.vdb",
+            [
+              [
+                0.5299999713897705,
+                0.0,
+                0.0,
+                8.58329963684082
+              ],
+              [
+                0.0,
+                0.5299999713897705,
+                0.0,
+                51.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.4399000108242035,
+                -5.335077285766602
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "飞絮.001": [
+            "//CloudBakes\\Cloud_ab59ddca6481e7ad4506.vdb",
+            [
+              [
+                0.6800000071525574,
+                0.0,
+                0.0,
+                21.31920051574707
+              ],
+              [
+                0.0,
+                0.6800000071525574,
+                0.0,
+                126.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7752000093460083,
+                22.093708038330078
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "晴空 · 砧状云": [
+            "//CloudBakes\\Cloud_3bd393904d239a30ef0d.vdb",
+            [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -12.577500343322754
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                65.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                3.9936418533325195
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云垛": [
+            "//CloudBakes\\Cloud_2972ac8b92a7ec7e0d01.vdb",
+            [
+              [
+                0.6100000143051147,
+                0.0,
+                0.0,
+                -21.58650016784668
+              ],
+              [
+                0.0,
+                0.6100000143051147,
+                0.0,
+                45.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5307000279426575,
+                0.09942277520895004
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云堤": [
+            "//CloudBakes\\Cloud_22c71cde8f3136694cdb.vdb",
+            [
+              [
+                4.599999904632568,
+                0.0,
+                0.0,
+                -30.29400062561035
+              ],
+              [
+                0.0,
+                4.599999904632568,
+                0.0,
+                187.0
+              ],
+              [
+                0.0,
+                0.0,
+                3.864000082015991,
+                -0.6281993985176086
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云端": [
+            "//CloudBakes\\Cloud_f9aeccf573c761ee83a2.vdb",
+            [
+              [
+                0.6499999761581421,
+                0.0,
+                0.0,
+                -9.56879997253418
+              ],
+              [
+                0.0,
+                0.6499999761581421,
+                0.0,
+                24.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5329999923706055,
+                -2.5227744579315186
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "飞絮": [
+            "//CloudBakes\\Cloud_ab59ddca6481e7ad4506.vdb",
+            [
+              [
+                2.369999885559082,
+                0.0,
+                0.0,
+                75.73680114746094
+              ],
+              [
+                0.0,
+                2.369999885559082,
+                0.0,
+                157.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.1803998947143555,
+                41.04127502441406
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 16,
+        "volumetric_tile_size": "2",
+        "volumetric_samples": 64
+      },
+      "objects": 12,
+      "materials": 5,
+      "vdb_sha256": {
+        "Cloud_22c71cde8f3136694cdb.vdb": "121715716f4b7444901d1c0d20ee4dadf385a8ab73c6950dbb1aa99170a1ca2f",
+        "Cloud_2972ac8b92a7ec7e0d01.vdb": "f234a839dbceca034a3668cc4c2c6dea21ba5e67a2e390ae3954fe843a60cb25",
+        "Cloud_3bd393904d239a30ef0d.vdb": "762801bfff144b900210ffc3bfd540b494ba67654f1d1ef0bdc1c74fd1e21340",
+        "Cloud_ab59ddca6481e7ad4506.vdb": "2176de1d3f71db33ca6488f2fbb47b28769c1826a4c59d5ca17307a3ddc3505a",
+        "Cloud_f9aeccf573c761ee83a2.vdb": "f69aebeb96f2c14b2f2fca6670f5758ae9e449dd01b5bbd393ed124e4432d1e6"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": false,
+      "log_sha256": "1258e2522d0c9da08b0cb8d59602a8010d74e5c42fe35853286136502864e75b"
+    },
+    "regression/Lilac_EEVEE": {
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 16,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "2"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Lilac_EEVEE_before.png",
+          "sha256": "82f1965b31c77f08f015acea49f7ecdfaceeac81ba667d7598ac99cd54b91a4b",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 2.568998200000351,
+          "reference_sha256": "13ce485be25e31157ce9932cc9e4d5b6d4b3758a13701a6612a76c3317c2197a",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "repeat": {
+          "image": "Lilac_EEVEE_repeat.png",
+          "sha256": "5971f4749368fd56bab705e732b1ac2faca1187005c63c789e5b5c7c3f1641bc",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 1.7564517000000706,
+          "reference_sha256": "7092b2c141f12d02ab4d337c4fb08d389c86960f8766b6509ef557a0e4595857",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "after": {
+          "image": "Lilac_EEVEE_after.png",
+          "sha256": "56a2c781f235678967ffc866d017107a83b34d0c63dc6015d8b44b5b3d1bf95d",
+          "pixels_changed": 595506,
+          "max_8bit": 87,
+          "mean_8bit": 25.1846868,
+          "seconds": 1.161795500000153,
+          "reference_sha256": "9abca0b777368061052860882f8920a68939975209e779b05b24a2ba5fe67dc0",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "fast": {
+          "image": "Lilac_EEVEE_fast.png",
+          "sha256": "88d4bbab1a90cf2b8f990ea5ae45e7e4cfe1851b5b5546e0d898526cdf8df267",
+          "pixels_changed": 595192,
+          "max_8bit": 82,
+          "mean_8bit": 28.1446267,
+          "seconds": 0.8258452000000034,
+          "reference_sha256": "750596388d6bc77b63b06ca2ae3133bfcf33cd7731812ff5d4016e7d43365ca8",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "restored": {
+          "image": "Lilac_EEVEE_restored.png",
+          "sha256": "caacc4e4f5a1d2b130a9ae72d56be741ff0f5964b11108a6f6bf1e77538ca6ec",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 1.5211053999992146,
+          "reference_sha256": "0bc9ebccf33616e483fc9365c34449eef86d1c8d08b65e8091aa25166b890059",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.05297524109482765,
+            -0.9985958337783813,
+            0.0
+          ],
+          [
+            0.0,
+            0.9985958337783813,
+            0.05297524109482765,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            -0.9919072985649109,
+            -0.007668194826692343,
+            0.12673242390155792,
+            0.0
+          ],
+          [
+            0.12696419656276703,
+            -0.05990719422698021,
+            0.9900965690612793,
+            0.0
+          ],
+          [
+            -6.968622301428695e-08,
+            0.9981744885444641,
+            0.060395970940589905,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "578c9deb3dabfd506c0f44494db3a446950833c9bf4d529c435ee52748d38c75",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "BLENDER_EEVEE",
+        "volumes": {
+          "天际 · 岩壁.001": [
+            "//CloudBakes\\Cloud_b3b791d66e78923054e9.vdb",
+            [
+              [
+                1.1200000047683716,
+                0.0,
+                0.0,
+                -9.664199829101562
+              ],
+              [
+                0.0,
+                1.1200000047683716,
+                0.0,
+                118.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9408000111579895,
+                -10.740175247192383
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "天际 · 岩壁.002": [
+            "//CloudBakes\\Cloud_b3b791d66e78923054e9.vdb",
+            [
+              [
+                1.6200000047683716,
+                0.0,
+                0.0,
+                -47.61899948120117
+              ],
+              [
+                0.0,
+                1.6200000047683716,
+                0.0,
+                143.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.7009999752044678,
+                -7.441317081451416
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "暮霭.001": [
+            "//CloudBakes\\Cloud_36ada3db2b69c8071ff7.vdb",
+            [
+              [
+                3.0899999141693115,
+                0.0,
+                0.0,
+                51.10200119018555
+              ],
+              [
+                0.0,
+                3.0899999141693115,
+                0.0,
+                167.0
+              ],
+              [
+                0.0,
+                0.0,
+                3.213599920272827,
+                -9.958365440368652
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "暮霭.002": [
+            "//CloudBakes\\Cloud_36ada3db2b69c8071ff7.vdb",
+            [
+              [
+                2.0,
+                0.0,
+                0.0,
+                7.309800148010254
+              ],
+              [
+                0.0,
+                2.0,
+                0.0,
+                131.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.0,
+                -9.204345703125
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.001": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.2699999809265137,
+                0.0,
+                0.0,
+                8.924400329589844
+              ],
+              [
+                0.0,
+                1.2699999809265137,
+                0.0,
+                67.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0541000366210938,
+                -15.324134826660156
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.002": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                2.1500000953674316,
+                0.0,
+                0.0,
+                12.028499603271484
+              ],
+              [
+                0.0,
+                2.1500000953674316,
+                0.0,
+                99.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.4620000123977661,
+                -14.674243927001953
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.003": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.0399999618530273,
+                0.0,
+                0.0,
+                28.00979995727539
+              ],
+              [
+                0.0,
+                1.0399999618530273,
+                0.0,
+                78.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.8528000116348267,
+                -8.481500625610352
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.004": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.9199999570846558,
+                0.0,
+                0.0,
+                -0.3294000029563904
+              ],
+              [
+                0.0,
+                1.9199999570846558,
+                0.0,
+                122.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.343999981880188,
+                -16.292299270629883
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海.001": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.7599999904632568,
+                0.0,
+                0.0,
+                9.41759967803955
+              ],
+              [
+                0.0,
+                0.7599999904632568,
+                0.0,
+                32.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6687999963760376,
+                -10.81818962097168
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海.002": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.7400000095367432,
+                0.0,
+                0.0,
+                -17.312400817871094
+              ],
+              [
+                0.0,
+                0.7400000095367432,
+                0.0,
+                42.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5105999708175659,
+                -12.030098915100098
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海.003": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.9700000286102295,
+                0.0,
+                0.0,
+                24.026399612426758
+              ],
+              [
+                0.0,
+                0.9700000286102295,
+                0.0,
+                47.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7469000220298767,
+                -13.414666175842285
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "一线天.001": [
+            "//CloudBakes\\Cloud_3a98793b5aa9b6083a8c.vdb",
+            [
+              [
+                1.6299999952316284,
+                0.0,
+                0.0,
+                59.87519836425781
+              ],
+              [
+                0.0,
+                1.6299999952316284,
+                0.0,
+                126.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.3691999912261963,
+                19.149677276611328
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "天际 · 峰峦": [
+            "//CloudBakes\\Cloud_72c13e17256fc38fd99a.vdb",
+            [
+              [
+                1.4199999570846558,
+                0.0,
+                0.0,
+                -22.156200408935547
+              ],
+              [
+                0.0,
+                1.4199999570846558,
+                0.0,
+                66.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.5335999727249146,
+                -4.737541675567627
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "天际 · 岩壁": [
+            "//CloudBakes\\Cloud_b3b791d66e78923054e9.vdb",
+            [
+              [
+                1.309999942779541,
+                0.0,
+                0.0,
+                33.99480056762695
+              ],
+              [
+                0.0,
+                1.309999942779541,
+                0.0,
+                76.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.611299991607666,
+                -7.456050872802734
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "暮霭": [
+            "//CloudBakes\\Cloud_36ada3db2b69c8071ff7.vdb",
+            [
+              [
+                4.690000057220459,
+                0.0,
+                0.0,
+                -10.529999732971191
+              ],
+              [
+                0.0,
+                4.690000057220459,
+                0.0,
+                225.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.2210001945495605,
+                -11.594459533691406
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.3700000047683716,
+                0.0,
+                0.0,
+                -17.95680046081543
+              ],
+              [
+                0.0,
+                1.3700000047683716,
+                0.0,
+                58.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.2877999544143677,
+                -11.59200668334961
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.8199999928474426,
+                0.0,
+                0.0,
+                -8.265600204467773
+              ],
+              [
+                0.0,
+                0.8199999928474426,
+                0.0,
+                32.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6478000283241272,
+                -11.287989616394043
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "一线天": [
+            "//CloudBakes\\Cloud_3a98793b5aa9b6083a8c.vdb",
+            [
+              [
+                1.3899999856948853,
+                0.0,
+                0.0,
+                -45.198001861572266
+              ],
+              [
+                0.0,
+                1.3899999856948853,
+                0.0,
+                93.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6811000108718872,
+                12.67476749420166
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 16,
+        "volumetric_tile_size": "2",
+        "volumetric_samples": 64
+      },
+      "objects": 18,
+      "materials": 6,
+      "vdb_sha256": {
+        "Cloud_36ada3db2b69c8071ff7.vdb": "00cf6bac3042b0ac78aacd77c17c7690852180b41ed7c3c5fc53a128c5af2e60",
+        "Cloud_3a98793b5aa9b6083a8c.vdb": "a64c4a9957650327eb3b1f271cce0491b1436df5db72a9e9e12429e4e7735d03",
+        "Cloud_72c13e17256fc38fd99a.vdb": "8e34ebe3ee64c1a3986329ced3c028812d52c3a69757d38a0bbd1fb6303fabf6",
+        "Cloud_7ea58376be5cd2a30b73.vdb": "b4a42c3208b436f27cfbc9df9fea5dde30c89f70e0af956a96d4c6b24a6a09b3",
+        "Cloud_b3b791d66e78923054e9.vdb": "b8f040df2a8d728c1142d974a5cb4b98d03d1b7906018000f711ef3a13c9150d",
+        "Cloud_e9e95694af21d8c92928.vdb": "59de3766128d003a631fe9652f59a7c13b0b8bf7c06296c3b0b0e9c176979f56"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": false,
+      "log_sha256": "91444514f7e9fe76da99b7ef2f00750867cb6304f658a03a245173ecbef35e5d"
+    },
+    "regression/Jade_EEVEE": {
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 16,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "2"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Jade_EEVEE_before.png",
+          "sha256": "08a008a929e8e73dd2962113f7ea969be0ac76da12d5cc348558cba3101946c8",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 3.5627377999999226,
+          "reference_sha256": "c59feea5b63d1aa5faa987117ec74e05e18f65f85006f194356c9a2ef8dd6bbe",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "repeat": {
+          "image": "Jade_EEVEE_repeat.png",
+          "sha256": "8cbe38e3e2aea1f26bafd3cbfcf10326ea619fa43ad2705b97cdae52ae464233",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 2.8268035000000964,
+          "reference_sha256": "8ecff47e38c7cd0a5443edf2cc6b8359223342bcd8979e3d8913d0ab2fc612b1",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "after": {
+          "image": "Jade_EEVEE_after.png",
+          "sha256": "821faaf4e83bafd827ad18fa6b2b9eccf6811936a66d8832aac69f452ed58bd8",
+          "pixels_changed": 621028,
+          "max_8bit": 141,
+          "mean_8bit": 15.3211863,
+          "seconds": 1.71884080000018,
+          "reference_sha256": "3d2da6288950c9c75cad79001d11af25dbc21805309fdef7afdf5edb50f6504f",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "fast": {
+          "image": "Jade_EEVEE_fast.png",
+          "sha256": "a2a656529a5e33309ab019378c72b0875877ac50389c92952b06f98a1d62d42b",
+          "pixels_changed": 621362,
+          "max_8bit": 56,
+          "mean_8bit": 14.6176298,
+          "seconds": 2.0367620000006355,
+          "reference_sha256": "2827059b975542ecb12971386173eff7c738ba1406b7fc588c56beef98700a9c",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "restored": {
+          "image": "Jade_EEVEE_restored.png",
+          "sha256": "66902028d2b305d4add7b82f4f0c43b995da7aa793dbbd4ec31f7e15a42c2c3e",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 2.936609999999746,
+          "reference_sha256": "2df0b6c945478992b2dd3cb8521955d7649057f30d8910f0111cfe4ef95bfe34",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.047981590032577515,
+            -0.9988481998443604,
+            0.0
+          ],
+          [
+            0.0,
+            0.9988481998443604,
+            -0.047981590032577515,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            -0.15310312807559967,
+            0.5866360068321228,
+            -0.7952468991279602,
+            0.0
+          ],
+          [
+            -0.9882102012634277,
+            -0.09088743478059769,
+            0.12320731580257416,
+            0.0
+          ],
+          [
+            -1.0597918986832155e-07,
+            0.8047345280647278,
+            0.593634843826294,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "e4d100122e56c95288171e912a73e6addfaa2bbfb092e42f725e89c125351650",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "BLENDER_EEVEE",
+        "volumes": {
+          "积雨.001": [
+            "//CloudBakes\\Cloud_d3f378472ce2b9690b7f.vdb",
+            [
+              [
+                1.340000033378601,
+                0.0,
+                0.0,
+                -15.543000221252441
+              ],
+              [
+                0.0,
+                1.340000033378601,
+                0.0,
+                110.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.2194000482559204,
+                -5.240878582000732
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "山海.001": [
+            "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+            [
+              [
+                4.650000095367432,
+                0.0,
+                0.0,
+                40.17599868774414
+              ],
+              [
+                0.0,
+                4.650000095367432,
+                0.0,
+                186.0
+              ],
+              [
+                0.0,
+                0.0,
+                5.394000053405762,
+                -7.449411869049072
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "山海.002": [
+            "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+            [
+              [
+                2.549999952316284,
+                0.0,
+                0.0,
+                -4.0320000648498535
+              ],
+              [
+                0.0,
+                2.549999952316284,
+                0.0,
+                112.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.677500009536743,
+                -11.176267623901367
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "墨云.001": [
+            "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+            [
+              [
+                1.1299999952316284,
+                0.0,
+                0.0,
+                -2.6226000785827637
+              ],
+              [
+                0.0,
+                1.1299999952316284,
+                0.0,
+                47.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0283000469207764,
+                -8.830153465270996
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "墨云.002": [
+            "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+            [
+              [
+                1.059999942779541,
+                0.0,
+                0.0,
+                17.198999404907227
+              ],
+              [
+                0.0,
+                1.059999942779541,
+                0.0,
+                42.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9434000253677368,
+                -6.104725360870361
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云底.001": [
+            "//CloudBakes\\Cloud_7d5fc2431b1778603e3d.vdb",
+            [
+              [
+                1.5199999809265137,
+                0.0,
+                0.0,
+                -20.41200065612793
+              ],
+              [
+                0.0,
+                1.5199999809265137,
+                0.0,
+                84.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.1095999479293823,
+                -11.869250297546387
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "雨幕 · 山岚": [
+            "//CloudBakes\\Cloud_7e7bc3ef022fe5ae83de.vdb",
+            [
+              [
+                1.2300000190734863,
+                0.0,
+                0.0,
+                17.13599967956543
+              ],
+              [
+                0.0,
+                1.2300000190734863,
+                0.0,
+                68.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0332000255584717,
+                3.989434003829956
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积雨": [
+            "//CloudBakes\\Cloud_d3f378472ce2b9690b7f.vdb",
+            [
+              [
+                1.3899999856948853,
+                0.0,
+                0.0,
+                -33.825599670410156
+              ],
+              [
+                0.0,
+                1.3899999856948853,
+                0.0,
+                81.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.5845999717712402,
+                -2.505986213684082
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "山海": [
+            "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+            [
+              [
+                3.559999942779541,
+                0.0,
+                0.0,
+                -31.184999465942383
+              ],
+              [
+                0.0,
+                3.559999942779541,
+                0.0,
+                165.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.69920015335083,
+                -3.016505479812622
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "墨云": [
+            "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+            [
+              [
+                0.7900000214576721,
+                0.0,
+                0.0,
+                -14.312700271606445
+              ],
+              [
+                0.0,
+                0.7900000214576721,
+                0.0,
+                31.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7268000245094299,
+                -5.023762226104736
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云底": [
+            "//CloudBakes\\Cloud_7d5fc2431b1778603e3d.vdb",
+            [
+              [
+                1.4600000381469727,
+                0.0,
+                0.0,
+                14.911199569702148
+              ],
+              [
+                0.0,
+                1.4600000381469727,
+                0.0,
+                76.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0219999551773071,
+                -9.04594612121582
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "风卷": [
+            "//CloudBakes\\Cloud_7b9b695888b5ce3a54f2.vdb",
+            [
+              [
+                1.3200000524520874,
+                0.0,
+                0.0,
+                -41.18579864501953
+              ],
+              [
+                0.0,
+                1.3200000524520874,
+                0.0,
+                87.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9503999948501587,
+                20.299222946166992
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 16,
+        "volumetric_tile_size": "2",
+        "volumetric_samples": 64
+      },
+      "objects": 12,
+      "materials": 6,
+      "vdb_sha256": {
+        "Cloud_046ea60abb1a0e53c538.vdb": "c957cf127d130a9fef91cd9345bc5e4f580aed521ba2a972a3dbf4a8c9edcf26",
+        "Cloud_46b83926c48815774069.vdb": "45b7a5402461a0259181e22639662eb32a4e831fc0c1433e80810369ce770c40",
+        "Cloud_7b9b695888b5ce3a54f2.vdb": "e95345a688d6727e76a891d60bc08ed4fb445d9d7d70ff84cef565cc3a273705",
+        "Cloud_7d5fc2431b1778603e3d.vdb": "c1b4adcbe236914fc201b2d334da8be655742eda9acadcca2f3e480f32ffc402",
+        "Cloud_7e7bc3ef022fe5ae83de.vdb": "ac13e3066ab970cf46f0f2031abda82fd4e9fb4def5307d573f2a176c6c04f7e",
+        "Cloud_d3f378472ce2b9690b7f.vdb": "3cbe508ca1170d259b35446f200747084640b95abf62fc655319ee961d88fdad"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": false,
+      "log_sha256": "733faaa4a7212fbf57c5d7053f886a4568090ebd8efb61f27c2bcf10aaa5fef7"
+    },
+    "showcase/Ember_EEVEE": {
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 256,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "1"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Ember_EEVEE_before.png",
+          "sha256": "058d9522269654b40a2eae9a8b6cee8c17d3565a6c68cc10870abc71d8812c08",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 33.261735600000065,
+          "reference_sha256": "390d90964bfbd529e74d1ed5942be1f8f4ca6c200cf17b0e25ee2cc9632c422f",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "repeat": {
+          "image": "Ember_EEVEE_repeat.png",
+          "sha256": "991a2cd03443a11c3052c7f26d2294e77b9c35b016682cab75434803e21cc110",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 11.224306300000535,
+          "reference_sha256": "6dffaf88be6818a5f7031a973e0dff408353a91a2b39fad711281cd41b2f549e",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "after": {
+          "image": "Ember_EEVEE_after.png",
+          "sha256": "2d113d51f8c3120b9e7ad0ede35072b262b6c3203b38f421357d86fa0da17389",
+          "pixels_changed": 531151,
+          "max_8bit": 123,
+          "mean_8bit": 22.5850734,
+          "seconds": 8.077976800000215,
+          "reference_sha256": "31c4707e4b44e39d7ccacc7c6b40b81fb9af403d12ab6ada644b3470c80581df",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "fast": {
+          "image": "Ember_EEVEE_fast.png",
+          "sha256": "c60579a0b8126a6a08669a4901a454670fc40a6be9c27ced16895b6805bd2e03",
+          "pixels_changed": 532152,
+          "max_8bit": 75,
+          "mean_8bit": 20.6654673,
+          "seconds": 8.787336800000048,
+          "reference_sha256": "09c5ad045f1bbb2975b7c943ac9786ce3c905d0f46b4af6f1def21b27ec36a97",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "restored": {
+          "image": "Ember_EEVEE_restored.png",
+          "sha256": "0e2ee51b62cf5f6e5807a3e4090ae0e33982f00bcef32985db3292e81773d443",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 10.950793099999828,
+          "reference_sha256": "3f28751503b8b437bed35dbc956415083ff7ecf0a7bc16bf2a17a962403d1875",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.07492967694997787,
+            -0.9971888065338135,
+            0.0
+          ],
+          [
+            0.0,
+            0.9971888065338135,
+            -0.07492967694997787,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            -0.9782581925392151,
+            0.015175399370491505,
+            -0.20683462917804718,
+            0.0
+          ],
+          [
+            -0.20739059150218964,
+            -0.07158171385526657,
+            0.9756357669830322,
+            0.0
+          ],
+          [
+            8.493658754105127e-08,
+            0.9973192811012268,
+            0.07317263633012772,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "cbd0f897a121efb0267dcb258f95302fbe9e94e18cbd4d5212ef65d4d33bc94f",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "BLENDER_EEVEE",
+        "volumes": {
+          "远山带.001": [
+            "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+            [
+              [
+                4.800000190734863,
+                0.0,
+                0.0,
+                82.62000274658203
+              ],
+              [
+                0.0,
+                4.800000190734863,
+                0.0,
+                255.0
+              ],
+              [
+                0.0,
+                0.0,
+                3.8399999141693115,
+                -1.2358722686767578
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "远山带.002": [
+            "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+            [
+              [
+                3.4000000953674316,
+                0.0,
+                0.0,
+                -82.90799713134766
+              ],
+              [
+                0.0,
+                3.4000000953674316,
+                0.0,
+                196.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.7200000286102295,
+                -0.5530253648757935
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积云带.001": [
+            "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+            [
+              [
+                0.5799999833106995,
+                0.0,
+                0.0,
+                -23.64299964904785
+              ],
+              [
+                0.0,
+                0.5799999833106995,
+                0.0,
+                142.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.2842000126838684,
+                -2.485398769378662
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积云带.002": [
+            "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+            [
+              [
+                0.9200000166893005,
+                0.0,
+                0.0,
+                -2.235599994659424
+              ],
+              [
+                0.0,
+                0.9200000166893005,
+                0.0,
+                138.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.607200026512146,
+                -4.16195011138916
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云海.001": [
+            "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+            [
+              [
+                2.130000114440918,
+                0.0,
+                0.0,
+                17.180999755859375
+              ],
+              [
+                0.0,
+                2.130000114440918,
+                0.0,
+                83.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.8094000220298767,
+                -9.226202011108398
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云海.002": [
+            "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+            [
+              [
+                1.899999976158142,
+                0.0,
+                0.0,
+                1.1069999933242798
+              ],
+              [
+                0.0,
+                1.899999976158142,
+                0.0,
+                123.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7599999904632568,
+                -9.251482963562012
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云阶.001": [
+            "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+            [
+              [
+                0.5400000214576721,
+                0.0,
+                0.0,
+                -2.509200096130371
+              ],
+              [
+                0.0,
+                0.5400000214576721,
+                0.0,
+                34.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.39959999918937683,
+                -6.361282825469971
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云阶.002": [
+            "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+            [
+              [
+                0.5799999833106995,
+                0.0,
+                0.0,
+                11.718000411987305
+              ],
+              [
+                0.0,
+                0.5799999833106995,
+                0.0,
+                28.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.41760000586509705,
+                -4.529953479766846
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "流云.001": [
+            "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+            [
+              [
+                1.7699999809265137,
+                0.0,
+                0.0,
+                -43.154998779296875
+              ],
+              [
+                0.0,
+                1.7699999809265137,
+                0.0,
+                137.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.42480000853538513,
+                23.333284378051758
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "流云.002": [
+            "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+            [
+              [
+                1.0,
+                0.0,
+                0.0,
+                39.74399948120117
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                92.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.4000000059604645,
+                12.269091606140137
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云塔 · 近景": [
+            "//CloudBakes\\Cloud_c2e90ab065bb876d4030.vdb",
+            [
+              [
+                1.0,
+                0.0,
+                0.0,
+                10.83240032196045
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                51.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                1.5859568119049072
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "远山带": [
+            "//CloudBakes\\Cloud_704104ad36034dd5d2ba.vdb",
+            [
+              [
+                4.099999904632568,
+                0.0,
+                0.0,
+                -22.274999618530273
+              ],
+              [
+                0.0,
+                4.099999904632568,
+                0.0,
+                225.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.8289999961853027,
+                -2.001725435256958
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积云带": [
+            "//CloudBakes\\Cloud_5bffc4d0b2699a2ec3ec.vdb",
+            [
+              [
+                1.059999942779541,
+                0.0,
+                0.0,
+                -37.90800094604492
+              ],
+              [
+                0.0,
+                1.059999942779541,
+                0.0,
+                81.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.229599952697754,
+                2.6008851528167725
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云海": [
+            "//CloudBakes\\Cloud_eeb37659dce9270dbbb0.vdb",
+            [
+              [
+                1.159999966621399,
+                0.0,
+                0.0,
+                -23.700599670410156
+              ],
+              [
+                0.0,
+                1.159999966621399,
+                0.0,
+                63.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5568000078201294,
+                -7.066808223724365
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云阶": [
+            "//CloudBakes\\Cloud_6b7a7829c51b112d1443.vdb",
+            [
+              [
+                0.5699999928474426,
+                0.0,
+                0.0,
+                -11.663999557495117
+              ],
+              [
+                0.0,
+                0.5699999928474426,
+                0.0,
+                27.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5300999879837036,
+                -4.436513423919678
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "流云": [
+            "//CloudBakes\\Cloud_8c15495141d0f1abaf1f.vdb",
+            [
+              [
+                1.75,
+                0.0,
+                0.0,
+                -55.011600494384766
+              ],
+              [
+                0.0,
+                1.75,
+                0.0,
+                118.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.8575000166893005,
+                23.32310676574707
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 256,
+        "volumetric_tile_size": "1",
+        "volumetric_samples": 64
+      },
+      "objects": 16,
+      "materials": 6,
+      "vdb_sha256": {
+        "Cloud_5bffc4d0b2699a2ec3ec.vdb": "6225d7586a3b60713be35408fa836513ac20d78d4a036a52e0e1a71b34fd7ce9",
+        "Cloud_6b7a7829c51b112d1443.vdb": "0c2b72be596a87ffd332eede783983ac1b0ec19958d18ed640ead447acb0873b",
+        "Cloud_704104ad36034dd5d2ba.vdb": "273ef25b35b4a5ed5d6d67cef87d7ab6e9938b3ac49322039eab067d1ef4d716",
+        "Cloud_8c15495141d0f1abaf1f.vdb": "b606117fd160f8f6c9bf4b837c37b39a358a367686d2e410fb688883e805f6cc",
+        "Cloud_c2e90ab065bb876d4030.vdb": "8117687962d2b2edb8d0f406b378025334a968e1a5ea5d5eeca044623ac40b04",
+        "Cloud_eeb37659dce9270dbbb0.vdb": "c4d862cf9c02ef4447829968207970af86866ae3bfc462a9f4f79e49ec0666e5"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": true,
+      "log_sha256": "06b91ca597c53fcfadebf8a2cf7c53203bc38375ab762e297a2d4c6c5dfef2f7"
+    },
+    "showcase/Azure_EEVEE": {
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 256,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "1"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Azure_EEVEE_before.png",
+          "sha256": "e8997a43033436f32ddb08fabb76109c0758a7468a5d77f5fa37d740716f975a",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 8.41805260000001,
+          "reference_sha256": "7730b4f4087938a9e5f7d01eb64c51dff5a3db805dceb18168a2196a2a350b75",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "repeat": {
+          "image": "Azure_EEVEE_repeat.png",
+          "sha256": "ff0c6fdbaa7765c8deafafcbdc3b3ac9848afc16321dc5283c4e5ae3183e6852",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 8.128912799999853,
+          "reference_sha256": "3fe54ec85035d0181b2eebb327875f7e6361ee894de2bc2ff6d5b3dcf7ed0d7d",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "after": {
+          "image": "Azure_EEVEE_after.png",
+          "sha256": "d8120d139c62928fddeafaea4ea1fd5d62552628c2f00edf1220e62abba89b47",
+          "pixels_changed": 514303,
+          "max_8bit": 141,
+          "mean_8bit": 18.1170313,
+          "seconds": 7.975615500000458,
+          "reference_sha256": "b28c2cf2b6db450b485619b10394b74164f1067e84ac6fae2ec6fb47c178c67c",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "fast": {
+          "image": "Azure_EEVEE_fast.png",
+          "sha256": "5b6fc958fca8b75ef8d9968521faeec6e05a94e5e594a194ddd65b041de99a5b",
+          "pixels_changed": 512179,
+          "max_8bit": 74,
+          "mean_8bit": 12.6927499,
+          "seconds": 6.800739299999805,
+          "reference_sha256": "f2f183f513cabd756ff5b7db5862c8443173c3e7f9c424d9528e776119b4ee0b",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "restored": {
+          "image": "Azure_EEVEE_restored.png",
+          "sha256": "bc9c62a8a83ec9bbb1f4566440271ddc7c12000990a5b360e9c6a24ba6b38d12",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 8.143110799999704,
+          "reference_sha256": "92ef0ca94442f0763cb3cac5de177a676bb5ab5df3dae156bce9c2cee0485e6b",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.13954314589500427,
+            -0.9902160167694092,
+            0.0
+          ],
+          [
+            0.0,
+            0.9902160167694092,
+            -0.13954314589500427,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            0.21194076538085938,
+            -0.646893322467804,
+            0.732536792755127,
+            0.0
+          ],
+          [
+            0.9772825241088867,
+            0.14029011130332947,
+            -0.1588633954524994,
+            0.0
+          ],
+          [
+            -1.3704805068570636e-09,
+            0.7495650053024292,
+            0.6619306802749634,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "733a1e7c46113991cbd35a9b1c41df2c5cf374d222d189b16eaeac3320902279",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "BLENDER_EEVEE",
+        "volumes": {
+          "云垛.001": [
+            "//CloudBakes\\Cloud_2972ac8b92a7ec7e0d01.vdb",
+            [
+              [
+                1.4900000095367432,
+                0.0,
+                0.0,
+                41.126399993896484
+              ],
+              [
+                0.0,
+                1.4900000095367432,
+                0.0,
+                102.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.5793999433517456,
+                0.48354578018188477
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云垛.002": [
+            "//CloudBakes\\Cloud_2972ac8b92a7ec7e0d01.vdb",
+            [
+              [
+                1.2899999618530273,
+                0.0,
+                0.0,
+                20.227500915527344
+              ],
+              [
+                0.0,
+                1.2899999618530273,
+                0.0,
+                155.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.1868000030517578,
+                0.18551872670650482
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云堤.001": [
+            "//CloudBakes\\Cloud_22c71cde8f3136694cdb.vdb",
+            [
+              [
+                3.1700000762939453,
+                0.0,
+                0.0,
+                61.61040115356445
+              ],
+              [
+                0.0,
+                3.1700000762939453,
+                0.0,
+                172.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.377500057220459,
+                -5.366933822631836
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云堤.002": [
+            "//CloudBakes\\Cloud_22c71cde8f3136694cdb.vdb",
+            [
+              [
+                1.5099999904632568,
+                0.0,
+                0.0,
+                -0.6335999965667725
+              ],
+              [
+                0.0,
+                1.5099999904632568,
+                0.0,
+                64.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9513000249862671,
+                -5.982198715209961
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云端.001": [
+            "//CloudBakes\\Cloud_f9aeccf573c761ee83a2.vdb",
+            [
+              [
+                0.7200000286102295,
+                0.0,
+                0.0,
+                13.166999816894531
+              ],
+              [
+                0.0,
+                0.7200000286102295,
+                0.0,
+                35.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6335999965667725,
+                -4.2814836502075195
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云端.002": [
+            "//CloudBakes\\Cloud_f9aeccf573c761ee83a2.vdb",
+            [
+              [
+                0.5299999713897705,
+                0.0,
+                0.0,
+                8.58329963684082
+              ],
+              [
+                0.0,
+                0.5299999713897705,
+                0.0,
+                51.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.4399000108242035,
+                -5.335077285766602
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "飞絮.001": [
+            "//CloudBakes\\Cloud_ab59ddca6481e7ad4506.vdb",
+            [
+              [
+                0.6800000071525574,
+                0.0,
+                0.0,
+                21.31920051574707
+              ],
+              [
+                0.0,
+                0.6800000071525574,
+                0.0,
+                126.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7752000093460083,
+                22.093708038330078
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "晴空 · 砧状云": [
+            "//CloudBakes\\Cloud_3bd393904d239a30ef0d.vdb",
+            [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -12.577500343322754
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                65.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                3.9936418533325195
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云垛": [
+            "//CloudBakes\\Cloud_2972ac8b92a7ec7e0d01.vdb",
+            [
+              [
+                0.6100000143051147,
+                0.0,
+                0.0,
+                -21.58650016784668
+              ],
+              [
+                0.0,
+                0.6100000143051147,
+                0.0,
+                45.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5307000279426575,
+                0.09942277520895004
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云堤": [
+            "//CloudBakes\\Cloud_22c71cde8f3136694cdb.vdb",
+            [
+              [
+                4.599999904632568,
+                0.0,
+                0.0,
+                -30.29400062561035
+              ],
+              [
+                0.0,
+                4.599999904632568,
+                0.0,
+                187.0
+              ],
+              [
+                0.0,
+                0.0,
+                3.864000082015991,
+                -0.6281993985176086
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云端": [
+            "//CloudBakes\\Cloud_f9aeccf573c761ee83a2.vdb",
+            [
+              [
+                0.6499999761581421,
+                0.0,
+                0.0,
+                -9.56879997253418
+              ],
+              [
+                0.0,
+                0.6499999761581421,
+                0.0,
+                24.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5329999923706055,
+                -2.5227744579315186
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "飞絮": [
+            "//CloudBakes\\Cloud_ab59ddca6481e7ad4506.vdb",
+            [
+              [
+                2.369999885559082,
+                0.0,
+                0.0,
+                75.73680114746094
+              ],
+              [
+                0.0,
+                2.369999885559082,
+                0.0,
+                157.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.1803998947143555,
+                41.04127502441406
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 256,
+        "volumetric_tile_size": "1",
+        "volumetric_samples": 64
+      },
+      "objects": 12,
+      "materials": 5,
+      "vdb_sha256": {
+        "Cloud_22c71cde8f3136694cdb.vdb": "121715716f4b7444901d1c0d20ee4dadf385a8ab73c6950dbb1aa99170a1ca2f",
+        "Cloud_2972ac8b92a7ec7e0d01.vdb": "f234a839dbceca034a3668cc4c2c6dea21ba5e67a2e390ae3954fe843a60cb25",
+        "Cloud_3bd393904d239a30ef0d.vdb": "762801bfff144b900210ffc3bfd540b494ba67654f1d1ef0bdc1c74fd1e21340",
+        "Cloud_ab59ddca6481e7ad4506.vdb": "2176de1d3f71db33ca6488f2fbb47b28769c1826a4c59d5ca17307a3ddc3505a",
+        "Cloud_f9aeccf573c761ee83a2.vdb": "f69aebeb96f2c14b2f2fca6670f5758ae9e449dd01b5bbd393ed124e4432d1e6"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": true,
+      "log_sha256": "9c1c9201db4a8b33843bc3a6ea6bb5cd60f65b914618f9e90e1a1f128535c4ee"
+    },
+    "showcase/Lilac_EEVEE": {
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 256,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "1"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Lilac_EEVEE_before.png",
+          "sha256": "d3ab3043dfc005ef121f125d6a8b40db31c59b6e63e9294c9f5f2e85721c4e06",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 13.211733199999799,
+          "reference_sha256": "c2790ac6331e528e27fed623f30dee39ce723e954bada84edabeb45fe5a8a6ad",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "repeat": {
+          "image": "Lilac_EEVEE_repeat.png",
+          "sha256": "f4c37bf4bb25d380d31a5d723f430ba3d477d63576b70ccfa581eeaec6cf164d",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 18.587681500000144,
+          "reference_sha256": "309a8db761707dab20915061106ff048bbef263f25f5cbcc2e24626e4eb42f8c",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "after": {
+          "image": "Lilac_EEVEE_after.png",
+          "sha256": "1718d664e64859c86b87a1c757dce0c8656b22e900062da98d13ffde80a1ef24",
+          "pixels_changed": 593154,
+          "max_8bit": 86,
+          "mean_8bit": 25.2566848,
+          "seconds": 35.784342499999184,
+          "reference_sha256": "c33fab6c78860fc00e8bc23551d2bf048f8c8e7ed364f07f3e17970bd86e35dc",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "fast": {
+          "image": "Lilac_EEVEE_fast.png",
+          "sha256": "5907f3968bd13d4829c93cfb2ff2d475da9636f215cb1dec20cca46302cdc8fa",
+          "pixels_changed": 592883,
+          "max_8bit": 82,
+          "mean_8bit": 28.2827347,
+          "seconds": 16.981020700000954,
+          "reference_sha256": "1ca8ea47055f043906d0ecfeb234b23ace9055266b4c4d56331aeeb0b0fecf83",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "restored": {
+          "image": "Lilac_EEVEE_restored.png",
+          "sha256": "d5bd22f3558a78b59c7ec98a0ba1e4c01fc7b2740d3cedcb5ab98dbd7ffa8dca",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 14.856300999999803,
+          "reference_sha256": "9fe51c0942ac45372056cc5aeac90b103053f128e709bde4ea38239bb8558778",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.05297524109482765,
+            -0.9985958337783813,
+            0.0
+          ],
+          [
+            0.0,
+            0.9985958337783813,
+            0.05297524109482765,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            -0.9919072985649109,
+            -0.007668194826692343,
+            0.12673242390155792,
+            0.0
+          ],
+          [
+            0.12696419656276703,
+            -0.05990719422698021,
+            0.9900965690612793,
+            0.0
+          ],
+          [
+            -6.968622301428695e-08,
+            0.9981744885444641,
+            0.060395970940589905,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "578c9deb3dabfd506c0f44494db3a446950833c9bf4d529c435ee52748d38c75",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "BLENDER_EEVEE",
+        "volumes": {
+          "天际 · 岩壁.001": [
+            "//CloudBakes\\Cloud_b3b791d66e78923054e9.vdb",
+            [
+              [
+                1.1200000047683716,
+                0.0,
+                0.0,
+                -9.664199829101562
+              ],
+              [
+                0.0,
+                1.1200000047683716,
+                0.0,
+                118.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9408000111579895,
+                -10.740175247192383
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "天际 · 岩壁.002": [
+            "//CloudBakes\\Cloud_b3b791d66e78923054e9.vdb",
+            [
+              [
+                1.6200000047683716,
+                0.0,
+                0.0,
+                -47.61899948120117
+              ],
+              [
+                0.0,
+                1.6200000047683716,
+                0.0,
+                143.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.7009999752044678,
+                -7.441317081451416
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "暮霭.001": [
+            "//CloudBakes\\Cloud_36ada3db2b69c8071ff7.vdb",
+            [
+              [
+                3.0899999141693115,
+                0.0,
+                0.0,
+                51.10200119018555
+              ],
+              [
+                0.0,
+                3.0899999141693115,
+                0.0,
+                167.0
+              ],
+              [
+                0.0,
+                0.0,
+                3.213599920272827,
+                -9.958365440368652
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "暮霭.002": [
+            "//CloudBakes\\Cloud_36ada3db2b69c8071ff7.vdb",
+            [
+              [
+                2.0,
+                0.0,
+                0.0,
+                7.309800148010254
+              ],
+              [
+                0.0,
+                2.0,
+                0.0,
+                131.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.0,
+                -9.204345703125
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.001": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.2699999809265137,
+                0.0,
+                0.0,
+                8.924400329589844
+              ],
+              [
+                0.0,
+                1.2699999809265137,
+                0.0,
+                67.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0541000366210938,
+                -15.324134826660156
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.002": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                2.1500000953674316,
+                0.0,
+                0.0,
+                12.028499603271484
+              ],
+              [
+                0.0,
+                2.1500000953674316,
+                0.0,
+                99.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.4620000123977661,
+                -14.674243927001953
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.003": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.0399999618530273,
+                0.0,
+                0.0,
+                28.00979995727539
+              ],
+              [
+                0.0,
+                1.0399999618530273,
+                0.0,
+                78.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.8528000116348267,
+                -8.481500625610352
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮.004": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.9199999570846558,
+                0.0,
+                0.0,
+                -0.3294000029563904
+              ],
+              [
+                0.0,
+                1.9199999570846558,
+                0.0,
+                122.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.343999981880188,
+                -16.292299270629883
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海.001": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.7599999904632568,
+                0.0,
+                0.0,
+                9.41759967803955
+              ],
+              [
+                0.0,
+                0.7599999904632568,
+                0.0,
+                32.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6687999963760376,
+                -10.81818962097168
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海.002": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.7400000095367432,
+                0.0,
+                0.0,
+                -17.312400817871094
+              ],
+              [
+                0.0,
+                0.7400000095367432,
+                0.0,
+                42.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.5105999708175659,
+                -12.030098915100098
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海.003": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.9700000286102295,
+                0.0,
+                0.0,
+                24.026399612426758
+              ],
+              [
+                0.0,
+                0.9700000286102295,
+                0.0,
+                47.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7469000220298767,
+                -13.414666175842285
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "一线天.001": [
+            "//CloudBakes\\Cloud_3a98793b5aa9b6083a8c.vdb",
+            [
+              [
+                1.6299999952316284,
+                0.0,
+                0.0,
+                59.87519836425781
+              ],
+              [
+                0.0,
+                1.6299999952316284,
+                0.0,
+                126.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.3691999912261963,
+                19.149677276611328
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "天际 · 峰峦": [
+            "//CloudBakes\\Cloud_72c13e17256fc38fd99a.vdb",
+            [
+              [
+                1.4199999570846558,
+                0.0,
+                0.0,
+                -22.156200408935547
+              ],
+              [
+                0.0,
+                1.4199999570846558,
+                0.0,
+                66.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.5335999727249146,
+                -4.737541675567627
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "天际 · 岩壁": [
+            "//CloudBakes\\Cloud_b3b791d66e78923054e9.vdb",
+            [
+              [
+                1.309999942779541,
+                0.0,
+                0.0,
+                33.99480056762695
+              ],
+              [
+                0.0,
+                1.309999942779541,
+                0.0,
+                76.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.611299991607666,
+                -7.456050872802734
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "暮霭": [
+            "//CloudBakes\\Cloud_36ada3db2b69c8071ff7.vdb",
+            [
+              [
+                4.690000057220459,
+                0.0,
+                0.0,
+                -10.529999732971191
+              ],
+              [
+                0.0,
+                4.690000057220459,
+                0.0,
+                225.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.2210001945495605,
+                -11.594459533691406
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云潮": [
+            "//CloudBakes\\Cloud_e9e95694af21d8c92928.vdb",
+            [
+              [
+                1.3700000047683716,
+                0.0,
+                0.0,
+                -17.95680046081543
+              ],
+              [
+                0.0,
+                1.3700000047683716,
+                0.0,
+                58.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.2877999544143677,
+                -11.59200668334961
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "近海": [
+            "//CloudBakes\\Cloud_7ea58376be5cd2a30b73.vdb",
+            [
+              [
+                0.8199999928474426,
+                0.0,
+                0.0,
+                -8.265600204467773
+              ],
+              [
+                0.0,
+                0.8199999928474426,
+                0.0,
+                32.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6478000283241272,
+                -11.287989616394043
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "一线天": [
+            "//CloudBakes\\Cloud_3a98793b5aa9b6083a8c.vdb",
+            [
+              [
+                1.3899999856948853,
+                0.0,
+                0.0,
+                -45.198001861572266
+              ],
+              [
+                0.0,
+                1.3899999856948853,
+                0.0,
+                93.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.6811000108718872,
+                12.67476749420166
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 256,
+        "volumetric_tile_size": "1",
+        "volumetric_samples": 64
+      },
+      "objects": 18,
+      "materials": 6,
+      "vdb_sha256": {
+        "Cloud_36ada3db2b69c8071ff7.vdb": "00cf6bac3042b0ac78aacd77c17c7690852180b41ed7c3c5fc53a128c5af2e60",
+        "Cloud_3a98793b5aa9b6083a8c.vdb": "a64c4a9957650327eb3b1f271cce0491b1436df5db72a9e9e12429e4e7735d03",
+        "Cloud_72c13e17256fc38fd99a.vdb": "8e34ebe3ee64c1a3986329ced3c028812d52c3a69757d38a0bbd1fb6303fabf6",
+        "Cloud_7ea58376be5cd2a30b73.vdb": "b4a42c3208b436f27cfbc9df9fea5dde30c89f70e0af956a96d4c6b24a6a09b3",
+        "Cloud_b3b791d66e78923054e9.vdb": "b8f040df2a8d728c1142d974a5cb4b98d03d1b7906018000f711ef3a13c9150d",
+        "Cloud_e9e95694af21d8c92928.vdb": "59de3766128d003a631fe9652f59a7c13b0b8bf7c06296c3b0b0e9c176979f56"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": true,
+      "log_sha256": "10b7cb9b69599c9e29e0779aeef645839a6657ea9b722325e2c651146d9a7ae2"
+    },
+    "showcase/Jade_EEVEE": {
+      "settings": {
+        "engine": "BLENDER_EEVEE",
+        "resolution": [
+          1280,
+          720
+        ],
+        "samples": 256,
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "lens": 40.0,
+        "volumetric_tile_size": "1"
+      },
+      "devices": [
+        "EEVEE"
+      ],
+      "images": {
+        "before": {
+          "image": "Jade_EEVEE_before.png",
+          "sha256": "b6268f17953ec38be77cd78b2fa3923e953e5e4bf3f4bca951210ba63f78e6d0",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 10.71565770000052,
+          "reference_sha256": "300593a66fb654e3f2bb25dbc0c20860393941f1c9030b8f2fac84a09657bd33",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "repeat": {
+          "image": "Jade_EEVEE_repeat.png",
+          "sha256": "bc81e89b7ae5d85268cbefc69cf23c9bf2a3b2d5b551d6ab77abdbb6ee38273a",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 16.88997759999984,
+          "reference_sha256": "fe6adb955abec03b9a4cc482ddb7d25548db928594dc97d19009a85b593cbc63",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "after": {
+          "image": "Jade_EEVEE_after.png",
+          "sha256": "96856037ce0b431da6610889e2d9631741da83741e9b762b51c6d48cda6391c2",
+          "pixels_changed": 619182,
+          "max_8bit": 142,
+          "mean_8bit": 15.377117,
+          "seconds": 20.980059900000924,
+          "reference_sha256": "a6757daad2816dd9fc39c3886798f40367e6f95dfb984eace8b3df92f0cbb314",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "fast": {
+          "image": "Jade_EEVEE_fast.png",
+          "sha256": "b17f558f7d975ba8f59054b373084230b8d15338be417f3be2dc1031afe014fa",
+          "pixels_changed": 619626,
+          "max_8bit": 56,
+          "mean_8bit": 14.5908163,
+          "seconds": 20.29929220000122,
+          "reference_sha256": "348264b42cf1d9df45799449e06da798830d70c4db312d0ce3fe44874fc041e6",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        },
+        "restored": {
+          "image": "Jade_EEVEE_restored.png",
+          "sha256": "7671b6fd016d2c5719134804dec7103a8381304b102ae2bcb1a29053f41fe570",
+          "pixels_changed": 0,
+          "max_8bit": 0,
+          "mean_8bit": 0.0,
+          "seconds": 17.68948530000125,
+          "reference_sha256": "e4e46a95e8963d95bbaed28ced64359ac62b68714b996e7ad8a4f944a25c9b8c",
+          "vs_163": {
+            "pixels_changed": 0,
+            "max_8bit": 0,
+            "mean_8bit": 0.0
+          }
+        }
+      },
+      "status": "PASS",
+      "blender": "5.3.1",
+      "archive_sha256": "f6a27510394bc254abc84eee2ebc7fc7eb616d4ccf28f49aa6d370915ac5c6a8",
+      "shot_locked": true,
+      "shot": {
+        "frame": 1,
+        "camera": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.047981590032577515,
+            -0.9988481998443604,
+            0.0
+          ],
+          [
+            0.0,
+            0.9988481998443604,
+            -0.047981590032577515,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 40.0,
+        "sun": [
+          [
+            -0.15310312807559967,
+            0.5866360068321228,
+            -0.7952468991279602,
+            0.0
+          ],
+          [
+            -0.9882102012634277,
+            -0.09088743478059769,
+            0.12320731580257416,
+            0.0
+          ],
+          [
+            -1.0597918986832155e-07,
+            0.8047345280647278,
+            0.593634843826294,
+            65.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "energy": 4.0,
+        "world": "e4d100122e56c95288171e912a73e6addfaa2bbfb092e42f725e89c125351650",
+        "transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": -0.3199999928474426,
+        "resolution": [
+          1280,
+          720
+        ],
+        "engine": "BLENDER_EEVEE",
+        "volumes": {
+          "积雨.001": [
+            "//CloudBakes\\Cloud_d3f378472ce2b9690b7f.vdb",
+            [
+              [
+                1.340000033378601,
+                0.0,
+                0.0,
+                -15.543000221252441
+              ],
+              [
+                0.0,
+                1.340000033378601,
+                0.0,
+                110.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.2194000482559204,
+                -5.240878582000732
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "山海.001": [
+            "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+            [
+              [
+                4.650000095367432,
+                0.0,
+                0.0,
+                40.17599868774414
+              ],
+              [
+                0.0,
+                4.650000095367432,
+                0.0,
+                186.0
+              ],
+              [
+                0.0,
+                0.0,
+                5.394000053405762,
+                -7.449411869049072
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "山海.002": [
+            "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+            [
+              [
+                2.549999952316284,
+                0.0,
+                0.0,
+                -4.0320000648498535
+              ],
+              [
+                0.0,
+                2.549999952316284,
+                0.0,
+                112.0
+              ],
+              [
+                0.0,
+                0.0,
+                2.677500009536743,
+                -11.176267623901367
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "墨云.001": [
+            "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+            [
+              [
+                1.1299999952316284,
+                0.0,
+                0.0,
+                -2.6226000785827637
+              ],
+              [
+                0.0,
+                1.1299999952316284,
+                0.0,
+                47.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0283000469207764,
+                -8.830153465270996
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "墨云.002": [
+            "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+            [
+              [
+                1.059999942779541,
+                0.0,
+                0.0,
+                17.198999404907227
+              ],
+              [
+                0.0,
+                1.059999942779541,
+                0.0,
+                42.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9434000253677368,
+                -6.104725360870361
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云底.001": [
+            "//CloudBakes\\Cloud_7d5fc2431b1778603e3d.vdb",
+            [
+              [
+                1.5199999809265137,
+                0.0,
+                0.0,
+                -20.41200065612793
+              ],
+              [
+                0.0,
+                1.5199999809265137,
+                0.0,
+                84.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.1095999479293823,
+                -11.869250297546387
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "雨幕 · 山岚": [
+            "//CloudBakes\\Cloud_7e7bc3ef022fe5ae83de.vdb",
+            [
+              [
+                1.2300000190734863,
+                0.0,
+                0.0,
+                17.13599967956543
+              ],
+              [
+                0.0,
+                1.2300000190734863,
+                0.0,
+                68.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0332000255584717,
+                3.989434003829956
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "积雨": [
+            "//CloudBakes\\Cloud_d3f378472ce2b9690b7f.vdb",
+            [
+              [
+                1.3899999856948853,
+                0.0,
+                0.0,
+                -33.825599670410156
+              ],
+              [
+                0.0,
+                1.3899999856948853,
+                0.0,
+                81.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.5845999717712402,
+                -2.505986213684082
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "山海": [
+            "//CloudBakes\\Cloud_046ea60abb1a0e53c538.vdb",
+            [
+              [
+                3.559999942779541,
+                0.0,
+                0.0,
+                -31.184999465942383
+              ],
+              [
+                0.0,
+                3.559999942779541,
+                0.0,
+                165.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.69920015335083,
+                -3.016505479812622
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "墨云": [
+            "//CloudBakes\\Cloud_46b83926c48815774069.vdb",
+            [
+              [
+                0.7900000214576721,
+                0.0,
+                0.0,
+                -14.312700271606445
+              ],
+              [
+                0.0,
+                0.7900000214576721,
+                0.0,
+                31.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.7268000245094299,
+                -5.023762226104736
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "云底": [
+            "//CloudBakes\\Cloud_7d5fc2431b1778603e3d.vdb",
+            [
+              [
+                1.4600000381469727,
+                0.0,
+                0.0,
+                14.911199569702148
+              ],
+              [
+                0.0,
+                1.4600000381469727,
+                0.0,
+                76.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0219999551773071,
+                -9.04594612121582
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "风卷": [
+            "//CloudBakes\\Cloud_7b9b695888b5ce3a54f2.vdb",
+            [
+              [
+                1.3200000524520874,
+                0.0,
+                0.0,
+                -41.18579864501953
+              ],
+              [
+                0.0,
+                1.3200000524520874,
+                0.0,
+                87.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9503999948501587,
+                20.299222946166992
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        "samples": 256,
+        "volumetric_tile_size": "1",
+        "volumetric_samples": 64
+      },
+      "objects": 12,
+      "materials": 6,
+      "vdb_sha256": {
+        "Cloud_046ea60abb1a0e53c538.vdb": "c957cf127d130a9fef91cd9345bc5e4f580aed521ba2a972a3dbf4a8c9edcf26",
+        "Cloud_46b83926c48815774069.vdb": "45b7a5402461a0259181e22639662eb32a4e831fc0c1433e80810369ce770c40",
+        "Cloud_7b9b695888b5ce3a54f2.vdb": "e95345a688d6727e76a891d60bc08ed4fb445d9d7d70ff84cef565cc3a273705",
+        "Cloud_7d5fc2431b1778603e3d.vdb": "c1b4adcbe236914fc201b2d334da8be655742eda9acadcca2f3e480f32ffc402",
+        "Cloud_7e7bc3ef022fe5ae83de.vdb": "ac13e3066ab970cf46f0f2031abda82fd4e9fb4def5307d573f2a176c6c04f7e",
+        "Cloud_d3f378472ce2b9690b7f.vdb": "3cbe508ca1170d259b35446f200747084640b95abf62fc655319ee961d88fdad"
+      },
+      "vdb_unchanged": true,
+      "same_vdb_as_historical_render": true,
+      "log_sha256": "f55c1e2afd5b646b96271b7745a6dd65d75751411dcf9210d1ca63befb3018ad"
+    }
+  },
+  "units": "Absolute differences in decoded RGB8 values",
+  "reference": "1.6.3 render and showcase, using the retained showcase VDBs",
+  "status": "PASS",
+  "resumed": [],
+  "inputs_unchanged": true
+}

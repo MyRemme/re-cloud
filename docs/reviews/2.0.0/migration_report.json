@@ -1,0 +1,41 @@
+{
+  "frames": 252,
+  "source_disk_full": {
+    "preserved": 9,
+    "verified": 252
+  },
+  "worker_exit": {
+    "preserved": 8,
+    "verified": 252
+  },
+  "untouched": 243,
+  "repaired": 9,
+  "faults": {
+    "missing": [
+      1,
+      33,
+      130
+    ],
+    "short": [
+      31,
+      65,
+      251
+    ],
+    "same_size": [
+      32,
+      64,
+      252
+    ]
+  },
+  "verified": 252,
+  "destination_disk_full": true,
+  "source_unchanged": true,
+  "copied": 252,
+  "handoff_digests": 254,
+  "native_frames": [
+    100,
+    226,
+    351
+  ],
+  "status": "PASS"
+}

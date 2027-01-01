@@ -1,0 +1,33 @@
+# Blender 5.3.1, Commit date: 2026-12-07 15:20, Hash 6dba84d904e6
+
+# backtrace
+Exception Record:
+
+ExceptionCode         : EXCEPTION_ACCESS_VIOLATION (0xc0000005)
+Exception Address     : 0x00007FFCAB2216B6
+Exception Module      : tbb12.dll
+Exception Flags       : 0x00000000
+Exception Parameters  : 0x2
+	Parameters[0] (action)  : 0x0000000000000000 (read)
+	Parameters[1] (address) : 0x00007FFC00000020
+
+
+Stack trace:
+tbb12.dll           :0x00007FFCAB2215C0  tbb::detail::r1::notify_by_address_one
+blender.exe         :0x00007FF6E8FE3670  blender::bke::volume_grid::VolumeGridData::unload_tree_if_possible
+blender.exe         :0x00007FF6E8FE49A0  blender::bke::volume_grid::VolumeTreeAccessToken::~VolumeTreeAccessToken
+blender.exe         :0x00007FF6E888FD90  blender::BKE_volume_min_max
+blender.exe         :0x00007FF6E8D6ED60  blender::bke::GeometrySet::compute_boundbox_without_instances
+blender.exe         :0x00007FF6E8D95B10  blender::BKE_object_evaluated_geometry_bounds
+blender.exe         :0x00007FF6E9BB7BC0  blender::BKE_object_handle_data_update
+blender.exe         :0x00007FF6E9BB8710  blender::BKE_object_eval_uber_data
+blender.exe         :0x00007FF6EA1122C0  blender::deg::`anonymous namespace'::deg_task_run_func
+blender.exe         :0x00007FF6E8F509F0  tbb::detail::d2::function_task<blender::Task>::execute
+tbb12.dll           :0x00007FFCAB225910  tbb::detail::r1::isolate_within_arena
+tbb12.dll           :0x00007FFCAB221E50  tbb::detail::r1::is_tbbmalloc_used
+tbb12.dll           :0x00007FFCAB23BCA0  tbb::detail::r1::capture_fp_settings
+tbb12.dll           :0x00007FFCAB235600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FFCAB235600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFCE7183660  wcsrchr
+KERNEL32.DLL        :0x00007FFCE816E8C0  BaseThreadInitThunk
+ntdll.dll           :0x00007FFCE9E3C320  RtlUserThreadStart

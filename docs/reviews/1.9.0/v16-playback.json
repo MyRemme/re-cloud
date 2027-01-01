@@ -1,0 +1,37 @@
+{
+  "archive": "re-cloud-1.9.0.zip",
+  "version": "1.9.0",
+  "sha256": "0ee5816f821de9c47df476e6ba8729b60394eaa4af7e5a73449e1341fb65818b",
+  "files": 68,
+  "studies": {
+    "Ember": {
+      "objects": 16,
+      "grids": 6,
+      "materials": 6
+    },
+    "Azure": {
+      "objects": 12,
+      "grids": 5,
+      "materials": 5
+    },
+    "Lilac": {
+      "objects": 18,
+      "grids": 6,
+      "materials": 6
+    },
+    "Jade": {
+      "objects": 12,
+      "grids": 6,
+      "materials": 6
+    }
+  },
+  "runtime_version": [
+    1,
+    9,
+    0
+  ],
+  "status": "PASS",
+  "frames": 96,
+  "repeat": true,
+  "untouched_backgrounds": 6
+}
