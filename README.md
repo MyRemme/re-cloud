@@ -2,6 +2,14 @@
 
 **Blender 5.2 体积云插件 · 1.6.1 开发版**　|　Windows x64 · NVIDIA CUDA
 
+[![re-cloud 天光云影宣传片，点击获取 36 秒完整版](docs/pv/preview.gif)](https://github.com/MyRemme/re-cloud/raw/refs/heads/main/docs/pv/re-cloud.mp4)
+
+**[▶ 下载完整宣传片](https://github.com/MyRemme/re-cloud/raw/refs/heads/main/docs/pv/re-cloud.mp4)**　·　[仓库内的 MP4](docs/pv/re-cloud.mp4)　·　36 秒 / 1080p / 中文字幕 / 原创配乐
+
+从熔金晚霞到雨后青岚，看看如何为体积云调色、让风吹过云层，再把动画烘焙成 OpenVDB 序列。
+
+> 片中使用 2.0.1 开发版。透光与层次、多镜头交付等功能为新版预览，当前 1.6.1 安装包未包含这些功能。
+
 用控制球、模型或 42 种云形生成体积云，烘焙为 Blender 原生 OpenVDB 静帧或序列。1.6 可以直接给已烘焙的云调色。选择轻量档保留色带和高光，或在完整档里用云底明暗和远景雾色区分层次。
 
 [安装包](re-cloud-1.6.1.zip)　·　[本地拖动对比](docs/v16/index.html)　·　[使用指南](天光云影%201.6%20使用指南.md)　·　[实测与验收](tests/v16/验收.md)
